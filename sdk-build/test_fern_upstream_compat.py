@@ -28,10 +28,13 @@ TAGS = {
 }
 
 
-def fixture() -> dict:
-    mapping = {tag: f"#/components/schemas/{name}" for name, tag in TAGS.items()}
+def fixture(*, with_contains: bool = False) -> dict:
+    tags = dict(TAGS)
+    if with_contains:
+        tags["Contains"] = "contains"
+    mapping = {tag: f"#/components/schemas/{name}" for name, tag in tags.items()}
     components = {}
-    for name, tag in TAGS.items():
+    for name, tag in tags.items():
         schema = {
             "type": "object",
             "properties": {"type": {"const": tag, "type": "string"}},
@@ -149,6 +152,51 @@ class FernCatalogCompatibilityTests(unittest.TestCase):
         self.assertFalse(any(
             "wire_values" in entry for entry in report["temporary_workarounds"]
         ))
+
+    def test_contains_preserves_all_recursive_variants(self) -> None:
+        original = fixture(with_contains=True)
+        schemas = original["components"]["schemas"]
+        schemas["Contains"]["properties"].update({
+            "field": {"type": "string"},
+            "values": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+            "mode": {"type": "string", "enum": ["any", "all"]},
+        })
+        schemas["Contains"]["required"] = ["field", "values", "mode"]
+        generated, _ = transform(original)
+        output = generated["components"]["schemas"]
+        self.assertEqual(output["Contains"], schemas["Contains"])
+        for name in ("And", "Or", "Not"):
+            key = "match" if name == "Not" else "matches"
+            before = schemas[name]["properties"][key]
+            after = output[name]["properties"][key]
+            if name != "Not":
+                before, after = before["items"], after["items"]
+            expected = copy.deepcopy(before)
+            del expected["discriminator"]
+            self.assertEqual(after, expected)
+            self.assertEqual(len(after["oneOf"]), 7)
+
+    def test_contains_missing_from_one_union_fails_closed(self) -> None:
+        original = fixture(with_contains=True)
+        node = original["components"]["schemas"]["Not"]["properties"]["match"]
+        del node["discriminator"]["mapping"]["contains"]
+        node["oneOf"].remove({"$ref": "#/components/schemas/Contains"})
+        with self.assertRaisesRegex(ValueError, "Unexpected recursive filter"):
+            transform(original)
+
+    def test_changed_contains_tag_fails_closed(self) -> None:
+        original = fixture(with_contains=True)
+        original["components"]["schemas"]["Contains"]["properties"]["type"]["const"] = "equal"
+        with self.assertRaisesRegex(ValueError, "Non-unique filter tag: Contains"):
+            transform(original)
+
+    def test_unknown_filter_variant_fails_closed(self) -> None:
+        original = fixture(with_contains=True)
+        node = original["components"]["schemas"]["Not"]["properties"]["match"]
+        node["oneOf"].append({"$ref": "#/components/schemas/FutureFilter"})
+        node["discriminator"]["mapping"]["future"] = "#/components/schemas/FutureFilter"
+        with self.assertRaisesRegex(ValueError, "Unexpected recursive filter"):
+            transform(original)
 
     def test_changed_filter_mapping_fails_closed(self) -> None:
         original = fixture()
