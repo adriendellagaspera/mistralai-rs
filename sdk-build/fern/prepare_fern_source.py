@@ -71,12 +71,18 @@ def main() -> int:
 
     # The published catalog contains a recursively discriminated And/Or/Not
     # filter tree. Fern's importer's discriminator recursion overflows on the
-    # recursive oneOf. The six oneOf branches and their distinct wire tags are
-    # sufficient: omit ONLY the discriminator hint on these three nodes.
+    # recursive oneOf. The six original branches (seven with Contains) and
+    # their distinct wire tags are sufficient: omit ONLY the discriminator
+    # hint on these three nodes.
     filter_tags = {
         "And": "and", "Or": "or", "Not": "not",
         "Equal": "equal", "Range": "range", "In": "in",
     }
+    # Contains was added by Mistral to all three recursive filter unions.
+    # Accept only the reviewed six- or seven-variant catalog; all references,
+    # discriminator mappings and const tags must still match exactly.
+    if "Contains" in schemas:
+        filter_tags["Contains"] = "contains"
     for name in ("And", "Or", "Not"):
         schema = schemas.get(name)
         if schema is None:
@@ -96,7 +102,7 @@ def main() -> int:
         ):
             raise ValueError(f"Unexpected recursive filter union: {name}")
         for variant, tag in filter_tags.items():
-            if schemas[variant]["properties"]["type"].get("const") != tag:
+            if schemas.get(variant, {}).get("properties", {}).get("type", {}).get("const") != tag:
                 raise ValueError(f"Non-unique filter tag: {variant}")
         del node["discriminator"]
         applied.append({
