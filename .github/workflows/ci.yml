@@ -61,6 +61,18 @@ jobs:
       - run: npm install --global fern-api@5.112.0 # zizmor: ignore[adhoc-packages]
       - run: python3 -m pip install --disable-pip-version-check PyYAML==6.0.3
       - run: bash sdk-build/fern/check.sh
+      # Temporary diagnostic: preserve the actual generator output without masking a failed check.
+      - name: Preserve upstream generation candidate
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: upstream-generation-candidate
+          if-no-files-found: warn
+          retention-days: 7
+          path: |
+            sdk-build/fern/generated/src
+            sdk-build/fern/inventory.candidate.json
+            sdk-build/fern/compatibility-report.json
 
   generation-v1:
     name: generation-v1
@@ -146,7 +158,24 @@ jobs:
       - run: python3 -m unittest discover -s sdk-build -p 'test_*.py'
       - run: python3 -m unittest discover -s .github/scripts -p 'test_*.py'
       - name: Verify pinned official SDK taxonomy and Tier-2/Tier-3 evidence
+        id: official_evidence
         run: python3 sdk-build/official-sdks/update.py check
+      # Temporary diagnostic: preserve regenerated evidence, retaining the original failure.
+      - name: Materialize upstream evidence candidate
+        id: regenerate_evidence
+        if: failure() && steps.official_evidence.outcome == 'failure'
+        run: python3 sdk-build/official-sdks/update.py update
+      - name: Preserve upstream evidence candidate
+        if: always() && steps.regenerate_evidence.outcome == 'success'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: upstream-official-evidence-candidate
+          if-no-files-found: error
+          retention-days: 7
+          path: |
+            sdk-build/official-sdks/surface.json
+            sdk-build/official-sdks/parity-audit.json
+            sdk-build/official-sdks/PARITY_AUDIT.md
 
   test:
     name: test
