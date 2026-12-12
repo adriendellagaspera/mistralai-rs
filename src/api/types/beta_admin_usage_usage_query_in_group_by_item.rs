@@ -20,6 +20,8 @@ pub enum UsageQueryInGroupByItem {
     CallType,
     UserAgent,
     CustomerTier,
+    ResourceId,
+    ResourceVersion,
     /// This variant is used for forward compatibility.
     /// If the server sends a value not recognized by the current SDK version,
     /// it will be captured here with the raw string value.
@@ -45,6 +47,8 @@ impl Serialize for UsageQueryInGroupByItem {
             Self::CallType => serializer.serialize_str("call_type"),
             Self::UserAgent => serializer.serialize_str("user_agent"),
             Self::CustomerTier => serializer.serialize_str("customer_tier"),
+            Self::ResourceId => serializer.serialize_str("resource_id"),
+            Self::ResourceVersion => serializer.serialize_str("resource_version"),
             Self::__Unknown(val) => serializer.serialize_str(val),
         }
     }
@@ -71,6 +75,8 @@ impl<'de> Deserialize<'de> for UsageQueryInGroupByItem {
             "call_type" => Ok(Self::CallType),
             "user_agent" => Ok(Self::UserAgent),
             "customer_tier" => Ok(Self::CustomerTier),
+            "resource_id" => Ok(Self::ResourceId),
+            "resource_version" => Ok(Self::ResourceVersion),
             _ => Ok(Self::__Unknown(value)),
         }
     }
@@ -96,6 +102,8 @@ impl fmt::Display for UsageQueryInGroupByItem {
             Self::CallType => write!(f, "call_type"),
             Self::UserAgent => write!(f, "user_agent"),
             Self::CustomerTier => write!(f, "customer_tier"),
+            Self::ResourceId => write!(f, "resource_id"),
+            Self::ResourceVersion => write!(f, "resource_version"),
             Self::__Unknown(val) => write!(f, "{}", val),
         }
     }

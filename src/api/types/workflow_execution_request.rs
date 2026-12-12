@@ -2,6 +2,9 @@ pub use crate::prelude::*;
 
 #[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq)]
 pub struct WorkflowExecutionRequest {
+    /// Cleartext technical values (ids, flags) for the code this call runs, read with `get_call_context()`. Not covered by payload encryption: never put customer content here.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub call_context: Option<HashMap<String, Option<WorkflowExecutionRequestCallContextValue>>>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub custom_tracing_attributes: Option<HashMap<String, Option<String>>>,
     /// Name of the deployment to route this execution to
@@ -42,6 +45,7 @@ impl WorkflowExecutionRequest {
 #[derive(Clone, PartialEq, Default, Debug)]
 #[non_exhaustive]
 pub struct WorkflowExecutionRequestBuilder {
+    call_context: Option<HashMap<String, Option<WorkflowExecutionRequestCallContextValue>>>,
     custom_tracing_attributes: Option<HashMap<String, Option<String>>>,
     deployment_name: Option<String>,
     execution_id: Option<String>,
@@ -55,6 +59,14 @@ pub struct WorkflowExecutionRequestBuilder {
 }
 
 impl WorkflowExecutionRequestBuilder {
+    pub fn call_context(
+        mut self,
+        value: HashMap<String, Option<WorkflowExecutionRequestCallContextValue>>,
+    ) -> Self {
+        self.call_context = Some(value);
+        self
+    }
+
     pub fn custom_tracing_attributes(mut self, value: HashMap<String, Option<String>>) -> Self {
         self.custom_tracing_attributes = Some(value);
         self
@@ -108,6 +120,7 @@ impl WorkflowExecutionRequestBuilder {
     /// Consumes the builder and constructs a [`WorkflowExecutionRequest`].
     pub fn build(self) -> Result<WorkflowExecutionRequest, BuildError> {
         Ok(WorkflowExecutionRequest {
+            call_context: self.call_context,
             custom_tracing_attributes: self.custom_tracing_attributes,
             deployment_name: self.deployment_name,
             execution_id: self.execution_id,

@@ -46,6 +46,8 @@ impl UserGroupsClient {
     ///         .user_groups
     ///         .list(
     ///             &BetaAdminUserGroupsListQueryRequest {
+    ///                 page: Some(1),
+    ///                 page_size: Some(25),
     ///                 ..Default::default()
     ///             },
     ///             None,
@@ -363,6 +365,8 @@ impl UserGroupsClient {
     ///         .list_members(
     ///             &"group_uuid".to_string(),
     ///             &ListMembersQueryRequest {
+    ///                 page: Some(1),
+    ///                 page_size: Some(25),
     ///                 ..Default::default()
     ///             },
     ///             None,
@@ -716,6 +720,10 @@ impl UserGroupsClient {
     }
 
     /// Update the workspace role assignment for a user group.
+    ///
+    /// Either set the group's roles with `role_names` or `roles`, which replaces all the roles it has on the
+    /// Workspace, or change them with `add_role_names`/`add_roles` and `remove_role_names`/`remove_roles`, which
+    /// keeps its other roles.
     ///
     /// # Arguments
     ///

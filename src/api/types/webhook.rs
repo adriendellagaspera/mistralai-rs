@@ -8,6 +8,8 @@ pub struct Webhook {
     #[serde(default)]
     pub creator_id: String,
     #[serde(skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub event_id_pattern: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub event_type_path: Option<String>,
@@ -41,6 +43,8 @@ pub struct Webhook {
     pub success_status_code: Option<i64>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub timestamp_extractor_regex: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub timestamp_pattern: Option<String>,
     #[serde(default)]
     #[serde(with = "crate::core::flexible_datetime::offset")]
     pub updated_at: DateTime<FixedOffset>,
@@ -68,6 +72,7 @@ impl Webhook {
 pub struct WebhookBuilder {
     created_at: Option<DateTime<FixedOffset>>,
     creator_id: Option<String>,
+    description: Option<String>,
     event_id_pattern: Option<String>,
     event_type_path: Option<String>,
     event_type_pattern: Option<String>,
@@ -85,6 +90,7 @@ pub struct WebhookBuilder {
     signature_payload_pattern: Option<String>,
     success_status_code: Option<i64>,
     timestamp_extractor_regex: Option<String>,
+    timestamp_pattern: Option<String>,
     updated_at: Option<DateTime<FixedOffset>>,
     url: Option<String>,
     url_verification_token: Option<String>,
@@ -101,6 +107,11 @@ impl WebhookBuilder {
 
     pub fn creator_id(mut self, value: impl Into<String>) -> Self {
         self.creator_id = Some(value.into());
+        self
+    }
+
+    pub fn description(mut self, value: impl Into<String>) -> Self {
+        self.description = Some(value.into());
         self
     }
 
@@ -189,6 +200,11 @@ impl WebhookBuilder {
         self
     }
 
+    pub fn timestamp_pattern(mut self, value: impl Into<String>) -> Self {
+        self.timestamp_pattern = Some(value.into());
+        self
+    }
+
     pub fn updated_at(mut self, value: DateTime<FixedOffset>) -> Self {
         self.updated_at = Some(value);
         self
@@ -240,6 +256,7 @@ impl WebhookBuilder {
             creator_id: self
                 .creator_id
                 .ok_or_else(|| BuildError::missing_field("creator_id"))?,
+            description: self.description,
             event_id_pattern: self.event_id_pattern,
             event_type_path: self.event_type_path,
             event_type_pattern: self.event_type_pattern,
@@ -265,6 +282,7 @@ impl WebhookBuilder {
             signature_payload_pattern: self.signature_payload_pattern,
             success_status_code: self.success_status_code,
             timestamp_extractor_regex: self.timestamp_extractor_regex,
+            timestamp_pattern: self.timestamp_pattern,
             updated_at: self
                 .updated_at
                 .ok_or_else(|| BuildError::missing_field("updated_at"))?,

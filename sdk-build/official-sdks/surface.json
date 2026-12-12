@@ -216,8 +216,14 @@
     "create_dataset_record_v1_observability_datasets__dataset_id__records_post": [
       "beta.observability.datasets.create_record"
     ],
+    "create_dataset_records_v1_observability_datasets__dataset_id__records_bulk_post": [
+      "beta.observability.datasets.create_records"
+    ],
     "create_dataset_v1_observability_datasets_post": [
       "beta.observability.datasets.create"
+    ],
+    "create_deployment_archive_v1_workflows_deployments_archives_post": [
+      "workflows.deployments.create_deployment_archive"
     ],
     "create_deployment_v1_workflows_deployments_post": [
       "workflows.deployments.create_deployment"
@@ -291,6 +297,10 @@
     "delete_webhook_v1_webhooks__webhook_id__delete": [
       "beta.webhooks.delete"
     ],
+    "detections_v1_watermarking_detect_post": [
+      "watermarking.detect",
+      "watermarking.detect_multipart"
+    ],
     "edit_scorer_v1_observability_scorers__scorer_slug__patch": [
       "beta.observability.evaluations.scorers.update"
     ],
@@ -363,9 +373,6 @@
     ],
     "get_deployment_logs": [
       "workflows.deployments.get_deployment_logs"
-    ],
-    "get_deployment_summaries_v1_rag_deployments_get": [
-      "beta.rag.search_indexes.get_deployment_summaries"
     ],
     "get_deployment_v1_workflows_deployments__name__get": [
       "workflows.deployments.get_deployment"
@@ -684,9 +691,6 @@
     "post_dataset_records_from_file_v1_observability_datasets__dataset_id__imports_from_file_post": [
       "beta.observability.datasets.import_from_file"
     ],
-    "post_dataset_records_from_playground_v1_observability_datasets__dataset_id__imports_from_playground_post": [
-      "beta.observability.datasets.import_from_playground"
-    ],
     "post_dataset_records_from_spans_v1_observability_datasets__dataset_id__imports_from_spans_post": [
       "beta.observability.datasets.import_from_spans"
     ],
@@ -725,9 +729,6 @@
     ],
     "register_config_v1_rag_ingestion_pipeline_configurations_put": [
       "beta.rag.ingestion_pipeline_configurations.register"
-    ],
-    "register_deployment_v1_rag_deployments_put": [
-      "beta.rag.search_indexes.register_deployment"
     ],
     "reset_workflow_v1_workflows_executions__execution_id__reset_post": [
       "workflows.executions.reset_workflow"
@@ -840,9 +841,6 @@
     "unharden_deployment_v1_workflows_deployments__deployment_id__unharden_post": [
       "workflows.deployments.unharden_deployment"
     ],
-    "unregister_deployment_v1_rag_deployments__deployment_id__delete": [
-      "beta.rag.search_indexes.unregister_deployment"
-    ],
     "unschedule_workflow_v1_workflows_schedules__schedule_id__delete": [
       "workflows.schedules.unschedule_workflow"
     ],
@@ -860,9 +858,6 @@
     ],
     "update_deployment_v1_workflows_deployments__name__patch": [
       "workflows.deployments.update_deployment"
-    ],
-    "update_index_metrics_v1_rag_deployments__deployment_id__metrics_put": [
-      "beta.rag.search_indexes.update_index_metrics"
     ],
     "update_index_v1_context_search_indexes__index_name__put": [
       "beta.context.search_indexes.update"

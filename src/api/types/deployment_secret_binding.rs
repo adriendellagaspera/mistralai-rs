@@ -6,7 +6,7 @@ pub struct DeploymentSecretBinding {
     /// Environment variable the worker process reads; the secret's name lives in 'reference'.
     #[serde(default)]
     pub env_var_name: String,
-    /// Secret reference as 'secret:workspace:<NAME>'. Resolved at boot by the runtime-init container; the value never reaches the control plane.
+    /// Secret reference as 'secret:workspace:&lt;NAME&gt;'. Resolved at boot by the runtime-init container; the value never reaches the control plane.
     #[serde(default)]
     pub reference: String,
 }

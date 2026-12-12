@@ -25,9 +25,9 @@ impl RunsClient2 {
     /// * `sort_by` - Field to sort by
     /// * `order` - Sort direction
     /// * `start_time_after` - Include runs with start_time >= value
-    /// * `start_time_before` - Include runs with start_time <= value
+    /// * `start_time_before` - Include runs with start_time &lt;= value
     /// * `end_time_after` - Include runs with end_time >= value. Running executions (no end_time) are excluded; use the status filter to include them.
-    /// * `end_time_before` - Include runs with end_time <= value. Running executions (no end_time) are excluded; use the status filter to include them.
+    /// * `end_time_before` - Include runs with end_time &lt;= value. Running executions (no end_time) are excluded; use the status filter to include them.
     /// * `user_id` - Filter by user id. Use 'current' to filter by the authenticated user
     /// * `workflow_tags` - Filter to runs of workflows tagged with all listed tags (AND).
     /// * `exclude_workflow_tags` - Exclude runs of workflows tagged with any of the listed tags.

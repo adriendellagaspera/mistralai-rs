@@ -220,7 +220,7 @@ operations:
     method: "create"
   'operationId:delete_session_v1_audio_sessions__session_id__delete':
     resource: ["audio", "sessions"]
-    method: "close"
+    method: "close_legacy"
   'operationId:get_session_v1_audio_sessions__session_id__get':
     resource: ["audio", "sessions"]
     method: "get"
@@ -593,9 +593,6 @@ operations:
   'operationId:post_dataset_records_from_file_v1_observability_datasets__dataset_id__imports_from_file_post':
     resource: ["beta", "observability", "datasets"]
     method: "import_from_file"
-  'operationId:post_dataset_records_from_playground_v1_observability_datasets__dataset_id__imports_from_playground_post':
-    resource: ["beta", "observability", "datasets"]
-    method: "import_from_playground"
   'operationId:post_dataset_records_from_spans_v1_observability_datasets__dataset_id__imports_from_spans_post':
     resource: ["beta", "observability", "datasets"]
     method: "import_from_spans"
@@ -746,18 +743,6 @@ operations:
   'operationId:ocr_v1_ocr_post':
     resource: ["ocr"]
     method: "process"
-  'operationId:get_deployment_summaries_v1_rag_deployments_get':
-    resource: ["beta", "rag", "search_indexes"]
-    method: "list_deployment_summaries"
-  'operationId:register_deployment_v1_rag_deployments_put':
-    resource: ["beta", "rag", "search_indexes"]
-    method: "register_deployment"
-  'operationId:unregister_deployment_v1_rag_deployments__deployment_id__delete':
-    resource: ["beta", "rag", "search_indexes"]
-    method: "unregister_deployment"
-  'operationId:update_index_metrics_v1_rag_deployments__deployment_id__metrics_put':
-    resource: ["beta", "rag", "search_indexes"]
-    method: "update_index_metrics"
   'operationId:get_configs_v1_rag_ingestion_pipeline_configurations_get':
     resource: ["beta", "rag", "ingestion_pipeline_configurations"]
     method: "list"
@@ -1064,6 +1049,50 @@ operations:
   'operationId:skills_update_version_metadata':
     resource: ["beta", "skills"]
     method: "update_version_metadata"
+
+  # Reviewed names for the pinned 356-operation catalog.
+  'operationId:detections_v1_watermarking_detect_post':
+    resource: ["watermarking"]
+    method: "detect"
+  'operationId:create_dataset_records_v1_observability_datasets__dataset_id__records_bulk_post':
+    resource: ["beta", "observability", "datasets"]
+    method: "create_records"
+  'operationId:audio_v1_sessions_close':
+    resource: ["audio", "sessions"]
+    method: "close"
+  'operationId:create_deployment_archive_v1_workflows_deployments_archives_post':
+    resource: ["workflows", "deployments"]
+    method: "create_deployment_archive"
+  'operationId:update_document_v1_context_search_indexes__index_name__documents__document_id__patch':
+    resource: ["beta", "context", "search_indexes"]
+    method: "update_document"
+  'operationId:admin_list_spending_limits':
+    resource: ["beta", "admin", "billing"]
+    method: "list_spending_limits"
+  'operationId:admin_create_spending_limit':
+    resource: ["beta", "admin", "billing"]
+    method: "create_spending_limit"
+  'operationId:admin_get_applied_spending_limits':
+    resource: ["beta", "admin", "billing"]
+    method: "get_applied_spending_limits"
+  'operationId:admin_delete_spending_limit':
+    resource: ["beta", "admin", "billing"]
+    method: "delete_spending_limit"
+  'operationId:admin_get_spending_limit':
+    resource: ["beta", "admin", "billing"]
+    method: "get_spending_limit"
+  'operationId:admin_update_spending_limit':
+    resource: ["beta", "admin", "billing"]
+    method: "update_spending_limit"
+  'operationId:admin_get_spending_limit_api_keys':
+    resource: ["beta", "admin", "billing"]
+    method: "get_spending_limit_api_keys"
+  'operationId:admin_get_spending_limit_users':
+    resource: ["beta", "admin", "billing"]
+    method: "get_spending_limit_users"
+  'operationId:users_api_admin_workspaces_list_workspace_users':
+    resource: ["beta", "admin", "workspaces"]
+    method: "list_users"
 
 types:
   '#/components/schemas/Judge/properties/output':

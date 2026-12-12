@@ -6,9 +6,13 @@ pub struct GoalResultItem {
     #[serde(with = "crate::core::number_serializers")]
     pub actual: f64,
     #[serde(skip_serializing_if = "Option::is_none")]
+    pub coverage: Option<f64>,
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub direction: Option<GoalResultItemDirection>,
     #[serde(default)]
     pub metric: String,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub min_coverage: Option<f64>,
     #[serde(default)]
     pub operator: String,
     #[serde(default)]
@@ -31,8 +35,10 @@ impl GoalResultItem {
 #[non_exhaustive]
 pub struct GoalResultItemBuilder {
     actual: Option<f64>,
+    coverage: Option<f64>,
     direction: Option<GoalResultItemDirection>,
     metric: Option<String>,
+    min_coverage: Option<f64>,
     operator: Option<String>,
     passed: Option<bool>,
     target: Option<f64>,
@@ -46,6 +52,11 @@ impl GoalResultItemBuilder {
         self
     }
 
+    pub fn coverage(mut self, value: f64) -> Self {
+        self.coverage = Some(value);
+        self
+    }
+
     pub fn direction(mut self, value: GoalResultItemDirection) -> Self {
         self.direction = Some(value);
         self
@@ -53,6 +64,11 @@ impl GoalResultItemBuilder {
 
     pub fn metric(mut self, value: impl Into<String>) -> Self {
         self.metric = Some(value.into());
+        self
+    }
+
+    pub fn min_coverage(mut self, value: f64) -> Self {
+        self.min_coverage = Some(value);
         self
     }
 
@@ -92,10 +108,12 @@ impl GoalResultItemBuilder {
             actual: self
                 .actual
                 .ok_or_else(|| BuildError::missing_field("actual"))?,
+            coverage: self.coverage,
             direction: self.direction,
             metric: self
                 .metric
                 .ok_or_else(|| BuildError::missing_field("metric"))?,
+            min_coverage: self.min_coverage,
             operator: self
                 .operator
                 .ok_or_else(|| BuildError::missing_field("operator"))?,

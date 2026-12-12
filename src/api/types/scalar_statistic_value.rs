@@ -12,6 +12,8 @@ pub struct ScalarStatisticValue {
     #[serde(default)]
     pub id: String,
     #[serde(skip_serializing_if = "Option::is_none")]
+    pub sample_count: Option<i64>,
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub r#type: Option<ScalarStatisticValueType>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub value: Option<f64>,
@@ -27,6 +29,7 @@ impl ScalarStatisticValue {
 #[non_exhaustive]
 pub struct ScalarStatisticValueBuilder {
     id: Option<String>,
+    sample_count: Option<i64>,
     r#type: Option<ScalarStatisticValueType>,
     value: Option<f64>,
 }
@@ -34,6 +37,11 @@ pub struct ScalarStatisticValueBuilder {
 impl ScalarStatisticValueBuilder {
     pub fn id(mut self, value: impl Into<String>) -> Self {
         self.id = Some(value.into());
+        self
+    }
+
+    pub fn sample_count(mut self, value: i64) -> Self {
+        self.sample_count = Some(value);
         self
     }
 
@@ -53,6 +61,7 @@ impl ScalarStatisticValueBuilder {
     pub fn build(self) -> Result<ScalarStatisticValue, BuildError> {
         Ok(ScalarStatisticValue {
             id: self.id.ok_or_else(|| BuildError::missing_field("id"))?,
+            sample_count: self.sample_count,
             r#type: self.r#type,
             value: self.value,
         })

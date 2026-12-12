@@ -10,9 +10,9 @@ pub struct StreamEventSsePayload {
     #[serde(default)]
     pub stream: String,
     #[serde(skip_serializing_if = "Option::is_none")]
-    #[serde(default)]
-    #[serde(with = "crate::core::flexible_datetime::offset::option")]
     pub timestamp: Option<DateTime<FixedOffset>>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub timestamp_unix_nano: Option<i64>,
     #[serde(default)]
     pub workflow_context: StreamEventWorkflowContext,
 }
@@ -31,6 +31,7 @@ pub struct StreamEventSsePayloadBuilder {
     metadata: Option<HashMap<String, serde_json::Value>>,
     stream: Option<String>,
     timestamp: Option<DateTime<FixedOffset>>,
+    timestamp_unix_nano: Option<i64>,
     workflow_context: Option<StreamEventWorkflowContext>,
 }
 
@@ -60,6 +61,11 @@ impl StreamEventSsePayloadBuilder {
         self
     }
 
+    pub fn timestamp_unix_nano(mut self, value: i64) -> Self {
+        self.timestamp_unix_nano = Some(value);
+        self
+    }
+
     pub fn workflow_context(mut self, value: StreamEventWorkflowContext) -> Self {
         self.workflow_context = Some(value);
         self
@@ -82,6 +88,7 @@ impl StreamEventSsePayloadBuilder {
                 .stream
                 .ok_or_else(|| BuildError::missing_field("stream"))?,
             timestamp: self.timestamp,
+            timestamp_unix_nano: self.timestamp_unix_nano,
             workflow_context: self
                 .workflow_context
                 .ok_or_else(|| BuildError::missing_field("workflow_context"))?,

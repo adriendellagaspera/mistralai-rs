@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       run_fern_v1:
-        description: "Run the quota-limited Fern v1 guest-generation diagnostic"
+        description: "Run the native Fern v1 local-generation diagnostic"
         required: false
         default: false
         type: boolean
@@ -41,7 +41,7 @@ jobs:
           tar -xzf /tmp/actionlint.tar.gz -C /tmp actionlint
           /tmp/actionlint
       - name: Audit GitHub Actions security
-        uses: zizmorcore/zizmor-action@45d7276c9ca790aabd705e31ca99c6185c3e76dd # v0.8.1
+        uses: zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1 # v0.9.2
         with:
           version: 1.29.0
           persona: auditor
@@ -64,7 +64,7 @@ jobs:
 
   generation-v1:
     name: generation-v1
-    if: (github.event_name == 'workflow_dispatch' && inputs.run_fern_v1 == true) || (github.event_name == 'pull_request' && startsWith(github.head_ref, 'migration/fern-rust-v1'))
+    if: (github.event_name == 'workflow_dispatch' && inputs.run_fern_v1 == true) || (github.event_name == 'pull_request' && github.head_ref == 'migration/fern-rust-v1')
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -72,11 +72,11 @@ jobs:
         with:
           persist-credentials: false
       - run: rustup show
-      - run: npm install --global fern-api@5.228.1 # zizmor: ignore[adhoc-packages]
+      - run: npm install --global fern-api@5.245.1 # zizmor: ignore[adhoc-packages]
       - run: python3 -m pip install --disable-pip-version-check PyYAML==6.0.3
       - name: Generate and compile both Fern v1 parameter styles
         run: bash sdk-build/fern-v1/build.sh
-      - name: Check repository tests against the Fern v1 generated source
+      - name: Check repository tests against the native Fern v1 output
         run: |
           python3 sdk-build/fern-v1/check_repository_integration.py \
             "$GITHUB_WORKSPACE" \
@@ -87,7 +87,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: fern-v1-sdk-migration-candidate
+          name: fern-v1-sdk-audit
           if-no-files-found: warn
           retention-days: 7
           path: |
@@ -211,9 +211,9 @@ jobs:
           DOCS: ${{ needs.docs.result }}
           API: ${{ needs.api.result }}
           RUN_FERN_V1: ${{ github.event.inputs.run_fern_v1 || 'false' }}
-          IS_FERN_V1_MIGRATION_PR: ${{ github.event_name == 'pull_request' && startsWith(github.head_ref, 'migration/fern-rust-v1') }}
+          IS_FERN_V1_MIGRATION_PR: ${{ github.event_name == 'pull_request' && github.head_ref == 'migration/fern-rust-v1' }}
         run: |
-          # The dedicated migration PR must pass Fern v1 generation and generated-crate checks.
+          # Fern v1 is an opt-in diagnostic; skipped runs do not block production SDK checks.
           if [ "$GENERATION_V1" = skipped ] && [ "$RUN_FERN_V1" != "true" ] && [ "$IS_FERN_V1_MIGRATION_PR" != "true" ]; then
             GENERATION_V1=success
           fi

@@ -16,6 +16,8 @@ pub mod scim;
 pub use scim::ScimClient;
 pub mod spend_limits;
 pub use spend_limits::SpendLimitsClient;
+pub mod billing;
+pub use billing::BillingClient2;
 pub mod usage;
 pub use usage::UsageClient;
 pub mod user_groups;
@@ -34,6 +36,7 @@ pub struct AdminClient {
     pub roles: RolesClient,
     pub scim: ScimClient,
     pub spend_limits: SpendLimitsClient,
+    pub billing: BillingClient2,
     pub usage: UsageClient,
     pub user_groups: UserGroupsClient,
     pub users: UsersClient2,
@@ -52,6 +55,7 @@ impl AdminClient {
             roles: RolesClient::new(config.clone())?,
             scim: ScimClient::new(config.clone())?,
             spend_limits: SpendLimitsClient::new(config.clone())?,
+            billing: BillingClient2::new(config.clone())?,
             usage: UsageClient::new(config.clone())?,
             user_groups: UserGroupsClient::new(config.clone())?,
             users: UsersClient2::new(config.clone())?,

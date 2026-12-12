@@ -41,6 +41,7 @@ pub enum AuditLogEventType {
     WorkspaceCreate,
     WorkspaceUpdate,
     WorkspaceDelete,
+    WorkspaceMembersExport,
     WorkspaceMemberAdd,
     WorkspaceMemberRemove,
     WorkspaceMemberRoleUpdate,
@@ -52,6 +53,8 @@ pub enum AuditLogEventType {
     UserGroupWorkspaceProvision,
     UserGroupWorkspaceDeprovision,
     UserGroupWorkspaceUpdate,
+    EnterpriseAccountUserAdded,
+    EnterpriseAccountUserRemoved,
     BillingInformationUpdated,
     BillingPaymentMethodAdded,
     BillingPaymentMethodRemoved,
@@ -99,6 +102,7 @@ pub enum AuditLogEventType {
     ApiKeyCreate,
     ApiKeyRotate,
     ApiKeyDelete,
+    ApiKeyExpirationUpdate,
     ApiKeyPolicyUpdate,
     SecretStoreEntryCreate,
     SecretStoreEntryUpdate,
@@ -111,9 +115,12 @@ pub enum AuditLogEventType {
     ServiceAccountRolesSet,
     WorkloadIdentityCredentialRegistrationCreate,
     WorkloadIdentityCredentialCreate,
+    WorkloadIdentityCredentialRevoke,
     TrustedIssuerCreate,
     TrustedIssuerUpdate,
     TrustedIssuerDelete,
+    WebhookEndpointCreate,
+    WebhookEndpointDelete,
     AgentCreate,
     AgentDelete,
     AgentUpdate,
@@ -251,6 +258,7 @@ pub enum AuditLogEventType {
     SecretsManagerSecretRevealed,
     SecretsManagerSecretMetadataUpdated,
     SecretsManagerSecretDeleted,
+    SecretsManagerSecretDestroyed,
     SecretsManagerSecretVersionDeleted,
     SecretsManagerSecretVersionRestored,
     RateLimitRuleCreate,
@@ -284,6 +292,10 @@ pub enum AuditLogEventType {
     WorkflowManagedDeploymentCredentialProvisioned,
     WorkflowManagedDeploymentCredentialRevoked,
     WorkflowManagedDeploymentStatusChanged,
+    ObservabilityDestinationCreated,
+    ObservabilityDestinationUpdated,
+    ObservabilityDestinationDeleted,
+    AppDomainRename,
     /// This variant is used for forward compatibility.
     /// If the server sends a value not recognized by the current SDK version,
     /// it will be captured here with the raw string value.
@@ -367,6 +379,7 @@ impl Serialize for AuditLogEventType {
             Self::WorkspaceCreate => serializer.serialize_str("workspace.create"),
             Self::WorkspaceUpdate => serializer.serialize_str("workspace.update"),
             Self::WorkspaceDelete => serializer.serialize_str("workspace.delete"),
+            Self::WorkspaceMembersExport => serializer.serialize_str("workspace.members.export"),
             Self::WorkspaceMemberAdd => serializer.serialize_str("workspace.member.add"),
             Self::WorkspaceMemberRemove => serializer.serialize_str("workspace.member.remove"),
             Self::WorkspaceMemberRoleUpdate => {
@@ -385,6 +398,12 @@ impl Serialize for AuditLogEventType {
             }
             Self::UserGroupWorkspaceUpdate => {
                 serializer.serialize_str("user_group.workspace.update")
+            }
+            Self::EnterpriseAccountUserAdded => {
+                serializer.serialize_str("enterprise_account.user.added")
+            }
+            Self::EnterpriseAccountUserRemoved => {
+                serializer.serialize_str("enterprise_account.user.removed")
             }
             Self::BillingInformationUpdated => {
                 serializer.serialize_str("billing.information.updated")
@@ -501,6 +520,7 @@ impl Serialize for AuditLogEventType {
             Self::ApiKeyCreate => serializer.serialize_str("api_key.create"),
             Self::ApiKeyRotate => serializer.serialize_str("api_key.rotate"),
             Self::ApiKeyDelete => serializer.serialize_str("api_key.delete"),
+            Self::ApiKeyExpirationUpdate => serializer.serialize_str("api_key.expiration.update"),
             Self::ApiKeyPolicyUpdate => serializer.serialize_str("api_key_policy.update"),
             Self::SecretStoreEntryCreate => serializer.serialize_str("secret_store.entry.create"),
             Self::SecretStoreEntryUpdate => serializer.serialize_str("secret_store.entry.update"),
@@ -521,9 +541,14 @@ impl Serialize for AuditLogEventType {
             Self::WorkloadIdentityCredentialCreate => {
                 serializer.serialize_str("workload_identity.credential.create")
             }
+            Self::WorkloadIdentityCredentialRevoke => {
+                serializer.serialize_str("workload_identity.credential.revoke")
+            }
             Self::TrustedIssuerCreate => serializer.serialize_str("trusted_issuer.create"),
             Self::TrustedIssuerUpdate => serializer.serialize_str("trusted_issuer.update"),
             Self::TrustedIssuerDelete => serializer.serialize_str("trusted_issuer.delete"),
+            Self::WebhookEndpointCreate => serializer.serialize_str("webhook_endpoint.create"),
+            Self::WebhookEndpointDelete => serializer.serialize_str("webhook_endpoint.delete"),
             Self::AgentCreate => serializer.serialize_str("agent.create"),
             Self::AgentDelete => serializer.serialize_str("agent.delete"),
             Self::AgentUpdate => serializer.serialize_str("agent.update"),
@@ -793,6 +818,9 @@ impl Serialize for AuditLogEventType {
             Self::SecretsManagerSecretDeleted => {
                 serializer.serialize_str("secrets_manager.secret.deleted")
             }
+            Self::SecretsManagerSecretDestroyed => {
+                serializer.serialize_str("secrets_manager.secret.destroyed")
+            }
             Self::SecretsManagerSecretVersionDeleted => {
                 serializer.serialize_str("secrets_manager.secret.version.deleted")
             }
@@ -864,6 +892,16 @@ impl Serialize for AuditLogEventType {
             Self::WorkflowManagedDeploymentStatusChanged => {
                 serializer.serialize_str("workflow.managed_deployment.status.changed")
             }
+            Self::ObservabilityDestinationCreated => {
+                serializer.serialize_str("observability.destination.created")
+            }
+            Self::ObservabilityDestinationUpdated => {
+                serializer.serialize_str("observability.destination.updated")
+            }
+            Self::ObservabilityDestinationDeleted => {
+                serializer.serialize_str("observability.destination.deleted")
+            }
+            Self::AppDomainRename => serializer.serialize_str("app.domain.rename"),
             Self::__Unknown(val) => serializer.serialize_str(val),
         }
     }
@@ -929,6 +967,7 @@ impl<'de> Deserialize<'de> for AuditLogEventType {
             "workspace.create" => Ok(Self::WorkspaceCreate),
             "workspace.update" => Ok(Self::WorkspaceUpdate),
             "workspace.delete" => Ok(Self::WorkspaceDelete),
+            "workspace.members.export" => Ok(Self::WorkspaceMembersExport),
             "workspace.member.add" => Ok(Self::WorkspaceMemberAdd),
             "workspace.member.remove" => Ok(Self::WorkspaceMemberRemove),
             "workspace.member.role.update" => Ok(Self::WorkspaceMemberRoleUpdate),
@@ -940,6 +979,8 @@ impl<'de> Deserialize<'de> for AuditLogEventType {
             "user_group.workspace.provision" => Ok(Self::UserGroupWorkspaceProvision),
             "user_group.workspace.deprovision" => Ok(Self::UserGroupWorkspaceDeprovision),
             "user_group.workspace.update" => Ok(Self::UserGroupWorkspaceUpdate),
+            "enterprise_account.user.added" => Ok(Self::EnterpriseAccountUserAdded),
+            "enterprise_account.user.removed" => Ok(Self::EnterpriseAccountUserRemoved),
             "billing.information.updated" => Ok(Self::BillingInformationUpdated),
             "billing.payment_method.added" => Ok(Self::BillingPaymentMethodAdded),
             "billing.payment_method.removed" => Ok(Self::BillingPaymentMethodRemoved),
@@ -1005,6 +1046,7 @@ impl<'de> Deserialize<'de> for AuditLogEventType {
             "api_key.create" => Ok(Self::ApiKeyCreate),
             "api_key.rotate" => Ok(Self::ApiKeyRotate),
             "api_key.delete" => Ok(Self::ApiKeyDelete),
+            "api_key.expiration.update" => Ok(Self::ApiKeyExpirationUpdate),
             "api_key_policy.update" => Ok(Self::ApiKeyPolicyUpdate),
             "secret_store.entry.create" => Ok(Self::SecretStoreEntryCreate),
             "secret_store.entry.update" => Ok(Self::SecretStoreEntryUpdate),
@@ -1019,9 +1061,12 @@ impl<'de> Deserialize<'de> for AuditLogEventType {
                 Ok(Self::WorkloadIdentityCredentialRegistrationCreate)
             }
             "workload_identity.credential.create" => Ok(Self::WorkloadIdentityCredentialCreate),
+            "workload_identity.credential.revoke" => Ok(Self::WorkloadIdentityCredentialRevoke),
             "trusted_issuer.create" => Ok(Self::TrustedIssuerCreate),
             "trusted_issuer.update" => Ok(Self::TrustedIssuerUpdate),
             "trusted_issuer.delete" => Ok(Self::TrustedIssuerDelete),
+            "webhook_endpoint.create" => Ok(Self::WebhookEndpointCreate),
+            "webhook_endpoint.delete" => Ok(Self::WebhookEndpointDelete),
             "agent.create" => Ok(Self::AgentCreate),
             "agent.delete" => Ok(Self::AgentDelete),
             "agent.update" => Ok(Self::AgentUpdate),
@@ -1189,6 +1234,7 @@ impl<'de> Deserialize<'de> for AuditLogEventType {
                 Ok(Self::SecretsManagerSecretMetadataUpdated)
             }
             "secrets_manager.secret.deleted" => Ok(Self::SecretsManagerSecretDeleted),
+            "secrets_manager.secret.destroyed" => Ok(Self::SecretsManagerSecretDestroyed),
             "secrets_manager.secret.version.deleted" => {
                 Ok(Self::SecretsManagerSecretVersionDeleted)
             }
@@ -1236,6 +1282,10 @@ impl<'de> Deserialize<'de> for AuditLogEventType {
             "workflow.managed_deployment.status.changed" => {
                 Ok(Self::WorkflowManagedDeploymentStatusChanged)
             }
+            "observability.destination.created" => Ok(Self::ObservabilityDestinationCreated),
+            "observability.destination.updated" => Ok(Self::ObservabilityDestinationUpdated),
+            "observability.destination.deleted" => Ok(Self::ObservabilityDestinationDeleted),
+            "app.domain.rename" => Ok(Self::AppDomainRename),
             _ => Ok(Self::__Unknown(value)),
         }
     }
@@ -1305,6 +1355,7 @@ impl fmt::Display for AuditLogEventType {
             Self::WorkspaceCreate => write!(f, "workspace.create"),
             Self::WorkspaceUpdate => write!(f, "workspace.update"),
             Self::WorkspaceDelete => write!(f, "workspace.delete"),
+            Self::WorkspaceMembersExport => write!(f, "workspace.members.export"),
             Self::WorkspaceMemberAdd => write!(f, "workspace.member.add"),
             Self::WorkspaceMemberRemove => write!(f, "workspace.member.remove"),
             Self::WorkspaceMemberRoleUpdate => write!(f, "workspace.member.role.update"),
@@ -1316,6 +1367,8 @@ impl fmt::Display for AuditLogEventType {
             Self::UserGroupWorkspaceProvision => write!(f, "user_group.workspace.provision"),
             Self::UserGroupWorkspaceDeprovision => write!(f, "user_group.workspace.deprovision"),
             Self::UserGroupWorkspaceUpdate => write!(f, "user_group.workspace.update"),
+            Self::EnterpriseAccountUserAdded => write!(f, "enterprise_account.user.added"),
+            Self::EnterpriseAccountUserRemoved => write!(f, "enterprise_account.user.removed"),
             Self::BillingInformationUpdated => write!(f, "billing.information.updated"),
             Self::BillingPaymentMethodAdded => write!(f, "billing.payment_method.added"),
             Self::BillingPaymentMethodRemoved => write!(f, "billing.payment_method.removed"),
@@ -1389,6 +1442,7 @@ impl fmt::Display for AuditLogEventType {
             Self::ApiKeyCreate => write!(f, "api_key.create"),
             Self::ApiKeyRotate => write!(f, "api_key.rotate"),
             Self::ApiKeyDelete => write!(f, "api_key.delete"),
+            Self::ApiKeyExpirationUpdate => write!(f, "api_key.expiration.update"),
             Self::ApiKeyPolicyUpdate => write!(f, "api_key_policy.update"),
             Self::SecretStoreEntryCreate => write!(f, "secret_store.entry.create"),
             Self::SecretStoreEntryUpdate => write!(f, "secret_store.entry.update"),
@@ -1409,9 +1463,14 @@ impl fmt::Display for AuditLogEventType {
             Self::WorkloadIdentityCredentialCreate => {
                 write!(f, "workload_identity.credential.create")
             }
+            Self::WorkloadIdentityCredentialRevoke => {
+                write!(f, "workload_identity.credential.revoke")
+            }
             Self::TrustedIssuerCreate => write!(f, "trusted_issuer.create"),
             Self::TrustedIssuerUpdate => write!(f, "trusted_issuer.update"),
             Self::TrustedIssuerDelete => write!(f, "trusted_issuer.delete"),
+            Self::WebhookEndpointCreate => write!(f, "webhook_endpoint.create"),
+            Self::WebhookEndpointDelete => write!(f, "webhook_endpoint.delete"),
             Self::AgentCreate => write!(f, "agent.create"),
             Self::AgentDelete => write!(f, "agent.delete"),
             Self::AgentUpdate => write!(f, "agent.update"),
@@ -1593,6 +1652,7 @@ impl fmt::Display for AuditLogEventType {
                 write!(f, "secrets_manager.secret.metadata_updated")
             }
             Self::SecretsManagerSecretDeleted => write!(f, "secrets_manager.secret.deleted"),
+            Self::SecretsManagerSecretDestroyed => write!(f, "secrets_manager.secret.destroyed"),
             Self::SecretsManagerSecretVersionDeleted => {
                 write!(f, "secrets_manager.secret.version.deleted")
             }
@@ -1652,6 +1712,10 @@ impl fmt::Display for AuditLogEventType {
             Self::WorkflowManagedDeploymentStatusChanged => {
                 write!(f, "workflow.managed_deployment.status.changed")
             }
+            Self::ObservabilityDestinationCreated => write!(f, "observability.destination.created"),
+            Self::ObservabilityDestinationUpdated => write!(f, "observability.destination.updated"),
+            Self::ObservabilityDestinationDeleted => write!(f, "observability.destination.deleted"),
+            Self::AppDomainRename => write!(f, "app.domain.rename"),
             Self::__Unknown(val) => write!(f, "{}", val),
         }
     }

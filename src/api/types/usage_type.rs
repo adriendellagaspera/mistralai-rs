@@ -1,10 +1,6 @@
 pub use crate::prelude::*;
 
-/// The UsageType maps a recorded usage to a billable metric in Lago.
-///
-/// For example `UsageType.COMPLETION` maps to `api_tokens` in Lago. A new UsageType is billed only once it is added to
-/// `USAGE_TYPE_TO_LAGO_EVENT_TYPE_MAP` in kazekit.usage, which the job reporting the usage relies on. Types left out of
-/// it, such as `WORKFLOW_EXECUTIONS`, are recorded but not reported to Lago.
+/// Type of usage recorded for the Organization.
 #[non_exhaustive]
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub enum UsageType {

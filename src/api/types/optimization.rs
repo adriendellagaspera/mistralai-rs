@@ -4,6 +4,8 @@ pub use crate::prelude::*;
 pub struct Optimization {
     #[serde(default)]
     pub algorithm: String,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub config: Option<HashMap<String, Option<JsonValue>>>,
     #[serde(default)]
     #[serde(with = "crate::core::flexible_datetime::offset")]
     pub created_at: DateTime<FixedOffset>,
@@ -56,6 +58,7 @@ impl Optimization {
 #[non_exhaustive]
 pub struct OptimizationBuilder {
     algorithm: Option<String>,
+    config: Option<HashMap<String, Option<JsonValue>>>,
     created_at: Option<DateTime<FixedOffset>>,
     creator_id: Option<String>,
     creator_type: Option<PrincipalType>,
@@ -79,6 +82,11 @@ pub struct OptimizationBuilder {
 impl OptimizationBuilder {
     pub fn algorithm(mut self, value: impl Into<String>) -> Self {
         self.algorithm = Some(value.into());
+        self
+    }
+
+    pub fn config(mut self, value: HashMap<String, Option<JsonValue>>) -> Self {
+        self.config = Some(value);
         self
     }
 
@@ -188,6 +196,7 @@ impl OptimizationBuilder {
             algorithm: self
                 .algorithm
                 .ok_or_else(|| BuildError::missing_field("algorithm"))?,
+            config: self.config,
             created_at: self
                 .created_at
                 .ok_or_else(|| BuildError::missing_field("created_at"))?,

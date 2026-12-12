@@ -38,6 +38,12 @@ pub struct UsageQueryRowOut {
     /// Organization ID.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub organization_id: Option<String>,
+    /// ID of the resource the usage is attributed to, such as a workflow ID.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub resource_id: Option<String>,
+    /// Version of the resource the usage is attributed to, when the resource is versioned.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub resource_version: Option<String>,
     /// Service account ID.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub service_account_id: Option<String>,
@@ -91,6 +97,8 @@ pub struct UsageQueryRowOutBuilder {
     customer_tier: Option<String>,
     nb_api_calls: Option<i64>,
     organization_id: Option<String>,
+    resource_id: Option<String>,
+    resource_version: Option<String>,
     service_account_id: Option<String>,
     service_tier: Option<String>,
     time_bucket: Option<DateTime<FixedOffset>>,
@@ -164,6 +172,16 @@ impl UsageQueryRowOutBuilder {
         self
     }
 
+    pub fn resource_id(mut self, value: impl Into<String>) -> Self {
+        self.resource_id = Some(value.into());
+        self
+    }
+
+    pub fn resource_version(mut self, value: impl Into<String>) -> Self {
+        self.resource_version = Some(value.into());
+        self
+    }
+
     pub fn service_account_id(mut self, value: impl Into<String>) -> Self {
         self.service_account_id = Some(value.into());
         self
@@ -229,6 +247,8 @@ impl UsageQueryRowOutBuilder {
             customer_tier: self.customer_tier,
             nb_api_calls: self.nb_api_calls,
             organization_id: self.organization_id,
+            resource_id: self.resource_id,
+            resource_version: self.resource_version,
             service_account_id: self.service_account_id,
             service_tier: self.service_tier,
             time_bucket: self.time_bucket,

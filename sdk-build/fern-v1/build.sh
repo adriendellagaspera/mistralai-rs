@@ -115,17 +115,11 @@ PY
   rm -rf "$FERN_DIR/generated" "$FERN_DIR/generated-$style"
   (
     cd "$WORKSPACE"
-    fern generate --target rust --guest --force --log-level info
+    fern generate --target rust --local --force --log-level info
   ) 2>&1 | tee "$WORKSPACE/fern-generate-$style.log"
   test -f "$FERN_DIR/generated/Cargo.toml"
 
-  # Apply strict, tested compatibility workarounds for known Fern v1 defects.
-  python3 "$WORKSPACE/patch_generated_sdk.py" "$FERN_DIR/generated/src"
-  python3 "$WORKSPACE/patch_generated_streaming.py" "$FERN_DIR/generated/src"
-  # The compatibility patch introduces longer expressions than rustfmt allows.
-  # Normalize the generated tree, then require the subsequent --check to pass.
-  cargo fmt --manifest-path "$FERN_DIR/generated/Cargo.toml"
-
+  # Inspect pristine Fern output; never rewrite generated Rust.
   # Inventory before compilation: a broken generated crate must not hide the
   # request type names or public method signatures being compared.
   inventory_query_types "$style"

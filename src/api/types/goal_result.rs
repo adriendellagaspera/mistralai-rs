@@ -3,6 +3,8 @@ pub use crate::prelude::*;
 #[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq)]
 pub struct GoalResult {
     #[serde(skip_serializing_if = "Option::is_none")]
+    pub missing: Option<Vec<MissingGoalItem>>,
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub passed: Option<bool>,
     #[serde(default)]
     pub results: Vec<GoalResultItem>,
@@ -17,11 +19,17 @@ impl GoalResult {
 #[derive(Clone, PartialEq, Default, Debug)]
 #[non_exhaustive]
 pub struct GoalResultBuilder {
+    missing: Option<Vec<MissingGoalItem>>,
     passed: Option<bool>,
     results: Option<Vec<GoalResultItem>>,
 }
 
 impl GoalResultBuilder {
+    pub fn missing(mut self, value: Vec<MissingGoalItem>) -> Self {
+        self.missing = Some(value);
+        self
+    }
+
     pub fn passed(mut self, value: bool) -> Self {
         self.passed = Some(value);
         self
@@ -37,6 +45,7 @@ impl GoalResultBuilder {
     /// - [`results`](GoalResultBuilder::results)
     pub fn build(self) -> Result<GoalResult, BuildError> {
         Ok(GoalResult {
+            missing: self.missing,
             passed: self.passed,
             results: self
                 .results

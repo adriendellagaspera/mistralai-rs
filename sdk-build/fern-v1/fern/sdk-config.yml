@@ -1,6 +1,6 @@
 schemaVersion: sdk-config/v1
 sdkName: Mistral AI
-sdkVersion: "0.5.0"
+sdkVersion: "0.5.1"
 source:
   specs:
     - id: mistral

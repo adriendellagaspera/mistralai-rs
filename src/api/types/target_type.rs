@@ -6,6 +6,7 @@ pub enum TargetType {
     User,
     UserGroup,
     Organization,
+    EnterpriseAccount,
     Workspace,
     ApiKey,
     AdminApiKey,
@@ -59,6 +60,8 @@ pub enum TargetType {
     TrustedIssuer,
     Workflow,
     Schedule,
+    ObservabilityDestination,
+    WebhookEndpoint,
     /// This variant is used for forward compatibility.
     /// If the server sends a value not recognized by the current SDK version,
     /// it will be captured here with the raw string value.
@@ -70,6 +73,7 @@ impl Serialize for TargetType {
             Self::User => serializer.serialize_str("USER"),
             Self::UserGroup => serializer.serialize_str("USER_GROUP"),
             Self::Organization => serializer.serialize_str("ORGANIZATION"),
+            Self::EnterpriseAccount => serializer.serialize_str("ENTERPRISE_ACCOUNT"),
             Self::Workspace => serializer.serialize_str("WORKSPACE"),
             Self::ApiKey => serializer.serialize_str("API_KEY"),
             Self::AdminApiKey => serializer.serialize_str("ADMIN_API_KEY"),
@@ -123,6 +127,8 @@ impl Serialize for TargetType {
             Self::TrustedIssuer => serializer.serialize_str("TRUSTED_ISSUER"),
             Self::Workflow => serializer.serialize_str("WORKFLOW"),
             Self::Schedule => serializer.serialize_str("SCHEDULE"),
+            Self::ObservabilityDestination => serializer.serialize_str("OBSERVABILITY_DESTINATION"),
+            Self::WebhookEndpoint => serializer.serialize_str("WEBHOOK_ENDPOINT"),
             Self::__Unknown(val) => serializer.serialize_str(val),
         }
     }
@@ -135,6 +141,7 @@ impl<'de> Deserialize<'de> for TargetType {
             "USER" => Ok(Self::User),
             "USER_GROUP" => Ok(Self::UserGroup),
             "ORGANIZATION" => Ok(Self::Organization),
+            "ENTERPRISE_ACCOUNT" => Ok(Self::EnterpriseAccount),
             "WORKSPACE" => Ok(Self::Workspace),
             "API_KEY" => Ok(Self::ApiKey),
             "ADMIN_API_KEY" => Ok(Self::AdminApiKey),
@@ -188,6 +195,8 @@ impl<'de> Deserialize<'de> for TargetType {
             "TRUSTED_ISSUER" => Ok(Self::TrustedIssuer),
             "WORKFLOW" => Ok(Self::Workflow),
             "SCHEDULE" => Ok(Self::Schedule),
+            "OBSERVABILITY_DESTINATION" => Ok(Self::ObservabilityDestination),
+            "WEBHOOK_ENDPOINT" => Ok(Self::WebhookEndpoint),
             _ => Ok(Self::__Unknown(value)),
         }
     }
@@ -199,6 +208,7 @@ impl fmt::Display for TargetType {
             Self::User => write!(f, "USER"),
             Self::UserGroup => write!(f, "USER_GROUP"),
             Self::Organization => write!(f, "ORGANIZATION"),
+            Self::EnterpriseAccount => write!(f, "ENTERPRISE_ACCOUNT"),
             Self::Workspace => write!(f, "WORKSPACE"),
             Self::ApiKey => write!(f, "API_KEY"),
             Self::AdminApiKey => write!(f, "ADMIN_API_KEY"),
@@ -252,6 +262,8 @@ impl fmt::Display for TargetType {
             Self::TrustedIssuer => write!(f, "TRUSTED_ISSUER"),
             Self::Workflow => write!(f, "WORKFLOW"),
             Self::Schedule => write!(f, "SCHEDULE"),
+            Self::ObservabilityDestination => write!(f, "OBSERVABILITY_DESTINATION"),
+            Self::WebhookEndpoint => write!(f, "WEBHOOK_ENDPOINT"),
             Self::__Unknown(val) => write!(f, "{}", val),
         }
     }

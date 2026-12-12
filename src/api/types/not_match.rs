@@ -25,6 +25,13 @@ pub enum NotMatch {
         data: Box<Not>,
     },
 
+    #[serde(rename = "contains")]
+    #[non_exhaustive]
+    Contains {
+        #[serde(flatten)]
+        data: Contains,
+    },
+
     #[serde(rename = "equal")]
     #[non_exhaustive]
     Equal {
@@ -64,6 +71,10 @@ impl NotMatch {
 
     pub fn not(data: Box<Not>) -> Self {
         Self::Not { data }
+    }
+
+    pub fn contains(data: Contains) -> Self {
+        Self::Contains { data }
     }
 
     pub fn equal(data: Equal) -> Self {

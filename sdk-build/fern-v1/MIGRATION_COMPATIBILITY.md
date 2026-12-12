@@ -1,4 +1,7 @@
-# Fern Rust v1 compatibility review
+# Historical Fern v1 compatibility review
+
+The findings below describe the previous patch-based investigation on the 347-operation source. The patches are not part of the native candidate path; all capabilities must be revalidated against the current source.
+
 
 The current production inventory declares 347 HTTP operations and 349 public
 method paths. The two additional method paths are the streaming aliases

@@ -1,25 +1,9 @@
-# Fern v1 validation scope
+# Native Fern v1 validation scope
 
-The candidate is generated from the same 347-operation OpenAPI source and
-reviewed surface policy as the current production inventory.
+Baseline: main 5f9b9e4bf34a32f8cbb73be6c93588ca8c7d874e, SDK 0.5.1, 356 HTTP operations, 358 public method paths, zero excluded. Actual counts must be taken from the new resolution and generated inventories, not historical notes.
 
-- 347 HTTP operations, zero excluded.
-- 349 expected public method paths: 347 operation methods plus the
-  `chat.complete_stream` and `fim.complete_stream` aliases for conditional
-  SSE responses.
-- 1,770 public schema types in the checked-in surface inventory.
-- Both `wrapped` and `inline` request-parameter styles are generated and
-  compiled; their public function and query-type inventories must match.
+The native candidate must preserve required API and runtime contracts, including conditional SSE, multipart SSE and binary uploads/downloads, OAuth token refresh, request executor and custom HTTP client injection, raw responses, pagination, query helpers and resource topology or explicitly reviewed breaking changes. Historical patch-based results are not evidence of native support.
 
-Fern Rust v1.0.0 compatibility patches are applied before inventories and
-compilation. They preserve the five one-value wire schemas as typed Rust enums
-(`vespa`, `assistant`, `client_credentials`, `function`, and `code`);
-correct multipart JSON/binary encoding; remove the incorrect Serde default on
-a required enum; and restore the two conditional SSE methods. The patch tests
-assert exact generator output and fail on drift.
+The migration CI must generate both parameter styles with the pinned local adapter, retain logs and untouched candidate archives, and pass formatting, compilation, Clippy, generated-crate tests and the repository integration tests. Differences between parameter styles are recorded for review; a passing compile does not prove complete semantic parity. The production SDK and its checks remain unchanged. No production cutover or publication is authorized by this diagnostic.
 
-The generated candidate CI validates formatting, compilation, Clippy and test
-target execution. It does not yet replace the checked-in `src/` tree or prove
-runtime parity. The existing transport contract tests and downstream examples
-must be ported to the Fern v1 runtime before the production cutover can be
-considered complete.
+Status: pending new CI. Local adapter access and all native capabilities remain unverified.

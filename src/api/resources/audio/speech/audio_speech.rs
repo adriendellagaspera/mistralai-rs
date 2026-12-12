@@ -51,6 +51,7 @@ impl SpeechClient {
     ///                 response_format: None,
     ///                 stream: None,
     ///                 voice_id: None,
+    ///                 watermarking: None,
     ///             },
     ///             None,
     ///         )

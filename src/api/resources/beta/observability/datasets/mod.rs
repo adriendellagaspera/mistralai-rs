@@ -102,6 +102,7 @@ impl DatasetsClient {
     ///             &CreateDatasetRequest {
     ///                 description: "description".to_string(),
     ///                 name: "name".to_string(),
+    ///                 metadata: None,
     ///             },
     ///             None,
     ///         )
@@ -430,63 +431,6 @@ impl DatasetsClient {
             .await
     }
 
-    /// Populate the dataset with records from playground conversations
-    ///
-    /// # Arguments
-    ///
-    /// * `dataset_id` - Dataset UUID or workspace-scoped slug. UUID-shaped values are always interpreted as dataset IDs.
-    /// * `options` - Additional request options such as headers, timeout, etc.
-    ///
-    /// # Returns
-    ///
-    /// JSON response from the API
-    ///
-    /// # Examples
-    ///
-    /// ```no_run
-    /// use mistralai_sdk::prelude::*;
-    ///
-    /// #[tokio::main]
-    /// async fn main() {
-    ///     let config = ClientConfig {
-    ///         token: Some("<token>".to_string()),
-    ///         ..Default::default()
-    ///     };
-    ///     let client = Mistral::new(config).expect("Failed to build client");
-    ///     client
-    ///         .beta
-    ///         .observability
-    ///         .datasets
-    ///         .import_from_playground(
-    ///             &"dataset_id".to_string(),
-    ///             &ImportDatasetFromPlaygroundRequest {
-    ///                 conversation_ids: vec!["conversation_ids".to_string()],
-    ///             },
-    ///             None,
-    ///         )
-    ///         .await;
-    /// }
-    /// ```
-    pub async fn import_from_playground(
-        &self,
-        dataset_id: &str,
-        request: &ImportDatasetFromPlaygroundRequest,
-        options: Option<RequestOptions>,
-    ) -> Result<DatasetImportTask, ApiError> {
-        self.http_client
-            .execute_request(
-                Method::POST,
-                &format!(
-                    "v1/observability/datasets/{}/imports/from-playground",
-                    dataset_id
-                ),
-                Some(serde_json::to_value(request).map_err(ApiError::Serialization)?),
-                None,
-                options,
-            )
-            .await
-    }
-
     /// Starts an asynchronous import of the requested telemetry spans. References not returned by the tenant-scoped telemetry query are skipped without distinguishing absence from access restrictions.
     ///
     /// # Arguments
@@ -564,6 +508,8 @@ impl DatasetsClient {
     /// # Arguments
     ///
     /// * `dataset_id` - Dataset UUID or workspace-scoped slug. UUID-shaped values are always interpreted as dataset IDs.
+    /// * `split` - Only the records of this split: those whose label at `split_path` equals it, as text.
+    /// * `split_path` - Where the split label is read in each record: `payload` or `properties`, then the nested keys, separated by dots. Only used with `split`.
     /// * `options` - Additional request options such as headers, timeout, etc.
     ///
     /// # Returns
@@ -608,6 +554,8 @@ impl DatasetsClient {
                 &format!("v1/observability/datasets/{}/records", dataset_id),
                 None,
                 QueryBuilder::new()
+                    .serialize("split", request.split.clone())
+                    .string("split_path", request.split_path.clone())
                     .int("page_size", request.page_size.clone())
                     .int("page", request.page.clone())
                     .build(),
@@ -668,6 +616,66 @@ impl DatasetsClient {
             .execute_request(
                 Method::POST,
                 &format!("v1/observability/datasets/{}/records", dataset_id),
+                Some(serde_json::to_value(request).map_err(ApiError::Serialization)?),
+                None,
+                options,
+            )
+            .await
+    }
+
+    /// Creates 1 to 100 records in one transaction: if one record is invalid, none is created. Records are returned in the request order.
+    ///
+    /// # Arguments
+    ///
+    /// * `dataset_id` - Dataset UUID or workspace-scoped slug. UUID-shaped values are always interpreted as dataset IDs.
+    /// * `options` - Additional request options such as headers, timeout, etc.
+    ///
+    /// # Returns
+    ///
+    /// JSON response from the API
+    ///
+    /// # Examples
+    ///
+    /// ```no_run
+    /// use mistralai_sdk::prelude::*;
+    ///
+    /// #[tokio::main]
+    /// async fn main() {
+    ///     let config = ClientConfig {
+    ///         token: Some("<token>".to_string()),
+    ///         ..Default::default()
+    ///     };
+    ///     let client = Mistral::new(config).expect("Failed to build client");
+    ///     client
+    ///         .beta
+    ///         .observability
+    ///         .datasets
+    ///         .create_records(
+    ///             &"dataset_id".to_string(),
+    ///             &CreateDatasetRecordsRequest {
+    ///                 records: vec![CreateDatasetRecordsItem {
+    ///                     payload: DatasetRecordPayload(HashMap::from([(
+    ///                         "key".to_string(),
+    ///                         serde_json::json!("value"),
+    ///                     )])),
+    ///                     ..Default::default()
+    ///                 }],
+    ///             },
+    ///             None,
+    ///         )
+    ///         .await;
+    /// }
+    /// ```
+    pub async fn create_records(
+        &self,
+        dataset_id: &str,
+        request: &CreateDatasetRecordsRequest,
+        options: Option<RequestOptions>,
+    ) -> Result<CreateDatasetRecordsResponse, ApiError> {
+        self.http_client
+            .execute_request(
+                Method::POST,
+                &format!("v1/observability/datasets/{}/records/bulk", dataset_id),
                 Some(serde_json::to_value(request).map_err(ApiError::Serialization)?),
                 None,
                 options,
