@@ -1,0 +1,86 @@
+name: Materialize reviewed upstream candidate 224
+on:
+  push:
+    branches: [ci/materialize-upstream-224-6885d206]
+permissions: {}
+jobs:
+  materialize:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: 6885d2062de28c5e92c8dd5db1c12036506ce7f9
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Fetch and verify exact native generation artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 6885d2062de28c5e92c8dd5db1c12036506ce7f9
+          test "$(git rev-parse origin/main)" = 898f8d38e95f80b6a0d8fdb526b878db3c2a8c31
+          gh api repos/adriendellagaspera/mistralai-rs/actions/artifacts/16502363278/zip > "$RUNNER_TEMP/generated.zip"
+          echo "db2f3f9c7167f092d51dcf9bb0975258deb97b4217e781a0f0fa11140ef2f550  $RUNNER_TEMP/generated.zip" | sha256sum --check -
+          python3 - "$RUNNER_TEMP/generated.zip" "$RUNNER_TEMP/candidate" <<'PY'
+          import json, pathlib, sys, zipfile
+          archive, dest = sys.argv[1:]
+          with zipfile.ZipFile(archive) as z:
+              names = z.namelist()
+              assert len(names) == len(set(names)) == 1727
+              assert z.testzip() is None
+              for n in names:
+                  p = pathlib.PurePosixPath(n)
+                  assert not p.is_absolute() and '..' not in p.parts
+                  assert n.startswith('generated/src/') or n in {'inventory.candidate.json', 'compatibility-report.json'}, n
+              inventory = json.loads(z.read('inventory.candidate.json'))
+              assert inventory['source_operation_count'] == inventory['published_operation_count'] == 356
+              assert inventory['excluded_operation_count'] == 0
+              assert inventory['public_method_count'] == 358
+              assert not any(inventory['verification'].values())
+              z.extractall(dest)
+          PY
+          rm -rf src
+          cp -a "$RUNNER_TEMP/candidate/generated/src" src
+          cp "$RUNNER_TEMP/candidate/inventory.candidate.json" sdk-build/fern/inventory.json
+          cp "$RUNNER_TEMP/candidate/compatibility-report.json" sdk-build/fern/compatibility-report.json
+          diff -qr "$RUNNER_TEMP/candidate/generated/src" src
+          cmp "$RUNNER_TEMP/candidate/inventory.candidate.json" sdk-build/fern/inventory.json
+      - name: Regenerate official evidence against the NEW inventory
+        run: |
+          python3 -m pip install --disable-pip-version-check PyYAML==6.0.3
+          python3 sdk-build/official-sdks/update.py update
+          python3 sdk-build/official-sdks/update.py check
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          inv = json.loads(Path('sdk-build/fern/inventory.json').read_text())
+          assert inv['source_operation_count'] == 356
+          report = Path('sdk-build/official-sdks/PARITY_AUDIT.md').read_text()
+          assert '| Published OpenAPI operations | 356 |' in report
+          PY
+      - name: Commit only exact generated output and regenerated evidence to isolated candidate ref
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A src sdk-build/fern/inventory.json sdk-build/fern/compatibility-report.json sdk-build/official-sdks/surface.json sdk-build/official-sdks/parity-audit.json sdk-build/official-sdks/PARITY_AUDIT.md
+          git diff --cached --stat
+          git commit -m 'chore: materialize Fern upstream SDK and regenerate official evidence'
+          test "$(git rev-parse HEAD^)" = 6885d2062de28c5e92c8dd5db1c12036506ce7f9
+          gh auth setup-git
+          git push origin HEAD:refs/heads/ci/upstream-224-candidate-6885d206
+      - name: Validate materialized candidate without weakening checks
+        run: |
+          cargo fmt --all --check
+          cargo check --locked --all-features
+          cargo clippy --locked --all-features -- -D clippy::correctness -D clippy::suspicious
+          cargo test --locked --all-features --all-targets
+          python3 -m unittest discover -s sdk-build -p 'test_*.py'
+          python3 -m unittest discover -s .github/scripts -p 'test_*.py'
+          python3 sdk-build/fern/api_check.py
