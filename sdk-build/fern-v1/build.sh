@@ -115,7 +115,16 @@ PY
   rm -rf "$FERN_DIR/generated" "$FERN_DIR/generated-$style"
   (
     cd "$WORKSPACE"
-    fern generate --target rust --local --force --log-level info
+    case "${FERN_V1_MODE:-remote}" in
+      remote)
+        : "${FERN_TOKEN:?Set FERN_TOKEN for authenticated Fern cloud generation}"
+        fern generate --target rust --no-replay --force --log-level info
+        ;;
+      local)
+        fern generate --target rust --local --no-replay --force --log-level info
+        ;;
+      *) echo "Invalid FERN_V1_MODE (expected remote or local)" >&2; exit 2 ;;
+    esac
   ) 2>&1 | tee "$WORKSPACE/fern-generate-$style.log"
   test -f "$FERN_DIR/generated/Cargo.toml"
 
