@@ -50,6 +50,39 @@ pub enum TranscriptionStreamEventsData {
         text: String,
     },
 
+    #[serde(rename = "turn.eager_end")]
+    #[non_exhaustive]
+    TurnEagerEnd {
+        #[serde(default)]
+        #[serde(with = "crate::core::number_serializers")]
+        time_s: f64,
+    },
+
+    #[serde(rename = "turn.end")]
+    #[non_exhaustive]
+    TurnEnd {
+        end_reason: TurnDetectionEndReason,
+        #[serde(default)]
+        #[serde(with = "crate::core::number_serializers")]
+        time_s: f64,
+    },
+
+    #[serde(rename = "turn.resume")]
+    #[non_exhaustive]
+    TurnResume {
+        #[serde(default)]
+        #[serde(with = "crate::core::number_serializers")]
+        time_s: f64,
+    },
+
+    #[serde(rename = "turn.start")]
+    #[non_exhaustive]
+    TurnStart {
+        #[serde(default)]
+        #[serde(with = "crate::core::number_serializers")]
+        time_s: f64,
+    },
+
     /// Catch-all variant for unrecognized discriminant values.
     /// If the server sends a discriminant not recognized by the current SDK
     /// version, the raw payload is captured here so callers can still inspect it.
@@ -83,6 +116,22 @@ impl TranscriptionStreamEventsData {
 
     pub fn transcription_text_delta(text: String) -> Self {
         Self::TranscriptionTextDelta { text }
+    }
+
+    pub fn turn_eager_end(time_s: f64) -> Self {
+        Self::TurnEagerEnd { time_s }
+    }
+
+    pub fn turn_end(end_reason: TurnDetectionEndReason, time_s: f64) -> Self {
+        Self::TurnEnd { end_reason, time_s }
+    }
+
+    pub fn turn_resume(time_s: f64) -> Self {
+        Self::TurnResume { time_s }
+    }
+
+    pub fn turn_start(time_s: f64) -> Self {
+        Self::TurnStart { time_s }
     }
 
     pub fn transcription_done_with_language(

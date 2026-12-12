@@ -108,7 +108,7 @@ impl SessionsClient {
             .await
     }
 
-    /// Stop an audio agent session and release its resources.
+    /// Use POST /v1/audio/sessions/{session_id}/close instead.
     ///
     /// # Arguments
     ///
@@ -133,11 +133,11 @@ impl SessionsClient {
     ///     client
     ///         .audio
     ///         .sessions
-    ///         .close(&"session_id".to_string(), None)
+    ///         .close_legacy(&"session_id".to_string(), None)
     ///         .await;
     /// }
     /// ```
-    pub async fn close(
+    pub async fn close_legacy(
         &self,
         session_id: &str,
         options: Option<RequestOptions>,
@@ -204,6 +204,53 @@ impl SessionsClient {
                 Method::PATCH,
                 &format!("v1/audio/sessions/{}", session_id),
                 Some(serde_json::to_value(request).map_err(ApiError::Serialization)?),
+                None,
+                options,
+            )
+            .await
+    }
+
+    /// Close an audio agent session: the agent leaves and a phone call hangs up.
+    ///
+    /// The session stays readable. Closing a closed session succeeds.
+    ///
+    /// # Arguments
+    ///
+    /// * `options` - Additional request options such as headers, timeout, etc.
+    ///
+    /// # Returns
+    ///
+    /// Empty response
+    ///
+    /// # Examples
+    ///
+    /// ```no_run
+    /// use mistralai_sdk::prelude::*;
+    ///
+    /// #[tokio::main]
+    /// async fn main() {
+    ///     let config = ClientConfig {
+    ///         token: Some("<token>".to_string()),
+    ///         ..Default::default()
+    ///     };
+    ///     let client = Mistral::new(config).expect("Failed to build client");
+    ///     client
+    ///         .audio
+    ///         .sessions
+    ///         .close(&"session_id".to_string(), None)
+    ///         .await;
+    /// }
+    /// ```
+    pub async fn close(
+        &self,
+        session_id: &str,
+        options: Option<RequestOptions>,
+    ) -> Result<(), ApiError> {
+        self.http_client
+            .execute_request(
+                Method::POST,
+                &format!("v1/audio/sessions/{}/close", session_id),
+                None,
                 None,
                 options,
             )

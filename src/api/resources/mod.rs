@@ -11,6 +11,7 @@
 //! - **models**
 //! - **ocr**
 //! - **responses**
+//! - **watermarking**
 //! - **workflows**
 //! - **events**
 //! - **Audio**
@@ -34,6 +35,7 @@ pub mod models;
 pub mod ocr;
 pub mod realtime;
 pub mod responses;
+pub mod watermarking;
 pub mod workflows;
 pub struct Mistral {
     pub config: ClientConfig,
@@ -46,6 +48,7 @@ pub struct Mistral {
     pub models: ModelsClient,
     pub ocr: OcrClient,
     pub responses: ResponsesClient,
+    pub watermarking: WatermarkingClient,
     pub workflows: WorkflowsClient,
     pub events: EventsClient,
     pub audio: AudioClient,
@@ -67,6 +70,7 @@ impl Mistral {
             models: ModelsClient::new(config.clone())?,
             ocr: OcrClient::new(config.clone())?,
             responses: ResponsesClient::new(config.clone())?,
+            watermarking: WatermarkingClient::new(config.clone())?,
             workflows: WorkflowsClient::new(config.clone())?,
             events: EventsClient::new(config.clone())?,
             audio: AudioClient::new(config.clone())?,
@@ -91,4 +95,5 @@ pub use models::ModelsClient;
 pub use ocr::OcrClient;
 pub use realtime::RealtimeClient;
 pub use responses::ResponsesClient;
+pub use watermarking::WatermarkingClient;
 pub use workflows::WorkflowsClient;

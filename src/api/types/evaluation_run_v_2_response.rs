@@ -12,6 +12,8 @@ pub struct EvaluationRunV2Response {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub dataset_id: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
+    pub dataset_query: Option<DatasetQuery>,
+    #[serde(skip_serializing_if = "Option::is_none")]
     #[serde(default)]
     #[serde(with = "crate::core::flexible_datetime::offset::option")]
     pub deleted_at: Option<DateTime<FixedOffset>>,
@@ -47,7 +49,7 @@ pub struct EvaluationRunV2Response {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub run_info: Option<HashMap<String, Option<JsonValue>>>,
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub run_scores: Option<HashMap<String, EvaluationRunScoreV2>>,
+    pub run_scores: Option<HashMap<String, EvaluationRunRunScoreV2>>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub statistics: Option<HashMap<String, EvaluatorStatistics>>,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -74,6 +76,7 @@ pub struct EvaluationRunV2ResponseBuilder {
     creator_id: Option<String>,
     creator_type: Option<PrincipalType>,
     dataset_id: Option<String>,
+    dataset_query: Option<DatasetQuery>,
     deleted_at: Option<DateTime<FixedOffset>>,
     description: Option<String>,
     evaluation_id: Option<String>,
@@ -89,7 +92,7 @@ pub struct EvaluationRunV2ResponseBuilder {
     record_count: Option<i64>,
     run_evaluators: Option<Vec<EvaluatorV2>>,
     run_info: Option<HashMap<String, Option<JsonValue>>>,
-    run_scores: Option<HashMap<String, EvaluationRunScoreV2>>,
+    run_scores: Option<HashMap<String, EvaluationRunRunScoreV2>>,
     statistics: Option<HashMap<String, EvaluatorStatistics>>,
     status: Option<String>,
     system: Option<SystemV2>,
@@ -115,6 +118,11 @@ impl EvaluationRunV2ResponseBuilder {
 
     pub fn dataset_id(mut self, value: impl Into<String>) -> Self {
         self.dataset_id = Some(value.into());
+        self
+    }
+
+    pub fn dataset_query(mut self, value: DatasetQuery) -> Self {
+        self.dataset_query = Some(value);
         self
     }
 
@@ -193,7 +201,7 @@ impl EvaluationRunV2ResponseBuilder {
         self
     }
 
-    pub fn run_scores(mut self, value: HashMap<String, EvaluationRunScoreV2>) -> Self {
+    pub fn run_scores(mut self, value: HashMap<String, EvaluationRunRunScoreV2>) -> Self {
         self.run_scores = Some(value);
         self
     }
@@ -245,6 +253,7 @@ impl EvaluationRunV2ResponseBuilder {
                 .ok_or_else(|| BuildError::missing_field("creator_id"))?,
             creator_type: self.creator_type,
             dataset_id: self.dataset_id,
+            dataset_query: self.dataset_query,
             deleted_at: self.deleted_at,
             description: self.description,
             evaluation_id: self

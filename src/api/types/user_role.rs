@@ -1,5 +1,6 @@
 pub use crate::prelude::*;
 
+/// Deprecated role code. Use the role names that `GET /v1/admin/roles` returns.
 #[non_exhaustive]
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub enum UserRole {

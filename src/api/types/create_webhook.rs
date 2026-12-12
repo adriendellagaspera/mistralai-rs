@@ -2,13 +2,16 @@ pub use crate::prelude::*;
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 pub struct CreateWebhook {
+    /// What this webhook is used for
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
     /// Encryption key used to decrypt webhook payloads
     #[serde(skip_serializing_if = "Option::is_none")]
     pub encryption_key: Option<String>,
-    /// Pattern for a unique event identifier used to deduplicate deliveries, with {body.<path>} and {headers.<Header-Name>} placeholders, eg {body.id} or {body.event_id}.{headers.X-Delivery-Id}. Defaults to a hash of the request body
+    /// Pattern for a unique event identifier used to deduplicate deliveries, with {body.&lt;path&gt;} and {headers.&lt;Header-Name&gt;} placeholders, eg {body.id} or {body.event_id}.{headers.X-Delivery-Id}. Defaults to a hash of the request body
     #[serde(skip_serializing_if = "Option::is_none")]
     pub event_id_pattern: Option<String>,
-    /// Pattern for the event type, with {body.<path>} and {headers.<Header-Name>} placeholders, eg {body.type} or {headers.X-GitHub-Event}
+    /// Pattern for the event type, with {body.&lt;path&gt;} and {headers.&lt;Header-Name&gt;} placeholders, eg {body.type} or {headers.X-GitHub-Event}
     #[serde(skip_serializing_if = "Option::is_none")]
     pub event_type_pattern: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -34,11 +37,15 @@ pub struct CreateWebhook {
     /// Pattern for signature payload, eg {body} or {timestamp}.{body}
     #[serde(skip_serializing_if = "Option::is_none")]
     pub signature_payload_pattern: Option<String>,
+    /// HTTP status code returned for accepted deliveries, eg 200
     #[serde(skip_serializing_if = "Option::is_none")]
     pub success_status_code: Option<i64>,
-    /// Regex to extract the timestamp from the signature header, used as {timestamp}, eg t=([^,]+)
+    /// Regex to extract the timestamp from the rendered timestamp_pattern (the signature header by default), used as {timestamp}, eg t=([^,]+). Defaults to the whole value when timestamp_pattern is set
     #[serde(skip_serializing_if = "Option::is_none")]
     pub timestamp_extractor_regex: Option<String>,
+    /// Pattern for the timestamp used as {timestamp}, with {body.&lt;path&gt;} and {headers.&lt;Header-Name&gt;} placeholders, eg {headers.X-Slack-Request-Timestamp} or {body.webhookTimestamp}. Defaults to the signature header when timestamp_extractor_regex is set
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub timestamp_pattern: Option<String>,
     /// Token the provider echoes back when verifying the URL. Required for WhatsApp (paste the same value in the Verify token field of the Meta App Dashboard), forbidden for other providers
     #[serde(skip_serializing_if = "Option::is_none")]
     pub url_verification_token: Option<String>,
@@ -56,6 +63,7 @@ impl CreateWebhook {
 #[derive(Clone, PartialEq, Default, Debug)]
 #[non_exhaustive]
 pub struct CreateWebhookBuilder {
+    description: Option<String>,
     encryption_key: Option<String>,
     event_id_pattern: Option<String>,
     event_type_pattern: Option<String>,
@@ -71,11 +79,17 @@ pub struct CreateWebhookBuilder {
     signature_payload_pattern: Option<String>,
     success_status_code: Option<i64>,
     timestamp_extractor_regex: Option<String>,
+    timestamp_pattern: Option<String>,
     url_verification_token: Option<String>,
     validity_period_second: Option<i64>,
 }
 
 impl CreateWebhookBuilder {
+    pub fn description(mut self, value: impl Into<String>) -> Self {
+        self.description = Some(value.into());
+        self
+    }
+
     pub fn encryption_key(mut self, value: impl Into<String>) -> Self {
         self.encryption_key = Some(value.into());
         self
@@ -151,6 +165,11 @@ impl CreateWebhookBuilder {
         self
     }
 
+    pub fn timestamp_pattern(mut self, value: impl Into<String>) -> Self {
+        self.timestamp_pattern = Some(value.into());
+        self
+    }
+
     pub fn url_verification_token(mut self, value: impl Into<String>) -> Self {
         self.url_verification_token = Some(value.into());
         self
@@ -167,6 +186,7 @@ impl CreateWebhookBuilder {
     /// - [`provider`](CreateWebhookBuilder::provider)
     pub fn build(self) -> Result<CreateWebhook, BuildError> {
         Ok(CreateWebhook {
+            description: self.description,
             encryption_key: self.encryption_key,
             event_id_pattern: self.event_id_pattern,
             event_type_pattern: self.event_type_pattern,
@@ -184,6 +204,7 @@ impl CreateWebhookBuilder {
             signature_payload_pattern: self.signature_payload_pattern,
             success_status_code: self.success_status_code,
             timestamp_extractor_regex: self.timestamp_extractor_regex,
+            timestamp_pattern: self.timestamp_pattern,
             url_verification_token: self.url_verification_token,
             validity_period_second: self.validity_period_second,
         })

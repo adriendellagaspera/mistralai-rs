@@ -28,8 +28,8 @@ pub enum ContentChunk {
     #[serde(rename = "input_audio")]
     #[non_exhaustive]
     InputAudio {
-        #[serde(default)]
-        input_audio: String,
+        #[serde(flatten)]
+        data: AudioChunk,
     },
 
     #[serde(rename = "reference")]
@@ -90,8 +90,8 @@ impl ContentChunk {
         Self::ImageUrl { data }
     }
 
-    pub fn input_audio(input_audio: String) -> Self {
-        Self::InputAudio { input_audio }
+    pub fn input_audio(data: AudioChunk) -> Self {
+        Self::InputAudio { data }
     }
 
     pub fn reference(data: ReferenceChunk) -> Self {

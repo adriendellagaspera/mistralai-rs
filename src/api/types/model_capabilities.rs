@@ -19,6 +19,8 @@ pub struct ModelCapabilities {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub completion_fim: Option<bool>,
     #[serde(skip_serializing_if = "Option::is_none")]
+    pub embedding: Option<bool>,
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub fine_tuning: Option<bool>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub function_calling: Option<bool>,
@@ -50,6 +52,7 @@ pub struct ModelCapabilitiesBuilder {
     classification: Option<bool>,
     completion_chat: Option<bool>,
     completion_fim: Option<bool>,
+    embedding: Option<bool>,
     fine_tuning: Option<bool>,
     function_calling: Option<bool>,
     moderation: Option<bool>,
@@ -92,6 +95,11 @@ impl ModelCapabilitiesBuilder {
 
     pub fn completion_fim(mut self, value: bool) -> Self {
         self.completion_fim = Some(value);
+        self
+    }
+
+    pub fn embedding(mut self, value: bool) -> Self {
+        self.embedding = Some(value);
         self
     }
 
@@ -140,6 +148,7 @@ impl ModelCapabilitiesBuilder {
             classification: self.classification,
             completion_chat: self.completion_chat,
             completion_fim: self.completion_fim,
+            embedding: self.embedding,
             fine_tuning: self.fine_tuning,
             function_calling: self.function_calling,
             moderation: self.moderation,

@@ -184,6 +184,102 @@
     {
       "exclusion_reason": null,
       "http_method": "GET",
+      "http_path": "/v1/admin/spending-limits",
+      "operation_id": "admin_list_spending_limits",
+      "outcome": "published",
+      "public_paths": [
+        "beta.admin.billing.list_spending_limits"
+      ],
+      "representation": null,
+      "source_identity": "operationId:admin_list_spending_limits"
+    },
+    {
+      "exclusion_reason": null,
+      "http_method": "POST",
+      "http_path": "/v1/admin/spending-limits",
+      "operation_id": "admin_create_spending_limit",
+      "outcome": "published",
+      "public_paths": [
+        "beta.admin.billing.create_spending_limit"
+      ],
+      "representation": null,
+      "source_identity": "operationId:admin_create_spending_limit"
+    },
+    {
+      "exclusion_reason": null,
+      "http_method": "GET",
+      "http_path": "/v1/admin/spending-limits/applied",
+      "operation_id": "admin_get_applied_spending_limits",
+      "outcome": "published",
+      "public_paths": [
+        "beta.admin.billing.get_applied_spending_limits"
+      ],
+      "representation": null,
+      "source_identity": "operationId:admin_get_applied_spending_limits"
+    },
+    {
+      "exclusion_reason": null,
+      "http_method": "DELETE",
+      "http_path": "/v1/admin/spending-limits/{limit_id}",
+      "operation_id": "admin_delete_spending_limit",
+      "outcome": "published",
+      "public_paths": [
+        "beta.admin.billing.delete_spending_limit"
+      ],
+      "representation": null,
+      "source_identity": "operationId:admin_delete_spending_limit"
+    },
+    {
+      "exclusion_reason": null,
+      "http_method": "GET",
+      "http_path": "/v1/admin/spending-limits/{limit_id}",
+      "operation_id": "admin_get_spending_limit",
+      "outcome": "published",
+      "public_paths": [
+        "beta.admin.billing.get_spending_limit"
+      ],
+      "representation": null,
+      "source_identity": "operationId:admin_get_spending_limit"
+    },
+    {
+      "exclusion_reason": null,
+      "http_method": "PATCH",
+      "http_path": "/v1/admin/spending-limits/{limit_id}",
+      "operation_id": "admin_update_spending_limit",
+      "outcome": "published",
+      "public_paths": [
+        "beta.admin.billing.update_spending_limit"
+      ],
+      "representation": null,
+      "source_identity": "operationId:admin_update_spending_limit"
+    },
+    {
+      "exclusion_reason": null,
+      "http_method": "GET",
+      "http_path": "/v1/admin/spending-limits/{limit_id}/api-keys",
+      "operation_id": "admin_get_spending_limit_api_keys",
+      "outcome": "published",
+      "public_paths": [
+        "beta.admin.billing.get_spending_limit_api_keys"
+      ],
+      "representation": null,
+      "source_identity": "operationId:admin_get_spending_limit_api_keys"
+    },
+    {
+      "exclusion_reason": null,
+      "http_method": "GET",
+      "http_path": "/v1/admin/spending-limits/{limit_id}/users",
+      "operation_id": "admin_get_spending_limit_users",
+      "outcome": "published",
+      "public_paths": [
+        "beta.admin.billing.get_spending_limit_users"
+      ],
+      "representation": null,
+      "source_identity": "operationId:admin_get_spending_limit_users"
+    },
+    {
+      "exclusion_reason": null,
+      "http_method": "GET",
       "http_path": "/v1/admin/usage",
       "operation_id": "users_api_admin_usage_get_usage",
       "outcome": "published",
@@ -579,6 +675,18 @@
     },
     {
       "exclusion_reason": null,
+      "http_method": "GET",
+      "http_path": "/v1/admin/workspaces/{workspace_uuid}/users",
+      "operation_id": "users_api_admin_workspaces_list_workspace_users",
+      "outcome": "published",
+      "public_paths": [
+        "beta.admin.workspaces.list_users"
+      ],
+      "representation": null,
+      "source_identity": "operationId:users_api_admin_workspaces_list_workspace_users"
+    },
+    {
+      "exclusion_reason": null,
       "http_method": "PATCH",
       "http_path": "/v1/admin/workspaces/{workspace_uuid}/users",
       "operation_id": "users_api_admin_workspaces_add_or_update_users_workspaces",
@@ -848,7 +956,7 @@
       "operation_id": "delete_session_v1_audio_sessions__session_id__delete",
       "outcome": "published",
       "public_paths": [
-        "audio.sessions.close"
+        "audio.sessions.close_legacy"
       ],
       "representation": null,
       "source_identity": "operationId:delete_session_v1_audio_sessions__session_id__delete"
@@ -876,6 +984,18 @@
       ],
       "representation": null,
       "source_identity": "operationId:update_session_v1_audio_sessions__session_id__patch"
+    },
+    {
+      "exclusion_reason": null,
+      "http_method": "POST",
+      "http_path": "/v1/audio/sessions/{session_id}/close",
+      "operation_id": "audio_v1_sessions_close",
+      "outcome": "published",
+      "public_paths": [
+        "audio.sessions.close"
+      ],
+      "representation": null,
+      "source_identity": "operationId:audio_v1_sessions_close"
     },
     {
       "exclusion_reason": null,
@@ -1489,6 +1609,18 @@
       ],
       "representation": null,
       "source_identity": "operationId:ingest_documents_v1_context_search_indexes__index_name__documents_post"
+    },
+    {
+      "exclusion_reason": null,
+      "http_method": "PATCH",
+      "http_path": "/v1/context/search-indexes/{index_name}/documents/{document_id}",
+      "operation_id": "update_document_v1_context_search_indexes__index_name__documents__document_id__patch",
+      "outcome": "published",
+      "public_paths": [
+        "beta.context.search_indexes.update_document"
+      ],
+      "representation": null,
+      "source_identity": "operationId:update_document_v1_context_search_indexes__index_name__documents__document_id__patch"
     },
     {
       "exclusion_reason": null,
@@ -2286,18 +2418,6 @@
     {
       "exclusion_reason": null,
       "http_method": "POST",
-      "http_path": "/v1/observability/datasets/{dataset_id}/imports/from-playground",
-      "operation_id": "post_dataset_records_from_playground_v1_observability_datasets__dataset_id__imports_from_playground_post",
-      "outcome": "published",
-      "public_paths": [
-        "beta.observability.datasets.import_from_playground"
-      ],
-      "representation": null,
-      "source_identity": "operationId:post_dataset_records_from_playground_v1_observability_datasets__dataset_id__imports_from_playground_post"
-    },
-    {
-      "exclusion_reason": null,
-      "http_method": "POST",
       "http_path": "/v1/observability/datasets/{dataset_id}/imports/from-spans",
       "operation_id": "post_dataset_records_from_spans_v1_observability_datasets__dataset_id__imports_from_spans_post",
       "outcome": "published",
@@ -2330,6 +2450,18 @@
       ],
       "representation": null,
       "source_identity": "operationId:create_dataset_record_v1_observability_datasets__dataset_id__records_post"
+    },
+    {
+      "exclusion_reason": null,
+      "http_method": "POST",
+      "http_path": "/v1/observability/datasets/{dataset_id}/records/bulk",
+      "operation_id": "create_dataset_records_v1_observability_datasets__dataset_id__records_bulk_post",
+      "outcome": "published",
+      "public_paths": [
+        "beta.observability.datasets.create_records"
+      ],
+      "representation": null,
+      "source_identity": "operationId:create_dataset_records_v1_observability_datasets__dataset_id__records_bulk_post"
     },
     {
       "exclusion_reason": null,
@@ -2898,54 +3030,6 @@
     {
       "exclusion_reason": null,
       "http_method": "GET",
-      "http_path": "/v1/rag/deployments",
-      "operation_id": "get_deployment_summaries_v1_rag_deployments_get",
-      "outcome": "published",
-      "public_paths": [
-        "beta.rag.search_indexes.list_deployment_summaries"
-      ],
-      "representation": null,
-      "source_identity": "operationId:get_deployment_summaries_v1_rag_deployments_get"
-    },
-    {
-      "exclusion_reason": null,
-      "http_method": "PUT",
-      "http_path": "/v1/rag/deployments",
-      "operation_id": "register_deployment_v1_rag_deployments_put",
-      "outcome": "published",
-      "public_paths": [
-        "beta.rag.search_indexes.register_deployment"
-      ],
-      "representation": null,
-      "source_identity": "operationId:register_deployment_v1_rag_deployments_put"
-    },
-    {
-      "exclusion_reason": null,
-      "http_method": "DELETE",
-      "http_path": "/v1/rag/deployments/{deployment_id}",
-      "operation_id": "unregister_deployment_v1_rag_deployments__deployment_id__delete",
-      "outcome": "published",
-      "public_paths": [
-        "beta.rag.search_indexes.unregister_deployment"
-      ],
-      "representation": null,
-      "source_identity": "operationId:unregister_deployment_v1_rag_deployments__deployment_id__delete"
-    },
-    {
-      "exclusion_reason": null,
-      "http_method": "PUT",
-      "http_path": "/v1/rag/deployments/{deployment_id}/metrics",
-      "operation_id": "update_index_metrics_v1_rag_deployments__deployment_id__metrics_put",
-      "outcome": "published",
-      "public_paths": [
-        "beta.rag.search_indexes.update_index_metrics"
-      ],
-      "representation": null,
-      "source_identity": "operationId:update_index_metrics_v1_rag_deployments__deployment_id__metrics_put"
-    },
-    {
-      "exclusion_reason": null,
-      "http_method": "GET",
       "http_path": "/v1/rag/ingestion_pipeline_configurations",
       "operation_id": "get_configs_v1_rag_ingestion_pipeline_configurations_get",
       "outcome": "published",
@@ -3197,6 +3281,18 @@
     },
     {
       "exclusion_reason": null,
+      "http_method": "POST",
+      "http_path": "/v1/watermarking/detect",
+      "operation_id": "detections_v1_watermarking_detect_post",
+      "outcome": "published",
+      "public_paths": [
+        "watermarking.detect"
+      ],
+      "representation": null,
+      "source_identity": "operationId:detections_v1_watermarking_detect_post"
+    },
+    {
+      "exclusion_reason": null,
       "http_method": "GET",
       "http_path": "/v1/webhooks",
       "operation_id": "list_webhooks_v1_webhooks_get",
@@ -3314,6 +3410,18 @@
       ],
       "representation": null,
       "source_identity": "operationId:create_deployment_v1_workflows_deployments_post"
+    },
+    {
+      "exclusion_reason": null,
+      "http_method": "POST",
+      "http_path": "/v1/workflows/deployments/archives",
+      "operation_id": "create_deployment_archive_v1_workflows_deployments_archives_post",
+      "outcome": "published",
+      "public_paths": [
+        "workflows.deployments.create_deployment_archive"
+      ],
+      "representation": null,
+      "source_identity": "operationId:create_deployment_archive_v1_workflows_deployments_archives_post"
     },
     {
       "exclusion_reason": null,
@@ -4262,6 +4370,54 @@
       },
       {
         "public_paths": [
+          "beta.admin.billing.list_spending_limits"
+        ],
+        "source_identity": "operationId:admin_list_spending_limits"
+      },
+      {
+        "public_paths": [
+          "beta.admin.billing.create_spending_limit"
+        ],
+        "source_identity": "operationId:admin_create_spending_limit"
+      },
+      {
+        "public_paths": [
+          "beta.admin.billing.get_applied_spending_limits"
+        ],
+        "source_identity": "operationId:admin_get_applied_spending_limits"
+      },
+      {
+        "public_paths": [
+          "beta.admin.billing.delete_spending_limit"
+        ],
+        "source_identity": "operationId:admin_delete_spending_limit"
+      },
+      {
+        "public_paths": [
+          "beta.admin.billing.get_spending_limit"
+        ],
+        "source_identity": "operationId:admin_get_spending_limit"
+      },
+      {
+        "public_paths": [
+          "beta.admin.billing.update_spending_limit"
+        ],
+        "source_identity": "operationId:admin_update_spending_limit"
+      },
+      {
+        "public_paths": [
+          "beta.admin.billing.get_spending_limit_api_keys"
+        ],
+        "source_identity": "operationId:admin_get_spending_limit_api_keys"
+      },
+      {
+        "public_paths": [
+          "beta.admin.billing.get_spending_limit_users"
+        ],
+        "source_identity": "operationId:admin_get_spending_limit_users"
+      },
+      {
+        "public_paths": [
           "beta.admin.usage.get"
         ],
         "source_identity": "operationId:users_api_admin_usage_get_usage"
@@ -4460,6 +4616,12 @@
       },
       {
         "public_paths": [
+          "beta.admin.workspaces.list_users"
+        ],
+        "source_identity": "operationId:users_api_admin_workspaces_list_workspace_users"
+      },
+      {
+        "public_paths": [
           "beta.admin.workspaces.upsert_users"
         ],
         "source_identity": "operationId:users_api_admin_workspaces_add_or_update_users_workspaces"
@@ -4592,7 +4754,7 @@
       },
       {
         "public_paths": [
-          "audio.sessions.close"
+          "audio.sessions.close_legacy"
         ],
         "source_identity": "operationId:delete_session_v1_audio_sessions__session_id__delete"
       },
@@ -4607,6 +4769,12 @@
           "audio.sessions.update"
         ],
         "source_identity": "operationId:update_session_v1_audio_sessions__session_id__patch"
+      },
+      {
+        "public_paths": [
+          "audio.sessions.close"
+        ],
+        "source_identity": "operationId:audio_v1_sessions_close"
       },
       {
         "public_paths": [
@@ -4914,6 +5082,12 @@
           "beta.context.search_indexes.ingest_documents"
         ],
         "source_identity": "operationId:ingest_documents_v1_context_search_indexes__index_name__documents_post"
+      },
+      {
+        "public_paths": [
+          "beta.context.search_indexes.update_document"
+        ],
+        "source_identity": "operationId:update_document_v1_context_search_indexes__index_name__documents__document_id__patch"
       },
       {
         "public_paths": [
@@ -5314,12 +5488,6 @@
       },
       {
         "public_paths": [
-          "beta.observability.datasets.import_from_playground"
-        ],
-        "source_identity": "operationId:post_dataset_records_from_playground_v1_observability_datasets__dataset_id__imports_from_playground_post"
-      },
-      {
-        "public_paths": [
           "beta.observability.datasets.import_from_spans"
         ],
         "source_identity": "operationId:post_dataset_records_from_spans_v1_observability_datasets__dataset_id__imports_from_spans_post"
@@ -5335,6 +5503,12 @@
           "beta.observability.datasets.create_record"
         ],
         "source_identity": "operationId:create_dataset_record_v1_observability_datasets__dataset_id__records_post"
+      },
+      {
+        "public_paths": [
+          "beta.observability.datasets.create_records"
+        ],
+        "source_identity": "operationId:create_dataset_records_v1_observability_datasets__dataset_id__records_bulk_post"
       },
       {
         "public_paths": [
@@ -5620,30 +5794,6 @@
       },
       {
         "public_paths": [
-          "beta.rag.search_indexes.list_deployment_summaries"
-        ],
-        "source_identity": "operationId:get_deployment_summaries_v1_rag_deployments_get"
-      },
-      {
-        "public_paths": [
-          "beta.rag.search_indexes.register_deployment"
-        ],
-        "source_identity": "operationId:register_deployment_v1_rag_deployments_put"
-      },
-      {
-        "public_paths": [
-          "beta.rag.search_indexes.unregister_deployment"
-        ],
-        "source_identity": "operationId:unregister_deployment_v1_rag_deployments__deployment_id__delete"
-      },
-      {
-        "public_paths": [
-          "beta.rag.search_indexes.update_index_metrics"
-        ],
-        "source_identity": "operationId:update_index_metrics_v1_rag_deployments__deployment_id__metrics_put"
-      },
-      {
-        "public_paths": [
           "beta.rag.ingestion_pipeline_configurations.list"
         ],
         "source_identity": "operationId:get_configs_v1_rag_ingestion_pipeline_configurations_get"
@@ -5770,6 +5920,12 @@
       },
       {
         "public_paths": [
+          "watermarking.detect"
+        ],
+        "source_identity": "operationId:detections_v1_watermarking_detect_post"
+      },
+      {
+        "public_paths": [
           "beta.webhooks.list"
         ],
         "source_identity": "operationId:list_webhooks_v1_webhooks_get"
@@ -5827,6 +5983,12 @@
           "workflows.deployments.create_deployment"
         ],
         "source_identity": "operationId:create_deployment_v1_workflows_deployments_post"
+      },
+      {
+        "public_paths": [
+          "workflows.deployments.create_deployment_archive"
+        ],
+        "source_identity": "operationId:create_deployment_archive_v1_workflows_deployments_archives_post"
       },
       {
         "public_paths": [
@@ -6257,28 +6419,12 @@
     ],
     "types": [
       {
-        "public_name": "APIKeyActions",
-        "source_schema": "#/components/schemas/APIKeyActions"
-      },
-      {
         "public_name": "APIKeyAuth",
         "source_schema": "#/components/schemas/APIKeyAuth"
       },
       {
-        "public_name": "APIKeyExtendedOUT",
-        "source_schema": "#/components/schemas/APIKeyExtendedOUT"
-      },
-      {
-        "public_name": "APIKeyOUT",
-        "source_schema": "#/components/schemas/APIKeyOUT"
-      },
-      {
         "public_name": "APIKeyProduct",
         "source_schema": "#/components/schemas/APIKeyProduct"
-      },
-      {
-        "public_name": "APIKeysExtendedOUT",
-        "source_schema": "#/components/schemas/APIKeysExtendedOUT"
       },
       {
         "public_name": "APIPlan",
@@ -6287,18 +6433,6 @@
       {
         "public_name": "AcceptedDocumentResponse",
         "source_schema": "#/components/schemas/AcceptedDocumentResponse"
-      },
-      {
-        "public_name": "ActionAvailable",
-        "source_schema": "#/components/schemas/ActionAvailable"
-      },
-      {
-        "public_name": "ActionUnavailable_DeleteUnavailableReason_",
-        "source_schema": "#/components/schemas/ActionUnavailable_DeleteUnavailableReason_"
-      },
-      {
-        "public_name": "ActionUnavailable_RotateUnavailableReason_",
-        "source_schema": "#/components/schemas/ActionUnavailable_RotateUnavailableReason_"
       },
       {
         "public_name": "ActivityTaskCompletedAttributesResponse",
@@ -6345,6 +6479,22 @@
         "source_schema": "#/components/schemas/AddUsersToWorkspaceOUT"
       },
       {
+        "public_name": "AdminAPIKeyOut",
+        "source_schema": "#/components/schemas/AdminAPIKeyOut"
+      },
+      {
+        "public_name": "AdminAPIKeysOut",
+        "source_schema": "#/components/schemas/AdminAPIKeysOut"
+      },
+      {
+        "public_name": "AdminApiKeyUsageOut",
+        "source_schema": "#/components/schemas/AdminApiKeyUsageOut"
+      },
+      {
+        "public_name": "AdminApiKeysUsageOut",
+        "source_schema": "#/components/schemas/AdminApiKeysUsageOut"
+      },
+      {
         "public_name": "AdminAssignGroupToWorkspaceIn",
         "source_schema": "#/components/schemas/AdminAssignGroupToWorkspaceIn"
       },
@@ -6355,6 +6505,42 @@
       {
         "public_name": "AdminCreateAPIKeyIN",
         "source_schema": "#/components/schemas/AdminCreateAPIKeyIN"
+      },
+      {
+        "public_name": "AdminCreatedAPIKeyOut",
+        "source_schema": "#/components/schemas/AdminCreatedAPIKeyOut"
+      },
+      {
+        "public_name": "AdminHeldByOut",
+        "source_schema": "#/components/schemas/AdminHeldByOut"
+      },
+      {
+        "public_name": "AdminLimitErrorOut",
+        "source_schema": "#/components/schemas/AdminLimitErrorOut"
+      },
+      {
+        "public_name": "AdminLimitIn",
+        "source_schema": "#/components/schemas/AdminLimitIn"
+      },
+      {
+        "public_name": "AdminLimitOut",
+        "source_schema": "#/components/schemas/AdminLimitOut"
+      },
+      {
+        "public_name": "AdminLimitUpdateIn",
+        "source_schema": "#/components/schemas/AdminLimitUpdateIn"
+      },
+      {
+        "public_name": "AdminLimitsOut",
+        "source_schema": "#/components/schemas/AdminLimitsOut"
+      },
+      {
+        "public_name": "AdminMemberWorkspaceInfo",
+        "source_schema": "#/components/schemas/AdminMemberWorkspaceInfo"
+      },
+      {
+        "public_name": "AdminOrganizationInviteOUT",
+        "source_schema": "#/components/schemas/AdminOrganizationInviteOUT"
       },
       {
         "public_name": "AdminOrganizationMemberOUT",
@@ -6429,8 +6615,24 @@
         "source_schema": "#/components/schemas/AdminUserOUT"
       },
       {
+        "public_name": "AdminUserUsageOut",
+        "source_schema": "#/components/schemas/AdminUserUsageOut"
+      },
+      {
         "public_name": "AdminUserWorkspacesOUT",
         "source_schema": "#/components/schemas/AdminUserWorkspacesOUT"
+      },
+      {
+        "public_name": "AdminUsersUsageOut",
+        "source_schema": "#/components/schemas/AdminUsersUsageOut"
+      },
+      {
+        "public_name": "AdminWorkspaceEnrichedOUT",
+        "source_schema": "#/components/schemas/AdminWorkspaceEnrichedOUT"
+      },
+      {
+        "public_name": "AdminWorkspaceGroupGrantOUT",
+        "source_schema": "#/components/schemas/AdminWorkspaceGroupGrantOUT"
       },
       {
         "public_name": "AdminWorkspaceIn",
@@ -6441,8 +6643,24 @@
         "source_schema": "#/components/schemas/AdminWorkspaceMemberIN"
       },
       {
+        "public_name": "AdminWorkspaceMemberOUT",
+        "source_schema": "#/components/schemas/AdminWorkspaceMemberOUT"
+      },
+      {
         "public_name": "AdminWorkspaceMemberSingleIN",
         "source_schema": "#/components/schemas/AdminWorkspaceMemberSingleIN"
+      },
+      {
+        "public_name": "AdminWorkspaceMemberUpsertIN",
+        "source_schema": "#/components/schemas/AdminWorkspaceMemberUpsertIN"
+      },
+      {
+        "public_name": "AdminWorkspaceMemberUpsertSingleIN",
+        "source_schema": "#/components/schemas/AdminWorkspaceMemberUpsertSingleIN"
+      },
+      {
+        "public_name": "AdminWorkspaceUsersOUT",
+        "source_schema": "#/components/schemas/AdminWorkspaceUsersOUT"
       },
       {
         "public_name": "Agent",
@@ -6523,6 +6741,10 @@
       {
         "public_name": "AppendConversationRequest",
         "source_schema": "#/components/schemas/AppendConversationRequest"
+      },
+      {
+        "public_name": "AppliedLimitsOut",
+        "source_schema": "#/components/schemas/AppliedLimitsOut"
       },
       {
         "public_name": "ArchiveModelResponse",
@@ -6623,6 +6845,10 @@
       {
         "public_name": "AudioSessionResponse",
         "source_schema": "#/components/schemas/AudioSessionResponse"
+      },
+      {
+        "public_name": "AudioSessionSTTUpdate",
+        "source_schema": "#/components/schemas/AudioSessionSTTUpdate"
       },
       {
         "public_name": "AudioSessionTurnUpdate",
@@ -6759,6 +6985,10 @@
       {
         "public_name": "BearerAuthMethod",
         "source_schema": "#/components/schemas/BearerAuthMethod"
+      },
+      {
+        "public_name": "BillingEventType",
+        "source_schema": "#/components/schemas/BillingEventType"
       },
       {
         "public_name": "BlobResourceContents",
@@ -6985,6 +7215,10 @@
         "source_schema": "#/components/schemas/ConsumerType"
       },
       {
+        "public_name": "Contains",
+        "source_schema": "#/components/schemas/Contains"
+      },
+      {
         "public_name": "ContentChunk",
         "source_schema": "#/components/schemas/ContentChunk"
       },
@@ -7077,8 +7311,24 @@
         "source_schema": "#/components/schemas/CreateDatasetRecordRequest"
       },
       {
+        "public_name": "CreateDatasetRecordsItem",
+        "source_schema": "#/components/schemas/CreateDatasetRecordsItem"
+      },
+      {
+        "public_name": "CreateDatasetRecordsRequest",
+        "source_schema": "#/components/schemas/CreateDatasetRecordsRequest"
+      },
+      {
+        "public_name": "CreateDatasetRecordsResponse",
+        "source_schema": "#/components/schemas/CreateDatasetRecordsResponse"
+      },
+      {
         "public_name": "CreateDatasetRequest",
         "source_schema": "#/components/schemas/CreateDatasetRequest"
+      },
+      {
+        "public_name": "CreateDeploymentArchiveRequest",
+        "source_schema": "#/components/schemas/CreateDeploymentArchiveRequest"
       },
       {
         "public_name": "CreateDeploymentRequest",
@@ -7177,6 +7427,10 @@
         "source_schema": "#/components/schemas/CredentialsStatusErrorReason"
       },
       {
+        "public_name": "Currency",
+        "source_schema": "#/components/schemas/Currency"
+      },
+      {
         "public_name": "CustomConnector",
         "source_schema": "#/components/schemas/CustomConnector"
       },
@@ -7249,6 +7503,14 @@
         "source_schema": "#/components/schemas/DatasetPreview"
       },
       {
+        "public_name": "DatasetQuery",
+        "source_schema": "#/components/schemas/DatasetQuery"
+      },
+      {
+        "public_name": "DatasetQuerySplit",
+        "source_schema": "#/components/schemas/DatasetQuerySplit"
+      },
+      {
         "public_name": "DatasetRecord",
         "source_schema": "#/components/schemas/DatasetRecord"
       },
@@ -7289,6 +7551,10 @@
         "source_schema": "#/components/schemas/DeleteFileResponse"
       },
       {
+        "public_name": "DeleteInviteOUT",
+        "source_schema": "#/components/schemas/DeleteInviteOUT"
+      },
+      {
         "public_name": "DeleteManagedIndexResponse",
         "source_schema": "#/components/schemas/DeleteManagedIndexResponse"
       },
@@ -7309,10 +7575,6 @@
         "source_schema": "#/components/schemas/DeleteSkillResponse"
       },
       {
-        "public_name": "DeleteUnavailableReason",
-        "source_schema": "#/components/schemas/DeleteUnavailableReason"
-      },
-      {
         "public_name": "DeltaMessage",
         "source_schema": "#/components/schemas/DeltaMessage"
       },
@@ -7323,6 +7585,10 @@
       {
         "public_name": "DeploymentArchiveResponse",
         "source_schema": "#/components/schemas/DeploymentArchiveResponse"
+      },
+      {
+        "public_name": "DeploymentArchiveUploadResponse",
+        "source_schema": "#/components/schemas/DeploymentArchiveUploadResponse"
       },
       {
         "public_name": "DeploymentBuildState",
@@ -7405,6 +7671,18 @@
         "source_schema": "#/components/schemas/DetectionPattern"
       },
       {
+        "public_name": "DetectionResponse",
+        "source_schema": "#/components/schemas/DetectionResponse"
+      },
+      {
+        "public_name": "DisplayFormat",
+        "source_schema": "#/components/schemas/DisplayFormat"
+      },
+      {
+        "public_name": "DisplaySpec",
+        "source_schema": "#/components/schemas/DisplaySpec"
+      },
+      {
         "public_name": "DistanceMetric",
         "source_schema": "#/components/schemas/DistanceMetric"
       },
@@ -7419,6 +7697,10 @@
       {
         "public_name": "DocumentLibraryTool",
         "source_schema": "#/components/schemas/DocumentLibraryTool"
+      },
+      {
+        "public_name": "DocumentNotFoundResponse",
+        "source_schema": "#/components/schemas/DocumentNotFoundResponse"
       },
       {
         "public_name": "DocumentTextContent",
@@ -7443,6 +7725,10 @@
       {
         "public_name": "EmbeddingDtype",
         "source_schema": "#/components/schemas/EmbeddingDtype"
+      },
+      {
+        "public_name": "EmbeddingInput",
+        "source_schema": "#/components/schemas/EmbeddingInput"
       },
       {
         "public_name": "EmbeddingMismatchResponse",
@@ -7519,6 +7805,10 @@
       {
         "public_name": "EvaluationRunRecordV2Response",
         "source_schema": "#/components/schemas/EvaluationRunRecordV2Response"
+      },
+      {
+        "public_name": "EvaluationRunRunScoreV2",
+        "source_schema": "#/components/schemas/EvaluationRunRunScoreV2"
       },
       {
         "public_name": "EvaluationRunScoreV2",
@@ -7725,22 +8015,6 @@
         "source_schema": "#/components/schemas/GetBudgetResponse"
       },
       {
-        "public_name": "GetDeploymentSummariesResponse",
-        "source_schema": "#/components/schemas/GetDeploymentSummariesResponse"
-      },
-      {
-        "public_name": "GetDeploymentSummariesResponseDeployment",
-        "source_schema": "#/components/schemas/GetDeploymentSummariesResponseDeployment"
-      },
-      {
-        "public_name": "GetDeploymentSummariesResponseVespaDeployment",
-        "source_schema": "#/components/schemas/GetDeploymentSummariesResponseVespaDeployment"
-      },
-      {
-        "public_name": "GetDeploymentSummariesResponseVespaIndex",
-        "source_schema": "#/components/schemas/GetDeploymentSummariesResponseVespaIndex"
-      },
-      {
         "public_name": "GetFileResponse",
         "source_schema": "#/components/schemas/GetFileResponse"
       },
@@ -7877,6 +8151,10 @@
         "source_schema": "#/components/schemas/GrepRequest"
       },
       {
+        "public_name": "GroupLimitKind",
+        "source_schema": "#/components/schemas/GroupLimitKind"
+      },
+      {
         "public_name": "GroupWorkspaceAssignmentOut",
         "source_schema": "#/components/schemas/GroupWorkspaceAssignmentOut"
       },
@@ -7937,10 +8215,6 @@
         "source_schema": "#/components/schemas/ImportDatasetFromFileRequest"
       },
       {
-        "public_name": "ImportDatasetFromPlaygroundRequest",
-        "source_schema": "#/components/schemas/ImportDatasetFromPlaygroundRequest"
-      },
-      {
         "public_name": "ImportDatasetFromSpansRequest",
         "source_schema": "#/components/schemas/ImportDatasetFromSpansRequest"
       },
@@ -7953,6 +8227,10 @@
         "source_schema": "#/components/schemas/IncorrectFieldTypeResponse"
       },
       {
+        "public_name": "IndexNotFoundResponse",
+        "source_schema": "#/components/schemas/IndexNotFoundResponse"
+      },
+      {
         "public_name": "IngestDocumentsRequest",
         "source_schema": "#/components/schemas/IngestDocumentsRequest"
       },
@@ -7963,10 +8241,6 @@
       {
         "public_name": "IngestionPipelineConfiguration",
         "source_schema": "#/components/schemas/IngestionPipelineConfiguration"
-      },
-      {
-        "public_name": "IngestionPipelineTargetIndexRef",
-        "source_schema": "#/components/schemas/IngestionPipelineTargetIndexRef"
       },
       {
         "public_name": "InputEntries",
@@ -8045,16 +8319,32 @@
         "source_schema": "#/components/schemas/KeywordRetriever"
       },
       {
-        "public_name": "LagoEventType",
-        "source_schema": "#/components/schemas/LagoEventType"
-      },
-      {
         "public_name": "LibrariesAPIUsageDataJSON",
         "source_schema": "#/components/schemas/LibrariesAPIUsageDataJSON"
       },
       {
         "public_name": "Library",
         "source_schema": "#/components/schemas/Library"
+      },
+      {
+        "public_name": "LimitAnchor",
+        "source_schema": "#/components/schemas/LimitAnchor"
+      },
+      {
+        "public_name": "LimitErrorCode",
+        "source_schema": "#/components/schemas/LimitErrorCode"
+      },
+      {
+        "public_name": "LimitPeriod",
+        "source_schema": "#/components/schemas/LimitPeriod"
+      },
+      {
+        "public_name": "LimitProduct",
+        "source_schema": "#/components/schemas/LimitProduct"
+      },
+      {
+        "public_name": "LimitScope",
+        "source_schema": "#/components/schemas/LimitScope"
       },
       {
         "public_name": "LimitsContext",
@@ -8297,10 +8587,6 @@
         "source_schema": "#/components/schemas/MemberSubscriptionOUT"
       },
       {
-        "public_name": "MemberWorkspaceInfo",
-        "source_schema": "#/components/schemas/MemberWorkspaceInfo"
-      },
-      {
         "public_name": "MessageEntries",
         "source_schema": "#/components/schemas/MessageEntries"
       },
@@ -8349,12 +8635,20 @@
         "source_schema": "#/components/schemas/MetricDefinition"
       },
       {
+        "public_name": "MetricDirectionSpec",
+        "source_schema": "#/components/schemas/MetricDirectionSpec"
+      },
+      {
         "public_name": "MissingEmbeddingResponse",
         "source_schema": "#/components/schemas/MissingEmbeddingResponse"
       },
       {
         "public_name": "MissingFieldResponse",
         "source_schema": "#/components/schemas/MissingFieldResponse"
+      },
+      {
+        "public_name": "MissingGoalItem",
+        "source_schema": "#/components/schemas/MissingGoalItem"
       },
       {
         "public_name": "MistralEmbeddingModel",
@@ -8405,8 +8699,16 @@
         "source_schema": "#/components/schemas/ModerationObject"
       },
       {
+        "public_name": "ModerationRequest",
+        "source_schema": "#/components/schemas/ModerationRequest"
+      },
+      {
         "public_name": "ModerationResponse",
         "source_schema": "#/components/schemas/ModerationResponse"
+      },
+      {
+        "public_name": "NamedToolChoice",
+        "source_schema": "#/components/schemas/NamedToolChoice"
       },
       {
         "public_name": "NavigateRequest",
@@ -8645,10 +8947,6 @@
         "source_schema": "#/components/schemas/OrganizationInviteIN"
       },
       {
-        "public_name": "OrganizationInviteOUT",
-        "source_schema": "#/components/schemas/OrganizationInviteOUT"
-      },
-      {
         "public_name": "OrganizationInvitesCreateOUT",
         "source_schema": "#/components/schemas/OrganizationInvitesCreateOUT"
       },
@@ -8743,6 +9041,10 @@
       {
         "public_name": "PartialScheduleDefinition",
         "source_schema": "#/components/schemas/PartialScheduleDefinition"
+      },
+      {
+        "public_name": "PassStatisticSpec",
+        "source_schema": "#/components/schemas/PassStatisticSpec"
       },
       {
         "public_name": "PercentileStatisticSpec",
@@ -8849,6 +9151,10 @@
         "source_schema": "#/components/schemas/PromptDefinition"
       },
       {
+        "public_name": "PromptTokensDetails",
+        "source_schema": "#/components/schemas/PromptTokensDetails"
+      },
+      {
         "public_name": "PromptVariable",
         "source_schema": "#/components/schemas/PromptVariable"
       },
@@ -8915,26 +9221,6 @@
       {
         "public_name": "ReferenceChunk",
         "source_schema": "#/components/schemas/ReferenceChunk"
-      },
-      {
-        "public_name": "RegisterDeploymentRequestDeployment",
-        "source_schema": "#/components/schemas/RegisterDeploymentRequestDeployment"
-      },
-      {
-        "public_name": "RegisterDeploymentRequestVespaDeployment",
-        "source_schema": "#/components/schemas/RegisterDeploymentRequestVespaDeployment"
-      },
-      {
-        "public_name": "RegisterDeploymentRequestVespaField",
-        "source_schema": "#/components/schemas/RegisterDeploymentRequestVespaField"
-      },
-      {
-        "public_name": "RegisterDeploymentRequestVespaIndex",
-        "source_schema": "#/components/schemas/RegisterDeploymentRequestVespaIndex"
-      },
-      {
-        "public_name": "RegisterSearchIndexResponseIndex",
-        "source_schema": "#/components/schemas/RegisterSearchIndexResponseIndex"
       },
       {
         "public_name": "RegistrySharingScope",
@@ -9297,10 +9583,6 @@
         "source_schema": "#/components/schemas/RootsCapability"
       },
       {
-        "public_name": "RotateUnavailableReason",
-        "source_schema": "#/components/schemas/RotateUnavailableReason"
-      },
-      {
         "public_name": "RunEvaluationSummary",
         "source_schema": "#/components/schemas/RunEvaluationSummary"
       },
@@ -9385,22 +9667,6 @@
         "source_schema": "#/components/schemas/ScheduleRecentExecution"
       },
       {
-        "public_name": "SchemaFieldDataType",
-        "source_schema": "#/components/schemas/SchemaFieldDataType"
-      },
-      {
-        "public_name": "SchemaFieldIndex",
-        "source_schema": "#/components/schemas/SchemaFieldIndex"
-      },
-      {
-        "public_name": "SchemaFieldRankingType",
-        "source_schema": "#/components/schemas/SchemaFieldRankingType"
-      },
-      {
-        "public_name": "SchemaFieldStorage",
-        "source_schema": "#/components/schemas/SchemaFieldStorage"
-      },
-      {
         "public_name": "ScimSyncGroupActionOut",
         "source_schema": "#/components/schemas/ScimSyncGroupActionOut"
       },
@@ -9447,6 +9713,10 @@
       {
         "public_name": "ScoreFilterGroup",
         "source_schema": "#/components/schemas/ScoreFilterGroup"
+      },
+      {
+        "public_name": "ScoreMetric",
+        "source_schema": "#/components/schemas/ScoreMetric"
       },
       {
         "public_name": "ScoreOperator",
@@ -9641,6 +9911,10 @@
         "source_schema": "#/components/schemas/SpeechStreamDone"
       },
       {
+        "public_name": "SpeechStreamEventTypes",
+        "source_schema": "#/components/schemas/SpeechStreamEventTypes"
+      },
+      {
         "public_name": "SpeechUserTurn",
         "source_schema": "#/components/schemas/SpeechUserTurn"
       },
@@ -9681,8 +9955,24 @@
         "source_schema": "#/components/schemas/SubscriptionStatus"
       },
       {
+        "public_name": "SummaryChunk",
+        "source_schema": "#/components/schemas/SummaryChunk"
+      },
+      {
+        "public_name": "SummaryError",
+        "source_schema": "#/components/schemas/SummaryError"
+      },
+      {
+        "public_name": "SummaryMetadata",
+        "source_schema": "#/components/schemas/SummaryMetadata"
+      },
+      {
         "public_name": "SummaryStatus",
         "source_schema": "#/components/schemas/SummaryStatus"
+      },
+      {
+        "public_name": "SummaryStatus1",
+        "source_schema": "#/components/schemas/SummaryStatus1"
       },
       {
         "public_name": "SystemFilter",
@@ -9897,10 +10187,6 @@
         "source_schema": "#/components/schemas/ToolCallConfirmation"
       },
       {
-        "public_name": "ToolChoice",
-        "source_schema": "#/components/schemas/ToolChoice"
-      },
-      {
         "public_name": "ToolChoiceEnum",
         "source_schema": "#/components/schemas/ToolChoiceEnum"
       },
@@ -10057,6 +10343,26 @@
         "source_schema": "#/components/schemas/TurbineToolMeta"
       },
       {
+        "public_name": "TurnDetectionEagerEndEvent",
+        "source_schema": "#/components/schemas/TurnDetectionEagerEndEvent"
+      },
+      {
+        "public_name": "TurnDetectionEndEvent",
+        "source_schema": "#/components/schemas/TurnDetectionEndEvent"
+      },
+      {
+        "public_name": "TurnDetectionEndReason",
+        "source_schema": "#/components/schemas/TurnDetectionEndReason"
+      },
+      {
+        "public_name": "TurnDetectionResumeEvent",
+        "source_schema": "#/components/schemas/TurnDetectionResumeEvent"
+      },
+      {
+        "public_name": "TurnDetectionStartEvent",
+        "source_schema": "#/components/schemas/TurnDetectionStartEvent"
+      },
+      {
         "public_name": "UnarchiveModelResponse",
         "source_schema": "#/components/schemas/UnarchiveModelResponse"
       },
@@ -10093,6 +10399,10 @@
         "source_schema": "#/components/schemas/UpdateDocumentRequest"
       },
       {
+        "public_name": "UpdateDocumentResponse",
+        "source_schema": "#/components/schemas/UpdateDocumentResponse"
+      },
+      {
         "public_name": "UpdateHTTPConnectorRequest",
         "source_schema": "#/components/schemas/UpdateHTTPConnectorRequest"
       },
@@ -10107,18 +10417,6 @@
       {
         "public_name": "UpdateManagedIndexRequest",
         "source_schema": "#/components/schemas/UpdateManagedIndexRequest"
-      },
-      {
-        "public_name": "UpdateMetricsRequestDeploymentMetricsOffline",
-        "source_schema": "#/components/schemas/UpdateMetricsRequestDeploymentMetricsOffline"
-      },
-      {
-        "public_name": "UpdateMetricsRequestDeploymentMetricsOnline",
-        "source_schema": "#/components/schemas/UpdateMetricsRequestDeploymentMetricsOnline"
-      },
-      {
-        "public_name": "UpdateMetricsRequestIndexMetrics",
-        "source_schema": "#/components/schemas/UpdateMetricsRequestIndexMetrics"
       },
       {
         "public_name": "UpdateModelRequest",
@@ -10657,10 +10955,6 @@
         "source_schema": "#/components/schemas/WorkflowsWorkerSpecUpdate"
       },
       {
-        "public_name": "WorkspaceEnrichedOUT",
-        "source_schema": "#/components/schemas/WorkspaceEnrichedOUT"
-      },
-      {
         "public_name": "WorkspaceOUT",
         "source_schema": "#/components/schemas/WorkspaceOUT"
       },
@@ -10682,7 +10976,7 @@
       }
     ]
   },
-  "public_method_count": 349,
+  "public_method_count": 358,
   "public_methods": [
     "agents.complete",
     "audio.agents.create",
@@ -10693,6 +10987,7 @@
     "audio.agents.list_versions",
     "audio.agents.update",
     "audio.sessions.close",
+    "audio.sessions.close_legacy",
     "audio.sessions.create",
     "audio.sessions.get",
     "audio.sessions.update",
@@ -10715,6 +11010,14 @@
     "beta.admin.api_keys.delete",
     "beta.admin.api_keys.list",
     "beta.admin.audit_logs.list",
+    "beta.admin.billing.create_spending_limit",
+    "beta.admin.billing.delete_spending_limit",
+    "beta.admin.billing.get_applied_spending_limits",
+    "beta.admin.billing.get_spending_limit",
+    "beta.admin.billing.get_spending_limit_api_keys",
+    "beta.admin.billing.get_spending_limit_users",
+    "beta.admin.billing.list_spending_limits",
+    "beta.admin.billing.update_spending_limit",
     "beta.admin.rate_limits.get",
     "beta.admin.roles.list",
     "beta.admin.scim.get_sync_run",
@@ -10757,6 +11060,7 @@
     "beta.admin.workspaces.create",
     "beta.admin.workspaces.delete",
     "beta.admin.workspaces.list",
+    "beta.admin.workspaces.list_users",
     "beta.admin.workspaces.remove_users",
     "beta.admin.workspaces.update",
     "beta.admin.workspaces.upsert_users",
@@ -10811,6 +11115,7 @@
     "beta.context.search_indexes.search",
     "beta.context.search_indexes.set_index_summary",
     "beta.context.search_indexes.update",
+    "beta.context.search_indexes.update_document",
     "beta.conversations.append",
     "beta.conversations.append_stream",
     "beta.conversations.delete",
@@ -10844,13 +11149,13 @@
     "beta.libraries.update_legacy",
     "beta.observability.datasets.create",
     "beta.observability.datasets.create_record",
+    "beta.observability.datasets.create_records",
     "beta.observability.datasets.delete",
     "beta.observability.datasets.export_to_jsonl",
     "beta.observability.datasets.fetch",
     "beta.observability.datasets.fetch_task",
     "beta.observability.datasets.import_from_dataset_records",
     "beta.observability.datasets.import_from_file",
-    "beta.observability.datasets.import_from_playground",
     "beta.observability.datasets.import_from_spans",
     "beta.observability.datasets.list",
     "beta.observability.datasets.list_records",
@@ -10917,10 +11222,6 @@
     "beta.rag.ingestion_pipeline_configurations.list",
     "beta.rag.ingestion_pipeline_configurations.register",
     "beta.rag.ingestion_pipeline_configurations.update_run_info",
-    "beta.rag.search_indexes.list_deployment_summaries",
-    "beta.rag.search_indexes.register_deployment",
-    "beta.rag.search_indexes.unregister_deployment",
-    "beta.rag.search_indexes.update_index_metrics",
     "beta.service_accounts.create",
     "beta.service_accounts.delete",
     "beta.service_accounts.get",
@@ -10979,11 +11280,13 @@
     "realtime.sessions.create",
     "responses.count_input_tokens",
     "responses.create",
+    "watermarking.detect",
     "workflows.add_workflow_tags",
     "workflows.archive_workflow",
     "workflows.bulk_archive_workflows",
     "workflows.bulk_unarchive_workflows",
     "workflows.deployments.create_deployment",
+    "workflows.deployments.create_deployment_archive",
     "workflows.deployments.delete_deployment",
     "workflows.deployments.get_deployment",
     "workflows.deployments.get_deployment_archive",
@@ -11034,19 +11337,12 @@
     "workflows.unarchive_workflow",
     "workflows.update_workflow"
   ],
-  "public_type_count": 1770,
+  "public_type_count": 1848,
   "public_types": [
-    "APIKeyActions",
     "APIKeyAuth",
-    "APIKeyExtendedOUT",
-    "APIKeyOUT",
     "APIKeyProduct",
-    "APIKeysExtendedOUT",
     "APIPlan",
     "AcceptedDocumentResponse",
-    "ActionAvailable",
-    "ActionUnavailable_DeleteUnavailableReason_",
-    "ActionUnavailable_RotateUnavailableReason_",
     "ActivityTaskCompletedAttributesResponse",
     "ActivityTaskCompletedResponse",
     "ActivityTaskFailedAttributes",
@@ -11058,12 +11354,25 @@
     "ActorType",
     "AddOrUpdateUsersToWorkspaceOUT",
     "AddUsersToWorkspaceOUT",
+    "AdminAPIKeyOut",
+    "AdminAPIKeysOut",
+    "AdminApiKeyUsageOut",
+    "AdminApiKeysUsageOut",
     "AdminAssignGroupToWorkspaceIn",
     "AdminAssignGroupToWorkspaceInRole",
     "AdminAssignGroupToWorkspaceInRoleNamesItems",
     "AdminAssignGroupToWorkspaceInRolesItems",
     "AdminAssignUsersToGroupIn",
     "AdminCreateAPIKeyIN",
+    "AdminCreatedAPIKeyOut",
+    "AdminHeldByOut",
+    "AdminLimitErrorOut",
+    "AdminLimitIn",
+    "AdminLimitOut",
+    "AdminLimitUpdateIn",
+    "AdminLimitsOut",
+    "AdminMemberWorkspaceInfo",
+    "AdminOrganizationInviteOUT",
     "AdminOrganizationMemberOUT",
     "AdminOrganizationMemberOutSubscriptionTypesItems",
     "AdminOrganizationMemberUpdate",
@@ -11083,6 +11392,8 @@
     "AdminScimSyncTriggerIN",
     "AdminScimSyncTriggerOUT",
     "AdminUpdateGroupWorkspaceAssignmentIn",
+    "AdminUpdateGroupWorkspaceAssignmentInAddRoleNamesItems",
+    "AdminUpdateGroupWorkspaceAssignmentInRemoveRoleNamesItems",
     "AdminUpdateGroupWorkspaceAssignmentInRole",
     "AdminUpdateGroupWorkspaceAssignmentInRoleNamesItems",
     "AdminUpdateGroupWorkspaceAssignmentInRolesItems",
@@ -11100,9 +11411,18 @@
     "AdminUserGroupsOut",
     "AdminUserOUT",
     "AdminUserOutSubscriptionTypesItems",
+    "AdminUserUsageOut",
     "AdminUserWorkspacesOUT",
+    "AdminUsersUsageOut",
+    "AdminWorkspaceEnrichedOUT",
+    "AdminWorkspaceEnrichedOutRawRole",
+    "AdminWorkspaceEnrichedOutRawRolesItems",
+    "AdminWorkspaceGroupGrantOUT",
+    "AdminWorkspaceGroupGrantOutRolesItems",
     "AdminWorkspaceIn",
     "AdminWorkspaceMemberIN",
+    "AdminWorkspaceMemberOUT",
+    "AdminWorkspaceMemberOutRolesItems",
     "AdminWorkspaceMemberSingleIN",
     "AdminWorkspaceMemberSingleInRole",
     "AdminWorkspaceMemberSingleInRoleName",
@@ -11110,6 +11430,17 @@
     "AdminWorkspaceMemberSingleInRoles",
     "AdminWorkspaceMemberSingleInRoles0",
     "AdminWorkspaceMemberSingleInRoles1",
+    "AdminWorkspaceMemberUpsertIN",
+    "AdminWorkspaceMemberUpsertSingleIN",
+    "AdminWorkspaceMemberUpsertSingleInAddRoleNamesItems",
+    "AdminWorkspaceMemberUpsertSingleInRemoveRoleNamesItems",
+    "AdminWorkspaceMemberUpsertSingleInRole",
+    "AdminWorkspaceMemberUpsertSingleInRoleName",
+    "AdminWorkspaceMemberUpsertSingleInRoleNamesItems",
+    "AdminWorkspaceMemberUpsertSingleInRoles",
+    "AdminWorkspaceMemberUpsertSingleInRoles0",
+    "AdminWorkspaceMemberUpsertSingleInRoles1",
+    "AdminWorkspaceUsersOUT",
     "Agent",
     "AgentAliasResponse",
     "AgentConversation",
@@ -11146,13 +11477,12 @@
     "Annotations",
     "AnnotationsAudienceItems",
     "ApiEndpoint",
-    "ApiKeyActionsDelete",
-    "ApiKeyActionsRotate",
     "ApiKeyAuthType",
     "ApiObjectType",
     "ApiZone",
     "AppendConversationRequest",
     "AppendConversationRequestHandoffExecution",
+    "AppliedLimitsOut",
     "ArchiveModelResponse",
     "AssignableServiceAccountRole",
     "AssistantMessage",
@@ -11225,6 +11555,7 @@
     "AudioSessionResponse",
     "AudioSessionResponseStatus",
     "AudioSessionResponseTranscriptsItems",
+    "AudioSessionSTTUpdate",
     "AudioSessionTurnUpdate",
     "AudioSessionUpdateRequest",
     "AudioSessionUpdateRequestToolsItems",
@@ -11275,6 +11606,7 @@
     "BatchRequest",
     "BearerAuthMethod",
     "BetaConnectorsListToolsResponse2000",
+    "BillingEventType",
     "BlobResourceContents",
     "BoolArrayFieldDefinition",
     "BoolFieldDefinition",
@@ -11377,6 +11709,9 @@
     "ConnectorToolResultMetadata",
     "ConnectorsQueryFilters",
     "ConsumerType",
+    "Contains",
+    "ContainsMode",
+    "ContainsValuesItems",
     "ContentChunk",
     "ContentChunkDiscriminatorMappingImageUrlImageUrl",
     "ContentChunkDiscriminatorMappingInputAudioInputAudio",
@@ -11443,7 +11778,12 @@
     "CreateConnectorRequestAuthMethodsItems",
     "CreateDatasetRecordRequest",
     "CreateDatasetRecordRequestSource",
+    "CreateDatasetRecordsItem",
+    "CreateDatasetRecordsItemSource",
+    "CreateDatasetRecordsRequest",
+    "CreateDatasetRecordsResponse",
     "CreateDatasetRequest",
+    "CreateDeploymentArchiveRequest",
     "CreateDeploymentRequest",
     "CreateFileResponse",
     "CreateHTTPConnectorRequest",
@@ -11484,6 +11824,7 @@
     "CredentialsResponse",
     "CredentialsStatus",
     "CredentialsStatusErrorReason",
+    "Currency",
     "CustomConnector",
     "CustomConnectorAuthorization",
     "CustomConnectorType",
@@ -11505,6 +11846,8 @@
     "DatasetImportResult",
     "DatasetImportTask",
     "DatasetPreview",
+    "DatasetQuery",
+    "DatasetQuerySplit",
     "DatasetRecord",
     "DatasetRecordPayload",
     "DatasetRecordSource",
@@ -11515,17 +11858,18 @@
     "DeleteDocumentsRequest",
     "DeleteDocumentsResponse",
     "DeleteFileResponse",
+    "DeleteInviteOUT",
     "DeleteManagedIndexResponse",
     "DeleteModelResponse",
     "DeleteOUT",
     "DeletePromptResponse",
     "DeleteSkillResponse",
-    "DeleteUnavailableReason",
     "DeltaMessage",
     "DeltaMessageContent",
     "DeltaMessageContent1",
     "DenseVectorFieldDefinition",
     "DeploymentArchiveResponse",
+    "DeploymentArchiveUploadResponse",
     "DeploymentBuildState",
     "DeploymentDetailResponse",
     "DeploymentK8sBackendSpec",
@@ -11548,12 +11892,18 @@
     "DeploymentWorkerSpecResponseBackendSpec",
     "DetectionDefinitionV1",
     "DetectionPattern",
+    "DetectionResponse",
+    "DetectionResponseMetadataValid",
+    "DetectionResponseWatermarked",
+    "DisplayFormat",
+    "DisplaySpec",
     "DistanceMetric",
     "Document",
     "DocumentFieldErrorResponse",
     "DocumentFieldErrorResponseLocationItems",
     "DocumentLibraryTool",
     "DocumentLibraryToolType",
+    "DocumentNotFoundResponse",
     "DocumentTextContent",
     "DocumentURLChunk",
     "EditScorerRequest",
@@ -11561,9 +11911,11 @@
     "EmbeddedResource",
     "EmbeddedResourceResource",
     "EmbeddingDtype",
+    "EmbeddingInput",
     "EmbeddingMismatchResponse",
     "EmbeddingRequest",
     "EmbeddingRequestInput",
+    "EmbeddingRequestInput4",
     "EmbeddingResponse",
     "EmbeddingResponseData",
     "EncodedPayloadOptions",
@@ -11578,11 +11930,13 @@
     "EvaluationNumericResultSpec",
     "EvaluationResultSpec",
     "EvaluationRunFilterInput",
+    "EvaluationRunFilterInputStatusesItems",
     "EvaluationRunGenerationV2",
     "EvaluationRunOutputRecordV2",
     "EvaluationRunRecordFilterInput",
     "EvaluationRunRecordFilterInputSort",
     "EvaluationRunRecordV2Response",
+    "EvaluationRunRunScoreV2",
     "EvaluationRunScoreV2",
     "EvaluationRunV2Response",
     "EvaluationRunV2WithRefsResponse",
@@ -11593,6 +11947,8 @@
     "EvaluatorV2Direction",
     "EvaluatorV2StatisticsItems",
     "EvaluatorV2StatisticsItemsDiscriminatorMappingF1Average",
+    "EvaluatorV2StatisticsItemsDiscriminatorMappingPassAtThreshold",
+    "EvaluatorV2StatisticsItemsDiscriminatorMappingPassKThreshold",
     "EvaluatorV2StatisticsItemsDiscriminatorMappingPercentilePercentile",
     "EvaluatorV2StatisticsItemsDiscriminatorMappingPrecisionAverage",
     "EvaluatorV2StatisticsItemsDiscriminatorMappingRecallAverage",
@@ -11646,12 +12002,6 @@
     "GeneratedToolFiller",
     "GeneratedToolFillerFallback",
     "GetBudgetResponse",
-    "GetDeploymentSummariesResponse",
-    "GetDeploymentSummariesResponseDeployment",
-    "GetDeploymentSummariesResponseDeploymentDeployment",
-    "GetDeploymentSummariesResponseDeploymentStatus",
-    "GetDeploymentSummariesResponseVespaDeployment",
-    "GetDeploymentSummariesResponseVespaIndex",
     "GetFileResponse",
     "GetLog",
     "GetLogFieldOptions",
@@ -11692,6 +12042,7 @@
     "Granularity",
     "GrepMode",
     "GrepRequest",
+    "GroupLimitKind",
     "GroupWorkspaceAssignmentOut",
     "GroupWorkspaceAssignmentsOut",
     "GuardrailConfig",
@@ -11711,16 +12062,15 @@
     "ImageUrlChunkImageUrl",
     "ImportDatasetFromDatasetRequest",
     "ImportDatasetFromFileRequest",
-    "ImportDatasetFromPlaygroundRequest",
     "ImportDatasetFromSpansRequest",
     "In",
     "InValuesItems",
     "IncorrectFieldTypeResponse",
+    "IndexNotFoundResponse",
     "IngestDocumentsRequest",
     "IngestDocumentsResponse",
     "IngestDocumentsResponseResultsItems",
     "IngestionPipelineConfiguration",
-    "IngestionPipelineTargetIndexRef",
     "InputEntries",
     "InputEntriesItems",
     "InstructRequest",
@@ -11755,6 +12105,8 @@
     "KeywordRetriever",
     "KeywordRetrieverFilter",
     "KeywordRetrieverFilterDiscriminatorMappingAndMatchesItems",
+    "KeywordRetrieverFilterDiscriminatorMappingContainsMode",
+    "KeywordRetrieverFilterDiscriminatorMappingContainsValuesItems",
     "KeywordRetrieverFilterDiscriminatorMappingEqualValue",
     "KeywordRetrieverFilterDiscriminatorMappingInValuesItems",
     "KeywordRetrieverFilterDiscriminatorMappingNotMatch",
@@ -11764,9 +12116,13 @@
     "KeywordRetrieverFilterDiscriminatorMappingRangeLt",
     "KeywordRetrieverFilterDiscriminatorMappingRangeLte",
     "KeywordRetrieverOperator",
-    "LagoEventType",
     "LibrariesAPIUsageDataJSON",
     "Library",
+    "LimitAnchor",
+    "LimitErrorCode",
+    "LimitPeriod",
+    "LimitProduct",
+    "LimitScope",
     "LimitsContext",
     "LimitsOUT",
     "ListAssignableServiceAccountRolesResponse",
@@ -11844,7 +12200,6 @@
     "MemberStatus",
     "MemberSubscriptionOUT",
     "MemberSubscriptionOutPlan",
-    "MemberWorkspaceInfo",
     "MessageEntries",
     "MessageEntriesItems",
     "MessageInputContentChunks",
@@ -11865,8 +12220,11 @@
     "MetadataFilterValue",
     "MetricAggregation",
     "MetricDefinition",
+    "MetricDirectionSpec",
+    "MetricDirectionSpecDirection",
     "MissingEmbeddingResponse",
     "MissingFieldResponse",
+    "MissingGoalItem",
     "MistralEmbeddingModel",
     "MistralPromptMode",
     "ModelCapabilities",
@@ -11882,7 +12240,10 @@
     "ModerationLLMV2CategoryThresholds",
     "ModerationLLMV2Config",
     "ModerationObject",
+    "ModerationRequest",
+    "ModerationRequestInput",
     "ModerationResponse",
+    "NamedToolChoice",
     "NavigateRequest",
     "NavigationChunkResponse",
     "NavigationDirection",
@@ -11890,6 +12251,8 @@
     "NearestNeighbourRetriever",
     "NearestNeighbourRetrieverFilter",
     "NearestNeighbourRetrieverFilterDiscriminatorMappingAndMatchesItems",
+    "NearestNeighbourRetrieverFilterDiscriminatorMappingContainsMode",
+    "NearestNeighbourRetrieverFilterDiscriminatorMappingContainsValuesItems",
     "NearestNeighbourRetrieverFilterDiscriminatorMappingEqualValue",
     "NearestNeighbourRetrieverFilterDiscriminatorMappingInValuesItems",
     "NearestNeighbourRetrieverFilterDiscriminatorMappingNotMatch",
@@ -11906,7 +12269,9 @@
     "NumericScoreMetric",
     "NumericStatistics",
     "OAuth2AuthMethod",
+    "OAuth2AuthMethodDiscriminatorMappingAuthorizationCodeTokenEndpointAuthMethod",
     "OAuth2AuthorizationCodeAuthMethod",
+    "OAuth2AuthorizationCodeAuthMethodTokenEndpointAuthMethod",
     "OAuth2ClientCredentialsAuthMethod",
     "OAuth2ClientCredentialsInput",
     "OAuth2GrantType",
@@ -11969,7 +12334,6 @@
     "OrganizationInviteInRoles",
     "OrganizationInviteInRoles0",
     "OrganizationInviteInRoles1",
-    "OrganizationInviteOUT",
     "OrganizationInvitesCreateOUT",
     "OrganizationMemberCreate",
     "OrganizationMemberCreateRole",
@@ -12004,6 +12368,9 @@
     "PaginationInfo",
     "PaginationResponse",
     "PartialScheduleDefinition",
+    "PassStatisticSpec",
+    "PassStatisticSpecKind",
+    "PassStatisticSpecThreshold",
     "PercentileStatisticSpec",
     "PercentileStatisticSpecPercentile",
     "PhoneDestination",
@@ -12032,6 +12399,7 @@
     "Prompt",
     "PromptArgument",
     "PromptDefinition",
+    "PromptTokensDetails",
     "PromptVariable",
     "PromptVersion",
     "PromptsCapability",
@@ -12056,13 +12424,6 @@
     "RecordSortField",
     "ReferenceChunk",
     "ReferenceChunkReferenceIdsItems",
-    "RegisterDeploymentRequestDeployment",
-    "RegisterDeploymentRequestDeploymentDeployment",
-    "RegisterDeploymentRequestDeploymentStatus",
-    "RegisterDeploymentRequestVespaDeployment",
-    "RegisterDeploymentRequestVespaField",
-    "RegisterDeploymentRequestVespaIndex",
-    "RegisterSearchIndexResponseIndex",
     "RegistrySharingScope",
     "RejectedDocumentResponse",
     "RemoveWorkspaceMembersIN",
@@ -12204,9 +12565,10 @@
     "RoleOut",
     "RolesOut",
     "RootsCapability",
-    "RotateUnavailableReason",
     "RrfRetrieverFilter",
     "RrfRetrieverFilterDiscriminatorMappingAndMatchesItems",
+    "RrfRetrieverFilterDiscriminatorMappingContainsMode",
+    "RrfRetrieverFilterDiscriminatorMappingContainsValuesItems",
     "RrfRetrieverFilterDiscriminatorMappingEqualValue",
     "RrfRetrieverFilterDiscriminatorMappingInValuesItems",
     "RrfRetrieverFilterDiscriminatorMappingNotMatch",
@@ -12218,6 +12580,8 @@
     "RrfRetrieverRetrieversItems",
     "RrfRetrieverRetrieversItemsDiscriminatorMappingKeywordFilter",
     "RrfRetrieverRetrieversItemsDiscriminatorMappingKeywordFilterDiscriminatorMappingAndMatchesItems",
+    "RrfRetrieverRetrieversItemsDiscriminatorMappingKeywordFilterDiscriminatorMappingContainsMode",
+    "RrfRetrieverRetrieversItemsDiscriminatorMappingKeywordFilterDiscriminatorMappingContainsValuesItems",
     "RrfRetrieverRetrieversItemsDiscriminatorMappingKeywordFilterDiscriminatorMappingEqualValue",
     "RrfRetrieverRetrieversItemsDiscriminatorMappingKeywordFilterDiscriminatorMappingInValuesItems",
     "RrfRetrieverRetrieversItemsDiscriminatorMappingKeywordFilterDiscriminatorMappingNotMatch",
@@ -12229,6 +12593,8 @@
     "RrfRetrieverRetrieversItemsDiscriminatorMappingKeywordOperator",
     "RrfRetrieverRetrieversItemsDiscriminatorMappingNearestNeighbourFilter",
     "RrfRetrieverRetrieversItemsDiscriminatorMappingNearestNeighbourFilterDiscriminatorMappingAndMatchesItems",
+    "RrfRetrieverRetrieversItemsDiscriminatorMappingNearestNeighbourFilterDiscriminatorMappingContainsMode",
+    "RrfRetrieverRetrieversItemsDiscriminatorMappingNearestNeighbourFilterDiscriminatorMappingContainsValuesItems",
     "RrfRetrieverRetrieversItemsDiscriminatorMappingNearestNeighbourFilterDiscriminatorMappingEqualValue",
     "RrfRetrieverRetrieversItemsDiscriminatorMappingNearestNeighbourFilterDiscriminatorMappingInValuesItems",
     "RrfRetrieverRetrieversItemsDiscriminatorMappingNearestNeighbourFilterDiscriminatorMappingNotMatch",
@@ -12259,10 +12625,6 @@
     "SchedulePolicy",
     "ScheduleRange",
     "ScheduleRecentExecution",
-    "SchemaFieldDataType",
-    "SchemaFieldIndex",
-    "SchemaFieldRankingType",
-    "SchemaFieldStorage",
     "ScimSyncGroupActionOut",
     "ScimSyncGroupRefOut",
     "ScimSyncGroupUpdateActionOut",
@@ -12276,6 +12638,8 @@
     "ScoreFilter",
     "ScoreFilterGroup",
     "ScoreFilterValue",
+    "ScoreMetric",
+    "ScoreMetricValue",
     "ScoreOperator",
     "ScoreSortInput",
     "Scorer",
@@ -12289,6 +12653,8 @@
     "SearchRequestRetriever",
     "SearchRequestRetrieverDiscriminatorMappingKeywordFilter",
     "SearchRequestRetrieverDiscriminatorMappingKeywordFilterDiscriminatorMappingAndMatchesItems",
+    "SearchRequestRetrieverDiscriminatorMappingKeywordFilterDiscriminatorMappingContainsMode",
+    "SearchRequestRetrieverDiscriminatorMappingKeywordFilterDiscriminatorMappingContainsValuesItems",
     "SearchRequestRetrieverDiscriminatorMappingKeywordFilterDiscriminatorMappingEqualValue",
     "SearchRequestRetrieverDiscriminatorMappingKeywordFilterDiscriminatorMappingInValuesItems",
     "SearchRequestRetrieverDiscriminatorMappingKeywordFilterDiscriminatorMappingNotMatch",
@@ -12300,6 +12666,8 @@
     "SearchRequestRetrieverDiscriminatorMappingKeywordOperator",
     "SearchRequestRetrieverDiscriminatorMappingNearestNeighbourFilter",
     "SearchRequestRetrieverDiscriminatorMappingNearestNeighbourFilterDiscriminatorMappingAndMatchesItems",
+    "SearchRequestRetrieverDiscriminatorMappingNearestNeighbourFilterDiscriminatorMappingContainsMode",
+    "SearchRequestRetrieverDiscriminatorMappingNearestNeighbourFilterDiscriminatorMappingContainsValuesItems",
     "SearchRequestRetrieverDiscriminatorMappingNearestNeighbourFilterDiscriminatorMappingEqualValue",
     "SearchRequestRetrieverDiscriminatorMappingNearestNeighbourFilterDiscriminatorMappingInValuesItems",
     "SearchRequestRetrieverDiscriminatorMappingNearestNeighbourFilterDiscriminatorMappingNotMatch",
@@ -12310,6 +12678,8 @@
     "SearchRequestRetrieverDiscriminatorMappingNearestNeighbourFilterDiscriminatorMappingRangeLte",
     "SearchRequestRetrieverDiscriminatorMappingRrfFilter",
     "SearchRequestRetrieverDiscriminatorMappingRrfFilterDiscriminatorMappingAndMatchesItems",
+    "SearchRequestRetrieverDiscriminatorMappingRrfFilterDiscriminatorMappingContainsMode",
+    "SearchRequestRetrieverDiscriminatorMappingRrfFilterDiscriminatorMappingContainsValuesItems",
     "SearchRequestRetrieverDiscriminatorMappingRrfFilterDiscriminatorMappingEqualValue",
     "SearchRequestRetrieverDiscriminatorMappingRrfFilterDiscriminatorMappingInValuesItems",
     "SearchRequestRetrieverDiscriminatorMappingRrfFilterDiscriminatorMappingNotMatch",
@@ -12321,6 +12691,8 @@
     "SearchRequestRetrieverDiscriminatorMappingRrfRetrieversItems",
     "SearchRequestRetrieverDiscriminatorMappingRrfRetrieversItemsDiscriminatorMappingKeywordFilter",
     "SearchRequestRetrieverDiscriminatorMappingRrfRetrieversItemsDiscriminatorMappingKeywordFilterDiscriminatorMappingAndMatchesItems",
+    "SearchRequestRetrieverDiscriminatorMappingRrfRetrieversItemsDiscriminatorMappingKeywordFilterDiscriminatorMappingContainsMode",
+    "SearchRequestRetrieverDiscriminatorMappingRrfRetrieversItemsDiscriminatorMappingKeywordFilterDiscriminatorMappingContainsValuesItems",
     "SearchRequestRetrieverDiscriminatorMappingRrfRetrieversItemsDiscriminatorMappingKeywordFilterDiscriminatorMappingEqualValue",
     "SearchRequestRetrieverDiscriminatorMappingRrfRetrieversItemsDiscriminatorMappingKeywordFilterDiscriminatorMappingInValuesItems",
     "SearchRequestRetrieverDiscriminatorMappingRrfRetrieversItemsDiscriminatorMappingKeywordFilterDiscriminatorMappingNotMatch",
@@ -12332,6 +12704,8 @@
     "SearchRequestRetrieverDiscriminatorMappingRrfRetrieversItemsDiscriminatorMappingKeywordOperator",
     "SearchRequestRetrieverDiscriminatorMappingRrfRetrieversItemsDiscriminatorMappingNearestNeighbourFilter",
     "SearchRequestRetrieverDiscriminatorMappingRrfRetrieversItemsDiscriminatorMappingNearestNeighbourFilterDiscriminatorMappingAndMatchesItems",
+    "SearchRequestRetrieverDiscriminatorMappingRrfRetrieversItemsDiscriminatorMappingNearestNeighbourFilterDiscriminatorMappingContainsMode",
+    "SearchRequestRetrieverDiscriminatorMappingRrfRetrieversItemsDiscriminatorMappingNearestNeighbourFilterDiscriminatorMappingContainsValuesItems",
     "SearchRequestRetrieverDiscriminatorMappingRrfRetrieversItemsDiscriminatorMappingNearestNeighbourFilterDiscriminatorMappingEqualValue",
     "SearchRequestRetrieverDiscriminatorMappingRrfRetrieversItemsDiscriminatorMappingNearestNeighbourFilterDiscriminatorMappingInValuesItems",
     "SearchRequestRetrieverDiscriminatorMappingRrfRetrieversItemsDiscriminatorMappingNearestNeighbourFilterDiscriminatorMappingNotMatch",
@@ -12356,6 +12730,7 @@
     "SharingRequest",
     "SignalDefinition",
     "SignalInvocationBody",
+    "SignalInvocationBodyCallContext",
     "SignalInvocationBodyInput",
     "SignalWorkflowResponse",
     "SimpleNumericStatisticSpec",
@@ -12384,6 +12759,7 @@
     "SpeechRequestRefAudio",
     "SpeechStreamAudioDelta",
     "SpeechStreamDone",
+    "SpeechStreamEventTypes",
     "SpeechUserTurn",
     "StaticOrganizationRoles",
     "StaticToolFiller",
@@ -12395,7 +12771,11 @@
     "StreamEventWorkflowContext",
     "StreamingDelayRange",
     "SubscriptionStatus",
+    "SummaryChunk",
+    "SummaryError",
+    "SummaryMetadata",
     "SummaryStatus",
+    "SummaryStatus1",
     "SystemFilter",
     "SystemMessage",
     "SystemMessageContent",
@@ -12457,7 +12837,6 @@
     "ToolCall",
     "ToolCallConfirmation",
     "ToolCallConfirmationConfirmation",
-    "ToolChoice",
     "ToolChoiceEnum",
     "ToolConfiguration",
     "ToolExecution",
@@ -12512,6 +12891,11 @@
     "TurbineMeta",
     "TurbineToolLocale",
     "TurbineToolMeta",
+    "TurnDetectionEagerEndEvent",
+    "TurnDetectionEndEvent",
+    "TurnDetectionEndReason",
+    "TurnDetectionResumeEvent",
+    "TurnDetectionStartEvent",
     "UnarchiveModelResponse",
     "UnsupportedStatistics",
     "UpdateAgentRequest",
@@ -12524,16 +12908,15 @@
     "UpdateDeploymentRequest",
     "UpdateDocumentRequest",
     "UpdateDocumentRequestAttributes",
+    "UpdateDocumentResponse",
     "UpdateHTTPConnectorRequest",
     "UpdateHttpConnectorRequestAuthMethodsItems",
     "UpdateHttpConnectorRequestAuthMethodsItems0",
     "UpdateInvocationBody",
+    "UpdateInvocationBodyCallContext",
     "UpdateInvocationBodyInput",
     "UpdateLibraryRequest",
     "UpdateManagedIndexRequest",
-    "UpdateMetricsRequestDeploymentMetricsOffline",
-    "UpdateMetricsRequestDeploymentMetricsOnline",
-    "UpdateMetricsRequestIndexMetrics",
     "UpdateModelRequest",
     "UpdatePipelineRequest",
     "UpdateRunInfo",
@@ -12542,6 +12925,7 @@
     "UpdateSummaryRequestSummaryStatus",
     "UpdateWorkflowResponse",
     "UpdateWorkspaceIN",
+    "Update_document_v1_context_search_indexes__index_name__documents__document_id__patchRequestNotFoundError",
     "UrlElicitationCapability",
     "UsageInfo",
     "UsageLimits",
@@ -12741,6 +13125,7 @@
     "WorkflowExecutionListResponse",
     "WorkflowExecutionProgressTraceEvent",
     "WorkflowExecutionRequest",
+    "WorkflowExecutionRequestCallContext",
     "WorkflowExecutionRequestInput",
     "WorkflowExecutionResponse",
     "WorkflowExecutionStartedAttributesResponse",
@@ -12781,9 +13166,6 @@
     "WorkflowUpdateResponse",
     "WorkflowWithWorkerStatus",
     "WorkflowsWorkerSpecUpdate",
-    "WorkspaceEnrichedOUT",
-    "WorkspaceEnrichedOutRawRole",
-    "WorkspaceEnrichedOutRawRolesItems",
     "WorkspaceOUT",
     "WorkspaceRole",
     "WorkspaceRoleRef",
@@ -12796,7 +13178,6 @@
     "beta_connectors_update_Request",
     "beta_context_search_indexes_generate_index_summary_Response_200",
     "beta_conversations_get_Response_200",
-    "beta_rag_search_indexes_update_index_metrics_Request",
     "events_stream_Response_200",
     "models_retrieve_Response_200",
     "models_update_Response_200",
@@ -12807,9 +13188,9 @@
     "workflows_executions_stream_Response_200",
     "workflows_executions_stream_logs_Response_200"
   ],
-  "published_operation_count": 347,
+  "published_operation_count": 356,
   "schema_version": 1,
-  "source_operation_count": 347,
+  "source_operation_count": 356,
   "type_policy": [],
   "verification": {
     "closure_missing_type_ids": [],

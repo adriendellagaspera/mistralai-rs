@@ -5,6 +5,8 @@ pub struct AudioSessionUpdateRequest {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub instructions: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
+    pub stt: Option<AudioSessionSttUpdate>,
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub tools: Option<Vec<AudioSessionUpdateRequestToolsItem>>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub turn: Option<AudioSessionTurnUpdate>,
@@ -20,6 +22,7 @@ impl AudioSessionUpdateRequest {
 #[non_exhaustive]
 pub struct AudioSessionUpdateRequestBuilder {
     instructions: Option<String>,
+    stt: Option<AudioSessionSttUpdate>,
     tools: Option<Vec<AudioSessionUpdateRequestToolsItem>>,
     turn: Option<AudioSessionTurnUpdate>,
 }
@@ -27,6 +30,11 @@ pub struct AudioSessionUpdateRequestBuilder {
 impl AudioSessionUpdateRequestBuilder {
     pub fn instructions(mut self, value: impl Into<String>) -> Self {
         self.instructions = Some(value.into());
+        self
+    }
+
+    pub fn stt(mut self, value: AudioSessionSttUpdate) -> Self {
+        self.stt = Some(value);
         self
     }
 
@@ -44,6 +52,7 @@ impl AudioSessionUpdateRequestBuilder {
     pub fn build(self) -> Result<AudioSessionUpdateRequest, BuildError> {
         Ok(AudioSessionUpdateRequest {
             instructions: self.instructions,
+            stt: self.stt,
             tools: self.tools,
             turn: self.turn,
         })

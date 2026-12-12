@@ -73,6 +73,7 @@ impl ChatClient {
     ///                 top_logprobs: None,
     ///                 top_p: None,
     ///                 top_prompt_logprobs: None,
+    ///                 watermarking: None,
     ///             },
     ///             None,
     ///         )
@@ -156,6 +157,7 @@ impl ChatClient {
     ///                 top_logprobs: None,
     ///                 top_p: None,
     ///                 top_prompt_logprobs: None,
+    ///                 watermarking: None,
     ///             },
     ///             None,
     ///         )

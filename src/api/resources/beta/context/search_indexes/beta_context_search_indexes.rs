@@ -1,6 +1,7 @@
 use crate::api::*;
 use crate::{ApiError, ClientConfig, HttpClient, QueryBuilder, RequestOptions};
 use reqwest::Method;
+use std::collections::HashMap;
 
 pub struct SearchIndexesClient {
     pub http_client: HttpClient,
@@ -442,6 +443,62 @@ impl SearchIndexesClient {
             .await
     }
 
+    /// Sets the given document fields on every chunk of the document, leaving its content, embeddings and other fields as they are. Only fields the index's `document_fields` declare can be set; any other field fails the request with 422, and nothing is written. Ingesting the document again replaces all its chunks, so it drops the values set here unless it carries them.
+    ///
+    /// # Arguments
+    ///
+    /// * `options` - Additional request options such as headers, timeout, etc.
+    ///
+    /// # Returns
+    ///
+    /// JSON response from the API
+    ///
+    /// # Examples
+    ///
+    /// ```no_run
+    /// use mistralai_sdk::prelude::*;
+    ///
+    /// #[tokio::main]
+    /// async fn main() {
+    ///     let config = ClientConfig {
+    ///         token: Some("<token>".to_string()),
+    ///         ..Default::default()
+    ///     };
+    ///     let client = Mistral::new(config).expect("Failed to build client");
+    ///     client
+    ///         .beta
+    ///         .context
+    ///         .search_indexes
+    ///         .update_document(
+    ///             &"index_name".to_string(),
+    ///             &"document_id".to_string(),
+    ///             &HashMap::from([("key".to_string(), serde_json::json!("value"))]),
+    ///             None,
+    ///         )
+    ///         .await;
+    /// }
+    /// ```
+    pub async fn update_document(
+        &self,
+        index_name: &str,
+        document_id: &str,
+        request: &HashMap<String, serde_json::Value>,
+        options: Option<RequestOptions>,
+    ) -> Result<UpdateDocumentResponse, ApiError> {
+        self.http_client
+            .execute_request(
+                Method::PATCH,
+                &format!(
+                    "v1/context/search-indexes/{}/documents/{}",
+                    index_name, document_id
+                ),
+                Some(serde_json::to_value(request).map_err(ApiError::Serialization)?),
+                None,
+                options,
+            )
+            .await
+    }
+
     /// Lexical substring match within a single source, in reading order. PHRASE mode matches the pattern literally (whitespace-sensitive, case-insensitive); TERM mode requires every whitespace-split token present in any order. A 200 with an empty list means the source exists but no chunk matched; a 404 means the source has no chunks at all.
     ///
     /// # Arguments
@@ -776,7 +833,7 @@ impl SearchIndexesClient {
         language: &GenerateIndexSummarySearchIndexesRequestLanguage,
         request: &GenerateIndexSummaryQueryRequest,
         options: Option<RequestOptions>,
-    ) -> Result<serde_json::Value, ApiError> {
+    ) -> Result<GenerateIndexSummarySearchIndexesResponse, ApiError> {
         self.http_client
             .execute_request(
                 Method::POST,

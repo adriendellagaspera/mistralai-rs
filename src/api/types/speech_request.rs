@@ -31,6 +31,9 @@ pub struct SpeechRequest {
     /// The preset or custom voice to use for generating the speech.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub voice_id: Option<String>,
+    /// Set to true to mark this output: an audio watermark, plus C2PA content credentials on non-streamed WAV, MP3 and FLAC.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub watermarking: Option<bool>,
 }
 
 impl SpeechRequest {
@@ -53,6 +56,7 @@ pub struct SpeechRequestBuilder {
     response_format: Option<SpeechOutputFormat>,
     stream: Option<bool>,
     voice_id: Option<String>,
+    watermarking: Option<bool>,
 }
 
 impl SpeechRequestBuilder {
@@ -114,6 +118,11 @@ impl SpeechRequestBuilder {
         self
     }
 
+    pub fn watermarking(mut self, value: bool) -> Self {
+        self.watermarking = Some(value);
+        self
+    }
+
     /// Consumes the builder and constructs a [`SpeechRequest`].
     /// This method will fail if any of the following fields are not set:
     /// - [`input`](SpeechRequestBuilder::input)
@@ -132,6 +141,7 @@ impl SpeechRequestBuilder {
             response_format: self.response_format,
             stream: self.stream,
             voice_id: self.voice_id,
+            watermarking: self.watermarking,
         })
     }
 }

@@ -4,7 +4,7 @@ pub use crate::prelude::*;
 pub struct AdminUserWorkspacesOut {
     /// Workspaces the member belongs to on this page, ordered by name.
     #[serde(default)]
-    pub items: Vec<MemberWorkspaceInfo>,
+    pub items: Vec<AdminMemberWorkspaceInfo>,
     /// Page number returned.
     #[serde(default)]
     pub page: i64,
@@ -25,14 +25,14 @@ impl AdminUserWorkspacesOut {
 #[derive(Clone, PartialEq, Default, Debug)]
 #[non_exhaustive]
 pub struct AdminUserWorkspacesOutBuilder {
-    items: Option<Vec<MemberWorkspaceInfo>>,
+    items: Option<Vec<AdminMemberWorkspaceInfo>>,
     page: Option<i64>,
     page_size: Option<i64>,
     total: Option<i64>,
 }
 
 impl AdminUserWorkspacesOutBuilder {
-    pub fn items(mut self, value: Vec<MemberWorkspaceInfo>) -> Self {
+    pub fn items(mut self, value: Vec<AdminMemberWorkspaceInfo>) -> Self {
         self.items = Some(value);
         self
     }

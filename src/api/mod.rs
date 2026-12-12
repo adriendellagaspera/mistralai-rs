@@ -14,6 +14,6 @@ pub mod types;
 pub use resources::{
     AgentsClient, AudioClient, BatchClient, BetaClient, ChatClient, ClassifiersClient,
     EmbeddingsClient, EventsClient, FilesClient, FimClient, Mistral, ModelsClient, OcrClient,
-    RealtimeClient, ResponsesClient, WorkflowsClient,
+    RealtimeClient, ResponsesClient, WatermarkingClient, WorkflowsClient,
 };
 pub use types::*;

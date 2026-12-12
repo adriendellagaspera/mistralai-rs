@@ -11,6 +11,13 @@ pub enum NearestNeighbourRetrieverFilter {
         data: And,
     },
 
+    #[serde(rename = "contains")]
+    #[non_exhaustive]
+    Contains {
+        #[serde(flatten)]
+        data: Contains,
+    },
+
     #[serde(rename = "equal")]
     #[non_exhaustive]
     Equal {
@@ -56,6 +63,10 @@ pub enum NearestNeighbourRetrieverFilter {
 impl NearestNeighbourRetrieverFilter {
     pub fn and(data: And) -> Self {
         Self::And { data }
+    }
+
+    pub fn contains(data: Contains) -> Self {
+        Self::Contains { data }
     }
 
     pub fn equal(data: Equal) -> Self {

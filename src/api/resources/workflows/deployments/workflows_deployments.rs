@@ -145,6 +145,53 @@ impl DeploymentsClient {
             .await
     }
 
+    /// Create an empty archive, with a signed URL to upload the tarball a managed deployment builds from.
+    ///
+    /// PUT the gzipped tar to `upload_url` with `upload_headers`, then pass `archive_id` in the spec on create or update.
+    ///
+    /// # Arguments
+    ///
+    /// * `options` - Additional request options such as headers, timeout, etc.
+    ///
+    /// # Returns
+    ///
+    /// JSON response from the API
+    ///
+    /// # Examples
+    ///
+    /// ```no_run
+    /// use mistralai_sdk::prelude::*;
+    ///
+    /// #[tokio::main]
+    /// async fn main() {
+    ///     let config = ClientConfig {
+    ///         token: Some("<token>".to_string()),
+    ///         ..Default::default()
+    ///     };
+    ///     let client = Mistral::new(config).expect("Failed to build client");
+    ///     client
+    ///         .workflows
+    ///         .deployments
+    ///         .create_deployment_archive(&CreateDeploymentArchiveRequest { size: 1 }, None)
+    ///         .await;
+    /// }
+    /// ```
+    pub async fn create_deployment_archive(
+        &self,
+        request: &CreateDeploymentArchiveRequest,
+        options: Option<RequestOptions>,
+    ) -> Result<DeploymentArchiveUploadResponse, ApiError> {
+        self.http_client
+            .execute_request(
+                Method::POST,
+                "v1/workflows/deployments/archives",
+                Some(serde_json::to_value(request).map_err(ApiError::Serialization)?),
+                None,
+                options,
+            )
+            .await
+    }
+
     /// Unharden Deployment
     ///
     /// # Arguments

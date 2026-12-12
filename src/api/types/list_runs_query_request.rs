@@ -27,13 +27,13 @@ pub struct ListRunsQueryRequest {
     /// Include runs with start_time >= value
     #[serde(skip_serializing_if = "Option::is_none")]
     pub start_time_after: Option<DateTime<FixedOffset>>,
-    /// Include runs with start_time <= value
+    /// Include runs with start_time &lt;= value
     #[serde(skip_serializing_if = "Option::is_none")]
     pub start_time_before: Option<DateTime<FixedOffset>>,
     /// Include runs with end_time >= value. Running executions (no end_time) are excluded; use the status filter to include them.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub end_time_after: Option<DateTime<FixedOffset>>,
-    /// Include runs with end_time <= value. Running executions (no end_time) are excluded; use the status filter to include them.
+    /// Include runs with end_time &lt;= value. Running executions (no end_time) are excluded; use the status filter to include them.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub end_time_before: Option<DateTime<FixedOffset>>,
     /// Filter by user id. Use 'current' to filter by the authenticated user
