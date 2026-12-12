@@ -7,6 +7,10 @@ pub enum TranscriptionStreamEventTypes {
     TranscriptionSegment,
     TranscriptionTextDelta,
     TranscriptionDone,
+    TurnStart,
+    TurnEagerEnd,
+    TurnResume,
+    TurnEnd,
     /// This variant is used for forward compatibility.
     /// If the server sends a value not recognized by the current SDK version,
     /// it will be captured here with the raw string value.
@@ -19,6 +23,10 @@ impl Serialize for TranscriptionStreamEventTypes {
             Self::TranscriptionSegment => serializer.serialize_str("transcription.segment"),
             Self::TranscriptionTextDelta => serializer.serialize_str("transcription.text.delta"),
             Self::TranscriptionDone => serializer.serialize_str("transcription.done"),
+            Self::TurnStart => serializer.serialize_str("turn.start"),
+            Self::TurnEagerEnd => serializer.serialize_str("turn.eager_end"),
+            Self::TurnResume => serializer.serialize_str("turn.resume"),
+            Self::TurnEnd => serializer.serialize_str("turn.end"),
             Self::__Unknown(val) => serializer.serialize_str(val),
         }
     }
@@ -32,6 +40,10 @@ impl<'de> Deserialize<'de> for TranscriptionStreamEventTypes {
             "transcription.segment" => Ok(Self::TranscriptionSegment),
             "transcription.text.delta" => Ok(Self::TranscriptionTextDelta),
             "transcription.done" => Ok(Self::TranscriptionDone),
+            "turn.start" => Ok(Self::TurnStart),
+            "turn.eager_end" => Ok(Self::TurnEagerEnd),
+            "turn.resume" => Ok(Self::TurnResume),
+            "turn.end" => Ok(Self::TurnEnd),
             _ => Ok(Self::__Unknown(value)),
         }
     }
@@ -44,6 +56,10 @@ impl fmt::Display for TranscriptionStreamEventTypes {
             Self::TranscriptionSegment => write!(f, "transcription.segment"),
             Self::TranscriptionTextDelta => write!(f, "transcription.text.delta"),
             Self::TranscriptionDone => write!(f, "transcription.done"),
+            Self::TurnStart => write!(f, "turn.start"),
+            Self::TurnEagerEnd => write!(f, "turn.eager_end"),
+            Self::TurnResume => write!(f, "turn.resume"),
+            Self::TurnEnd => write!(f, "turn.end"),
             Self::__Unknown(val) => write!(f, "{}", val),
         }
     }

@@ -6,22 +6,22 @@
 
 | Source | Revision |
 | --- | --- |
-| OpenAPI | `7652f1307b3bc6cb7a10526c28788a430246f641cb9785a9f1b7b0dd912cdfae` |
-| Python | `e3444997d52684aaf612ee8fed98f9b8025b95d6` |
-| TypeScript | `3e87497eea3ae73f482cd683b043469e72f12389` |
+| OpenAPI | `40029ccac5cbdc306a367952b747a14299da144a10dffa5e3c47d370754ceaca` |
+| Python | `5af31d9b22a108478afafe9c9347c725fb918c07` |
+| TypeScript | `a08b2e0853e67fcba845742ade5815873f71640f` |
 
 ## HTTP summary
 
 | Measure | Count |
 | --- | ---: |
-| Published OpenAPI operations | 347 |
-| OpenAPI operations with official SDK taxonomy | 298 |
+| Published OpenAPI operations | 356 |
+| OpenAPI operations with official SDK taxonomy | 296 |
 | Extracted Python SDK methods | 303 |
-| Extracted TypeScript SDK methods | 304 |
-| Unresolved Python methods | 0 |
-| Unresolved TypeScript methods | 7 |
-| New HTTP routes observed in both SDKs | 0 |
-| New HTTP routes observed in only one SDK | 7 |
+| Extracted TypeScript SDK methods | 305 |
+| Unresolved Python methods | 1 |
+| Unresolved TypeScript methods | 1 |
+| New HTTP routes observed in both SDKs | 1 |
+| New HTTP routes observed in only one SDK | 0 |
 | Existing OpenAPI routes with unresolved SDK identity | 0 |
 | Public method taxonomy divergences | 1 |
 
@@ -32,13 +32,7 @@ Matching uses exact normalized method/path, not inferred request shapes.
 
 | HTTP route | Official SDKs | Classification |
 | --- | --- | --- |
-| `DELETE /v1/observability/judges/{judge_id}` | typescript | sdk_observed_one |
-| `GET /v1/observability/judges` | typescript | sdk_observed_one |
-| `GET /v1/observability/judges/{judge_id}` | typescript | sdk_observed_one |
-| `POST /v1/observability/dataset-records/{dataset_record_id}/live-judging` | typescript | sdk_observed_one |
-| `POST /v1/observability/judges` | typescript | sdk_observed_one |
-| `POST /v1/observability/judges/{judge_id}/live-judging` | typescript | sdk_observed_one |
-| `PUT /v1/observability/judges/{judge_id}` | typescript | sdk_observed_one |
+| `POST /v1/observability/evaluations_v2/{evaluation_slug}/runs/compare` | python, typescript | sdk_observed_both |
 
 Machine-readable evidence contains original operation IDs, public
 paths, transport variants, and matching failures.

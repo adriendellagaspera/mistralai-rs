@@ -8,6 +8,8 @@ pub struct UsageInfo {
     pub prompt_audio_seconds: Option<i64>,
     #[serde(default)]
     pub prompt_tokens: i64,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub prompt_tokens_details: Option<PromptTokensDetails>,
     /// The service tier at which the request was processed: standard or priority.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub service_tier: Option<String>,
@@ -27,6 +29,7 @@ pub struct UsageInfoBuilder {
     completion_tokens: Option<i64>,
     prompt_audio_seconds: Option<i64>,
     prompt_tokens: Option<i64>,
+    prompt_tokens_details: Option<PromptTokensDetails>,
     service_tier: Option<String>,
     total_tokens: Option<i64>,
 }
@@ -44,6 +47,11 @@ impl UsageInfoBuilder {
 
     pub fn prompt_tokens(mut self, value: i64) -> Self {
         self.prompt_tokens = Some(value);
+        self
+    }
+
+    pub fn prompt_tokens_details(mut self, value: PromptTokensDetails) -> Self {
+        self.prompt_tokens_details = Some(value);
         self
     }
 
@@ -71,6 +79,7 @@ impl UsageInfoBuilder {
             prompt_tokens: self
                 .prompt_tokens
                 .ok_or_else(|| BuildError::missing_field("prompt_tokens"))?,
+            prompt_tokens_details: self.prompt_tokens_details,
             service_tier: self.service_tier,
             total_tokens: self
                 .total_tokens

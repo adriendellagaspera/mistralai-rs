@@ -21,6 +21,8 @@ impl AuditLogsClient {
     /// * `event_type` - Event types to include in the audit log results.
     /// * `target_type` - Target resource types to include in the audit log results.
     /// * `actor_user_uuid` - Filter logs by the UUID of the user who performed the action.
+    /// * `actor_service_account_id` - Filter logs by the service account recorded in actor_metadata.service_account_id. Logs from services that do not record it are not matched.
+    /// * `actor_api_key_id` - Filter logs by the ID of the API key that performed the action, whether a user or a service account used it.
     /// * `sort` - Sort order for audit log entries.
     /// * `after` - Return audit log entries after this time.
     /// * `before` - Return audit log entries before this time.
@@ -71,6 +73,11 @@ impl AuditLogsClient {
                     .serialize("event_type", request.event_type.clone())
                     .serialize("target_type", request.target_type.clone())
                     .serialize("actor_user_uuid", request.actor_user_uuid.clone())
+                    .serialize(
+                        "actor_service_account_id",
+                        request.actor_service_account_id.clone(),
+                    )
+                    .serialize("actor_api_key_id", request.actor_api_key_id.clone())
                     .serialize("sort", request.sort.clone())
                     .serialize("after", request.after.clone())
                     .serialize("before", request.before.clone())

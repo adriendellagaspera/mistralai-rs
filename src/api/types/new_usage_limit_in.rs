@@ -2,10 +2,10 @@ pub use crate::prelude::*;
 
 #[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq, Eq, Hash)]
 pub struct NewUsageLimitIn {
-    /// New monthly usage limit amount.
+    /// The monthly cap on what the organization is billed beyond its included usage.
     #[serde(default)]
     pub amount: i64,
-    /// Whether to remove the monthly usage limit.
+    /// Whether to remove the monthly cap.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub no_monthly_limit: Option<bool>,
 }

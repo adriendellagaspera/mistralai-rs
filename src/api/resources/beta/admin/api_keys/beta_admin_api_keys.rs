@@ -55,7 +55,7 @@ impl ApiKeysClient {
         &self,
         request: &BetaAdminApiKeysListQueryRequest,
         options: Option<RequestOptions>,
-    ) -> Result<ApiKeysExtendedOut, ApiError> {
+    ) -> Result<AdminApiKeysOut, ApiError> {
         self.http_client
             .execute_request(
                 Method::GET,
@@ -113,7 +113,7 @@ impl ApiKeysClient {
         &self,
         request: &AdminCreateApiKeyIn,
         options: Option<RequestOptions>,
-    ) -> Result<ApiKeyOut, ApiError> {
+    ) -> Result<AdminCreatedApiKeyOut, ApiError> {
         self.http_client
             .execute_request(
                 Method::POST,

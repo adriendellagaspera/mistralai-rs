@@ -2,7 +2,7 @@ pub use crate::prelude::*;
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 pub struct ChatModerationRequest {
-    /// Chat to classify
+    /// Chat to classify.
     pub input: ChatModerationRequestInput,
     #[serde(default)]
     pub model: String,

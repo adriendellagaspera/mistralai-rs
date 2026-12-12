@@ -541,6 +541,7 @@ impl ExecutionsClient {
     ///             &"execution_id".to_string(),
     ///             &SignalInvocationBody {
     ///                 name: "name".to_string(),
+    ///                 call_context: None,
     ///                 input: None,
     ///             },
     ///             None,
@@ -888,6 +889,7 @@ impl ExecutionsClient {
     ///             &"execution_id".to_string(),
     ///             &UpdateInvocationBody {
     ///                 name: "name".to_string(),
+    ///                 call_context: None,
     ///                 input: None,
     ///             },
     ///             None,

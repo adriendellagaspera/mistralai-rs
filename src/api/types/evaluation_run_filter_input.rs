@@ -18,10 +18,16 @@ pub struct EvaluationRunFilterInput {
     pub run_ids: Option<Vec<String>>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub score_filters: Option<ScoreFilterGroup>,
+    /// Keep runs whose lifecycle status is one of these values.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub statuses: Option<Vec<EvaluationRunFilterInputStatusesItem>>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub system: Option<SystemFilter>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub tags: Option<TagFilter>,
+    /// Keep runs updated at or after this time (inclusive). A run's `updated_at` moves on a status change, a record upload, an edit or a rescore, not on heartbeats, so combined with `statuses=['completed', 'failed']` it finds the runs that ended since then. A time without a timezone is read as UTC.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub updated_since: Option<DateTime<FixedOffset>>,
 }
 
 impl EvaluationRunFilterInput {
@@ -41,8 +47,10 @@ pub struct EvaluationRunFilterInputBuilder {
     project_ids: Option<Vec<String>>,
     run_ids: Option<Vec<String>>,
     score_filters: Option<ScoreFilterGroup>,
+    statuses: Option<Vec<EvaluationRunFilterInputStatusesItem>>,
     system: Option<SystemFilter>,
     tags: Option<TagFilter>,
+    updated_since: Option<DateTime<FixedOffset>>,
 }
 
 impl EvaluationRunFilterInputBuilder {
@@ -86,6 +94,11 @@ impl EvaluationRunFilterInputBuilder {
         self
     }
 
+    pub fn statuses(mut self, value: Vec<EvaluationRunFilterInputStatusesItem>) -> Self {
+        self.statuses = Some(value);
+        self
+    }
+
     pub fn system(mut self, value: SystemFilter) -> Self {
         self.system = Some(value);
         self
@@ -93,6 +106,11 @@ impl EvaluationRunFilterInputBuilder {
 
     pub fn tags(mut self, value: TagFilter) -> Self {
         self.tags = Some(value);
+        self
+    }
+
+    pub fn updated_since(mut self, value: DateTime<FixedOffset>) -> Self {
+        self.updated_since = Some(value);
         self
     }
 
@@ -107,8 +125,10 @@ impl EvaluationRunFilterInputBuilder {
             project_ids: self.project_ids,
             run_ids: self.run_ids,
             score_filters: self.score_filters,
+            statuses: self.statuses,
             system: self.system,
             tags: self.tags,
+            updated_since: self.updated_since,
         })
     }
 }

@@ -11,6 +11,13 @@ pub enum KeywordRetrieverFilter {
         data: And,
     },
 
+    #[serde(rename = "contains")]
+    #[non_exhaustive]
+    Contains {
+        #[serde(flatten)]
+        data: Contains,
+    },
+
     #[serde(rename = "equal")]
     #[non_exhaustive]
     Equal {
@@ -56,6 +63,10 @@ pub enum KeywordRetrieverFilter {
 impl KeywordRetrieverFilter {
     pub fn and(data: And) -> Self {
         Self::And { data }
+    }
+
+    pub fn contains(data: Contains) -> Self {
+        Self::Contains { data }
     }
 
     pub fn equal(data: Equal) -> Self {

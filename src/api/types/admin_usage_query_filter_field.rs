@@ -18,6 +18,8 @@ pub enum AdminUsageQueryFilterField {
     CallSource,
     CallType,
     UserAgent,
+    ResourceId,
+    ResourceVersion,
     /// This variant is used for forward compatibility.
     /// If the server sends a value not recognized by the current SDK version,
     /// it will be captured here with the raw string value.
@@ -40,6 +42,8 @@ impl Serialize for AdminUsageQueryFilterField {
             Self::CallSource => serializer.serialize_str("call_source"),
             Self::CallType => serializer.serialize_str("call_type"),
             Self::UserAgent => serializer.serialize_str("user_agent"),
+            Self::ResourceId => serializer.serialize_str("resource_id"),
+            Self::ResourceVersion => serializer.serialize_str("resource_version"),
             Self::__Unknown(val) => serializer.serialize_str(val),
         }
     }
@@ -63,6 +67,8 @@ impl<'de> Deserialize<'de> for AdminUsageQueryFilterField {
             "call_source" => Ok(Self::CallSource),
             "call_type" => Ok(Self::CallType),
             "user_agent" => Ok(Self::UserAgent),
+            "resource_id" => Ok(Self::ResourceId),
+            "resource_version" => Ok(Self::ResourceVersion),
             _ => Ok(Self::__Unknown(value)),
         }
     }
@@ -85,6 +91,8 @@ impl fmt::Display for AdminUsageQueryFilterField {
             Self::CallSource => write!(f, "call_source"),
             Self::CallType => write!(f, "call_type"),
             Self::UserAgent => write!(f, "user_agent"),
+            Self::ResourceId => write!(f, "resource_id"),
+            Self::ResourceVersion => write!(f, "resource_version"),
             Self::__Unknown(val) => write!(f, "{}", val),
         }
     }

@@ -12,7 +12,7 @@ pub struct PriceData {
     pub billing_metric: String,
     /// Billing event type for the price.
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub event_type: Option<LagoEventType>,
+    pub event_type: Option<BillingEventType>,
     /// Unit price for the billing metric.
     pub price: PriceDataPrice,
     /// Service tier this price applies to.
@@ -31,7 +31,7 @@ pub struct PriceDataBuilder {
     api_zone: Option<ApiZone>,
     billing_group: Option<String>,
     billing_metric: Option<String>,
-    event_type: Option<LagoEventType>,
+    event_type: Option<BillingEventType>,
     price: Option<PriceDataPrice>,
     service_tier: Option<ServiceTier>,
 }
@@ -52,7 +52,7 @@ impl PriceDataBuilder {
         self
     }
 
-    pub fn event_type(mut self, value: LagoEventType) -> Self {
+    pub fn event_type(mut self, value: BillingEventType) -> Self {
         self.event_type = Some(value);
         self
     }

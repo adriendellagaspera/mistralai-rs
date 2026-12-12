@@ -16,11 +16,17 @@ pub struct EvaluatorV2 {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub direction: Option<EvaluatorV2Direction>,
     #[serde(skip_serializing_if = "Option::is_none")]
+    pub display: Option<Vec<DisplaySpec>>,
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub goal: Option<GoalSpec>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub goals: Option<Vec<GoalSpec>>,
     #[serde(default)]
     pub id: String,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub max_value: Option<f64>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub metric_directions: Option<Vec<MetricDirectionSpec>>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub min_value: Option<f64>,
     #[serde(default)]
@@ -54,9 +60,12 @@ pub struct EvaluatorV2Builder {
     deleted_at: Option<DateTime<FixedOffset>>,
     description: Option<String>,
     direction: Option<EvaluatorV2Direction>,
+    display: Option<Vec<DisplaySpec>>,
     goal: Option<GoalSpec>,
+    goals: Option<Vec<GoalSpec>>,
     id: Option<String>,
     max_value: Option<f64>,
+    metric_directions: Option<Vec<MetricDirectionSpec>>,
     min_value: Option<f64>,
     name: Option<String>,
     num_scores: Option<i64>,
@@ -92,8 +101,18 @@ impl EvaluatorV2Builder {
         self
     }
 
+    pub fn display(mut self, value: Vec<DisplaySpec>) -> Self {
+        self.display = Some(value);
+        self
+    }
+
     pub fn goal(mut self, value: GoalSpec) -> Self {
         self.goal = Some(value);
+        self
+    }
+
+    pub fn goals(mut self, value: Vec<GoalSpec>) -> Self {
+        self.goals = Some(value);
         self
     }
 
@@ -104,6 +123,11 @@ impl EvaluatorV2Builder {
 
     pub fn max_value(mut self, value: f64) -> Self {
         self.max_value = Some(value);
+        self
+    }
+
+    pub fn metric_directions(mut self, value: Vec<MetricDirectionSpec>) -> Self {
+        self.metric_directions = Some(value);
         self
     }
 
@@ -159,9 +183,12 @@ impl EvaluatorV2Builder {
             deleted_at: self.deleted_at,
             description: self.description,
             direction: self.direction,
+            display: self.display,
             goal: self.goal,
+            goals: self.goals,
             id: self.id.ok_or_else(|| BuildError::missing_field("id"))?,
             max_value: self.max_value,
+            metric_directions: self.metric_directions,
             min_value: self.min_value,
             name: self.name.ok_or_else(|| BuildError::missing_field("name"))?,
             num_scores: self

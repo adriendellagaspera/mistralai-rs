@@ -1,6 +1,6 @@
 pub use crate::prelude::*;
 
-#[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq, Eq, Hash)]
+#[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq)]
 pub struct Dataset {
     #[serde(default)]
     #[serde(with = "crate::core::flexible_datetime::offset")]
@@ -13,6 +13,8 @@ pub struct Dataset {
     pub description: String,
     #[serde(default)]
     pub id: String,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub metadata: Option<HashMap<String, JsonValue>>,
     #[serde(default)]
     pub name: String,
     #[serde(default)]
@@ -41,6 +43,7 @@ pub struct DatasetBuilder {
     deleted_at: Option<DateTime<FixedOffset>>,
     description: Option<String>,
     id: Option<String>,
+    metadata: Option<HashMap<String, JsonValue>>,
     name: Option<String>,
     owner_id: Option<String>,
     owner_type: Option<PrincipalType>,
@@ -67,6 +70,11 @@ impl DatasetBuilder {
 
     pub fn id(mut self, value: impl Into<String>) -> Self {
         self.id = Some(value.into());
+        self
+    }
+
+    pub fn metadata(mut self, value: HashMap<String, JsonValue>) -> Self {
+        self.metadata = Some(value);
         self
     }
 
@@ -120,6 +128,7 @@ impl DatasetBuilder {
                 .description
                 .ok_or_else(|| BuildError::missing_field("description"))?,
             id: self.id.ok_or_else(|| BuildError::missing_field("id"))?,
+            metadata: self.metadata,
             name: self.name.ok_or_else(|| BuildError::missing_field("name"))?,
             owner_id: self
                 .owner_id

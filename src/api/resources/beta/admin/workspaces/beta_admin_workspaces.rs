@@ -17,9 +17,9 @@ impl WorkspacesClient {
     ///
     /// # Arguments
     ///
-    /// * `is_archived` - Whether to include archived Workspaces.
     /// * `page` - Page number to return.
     /// * `page_size` - Maximum number of results per page.
+    /// * `is_archived` - Whether to include archived Workspaces.
     /// * `search` - Search term to filter Workspaces by name.
     /// * `options` - Additional request options such as headers, timeout, etc.
     ///
@@ -45,6 +45,8 @@ impl WorkspacesClient {
     ///         .workspaces
     ///         .list(
     ///             &BetaAdminWorkspacesListQueryRequest {
+    ///                 page: Some(1),
+    ///                 page_size: Some(25),
     ///                 ..Default::default()
     ///             },
     ///             None,
@@ -63,9 +65,9 @@ impl WorkspacesClient {
                 "v1/admin/workspaces",
                 None,
                 QueryBuilder::new()
-                    .bool("is_archived", request.is_archived.clone())
                     .int("page", request.page.clone())
                     .int("page_size", request.page_size.clone())
+                    .bool("is_archived", request.is_archived.clone())
                     .serialize("search", request.search.clone())
                     .build(),
                 options,
@@ -116,7 +118,7 @@ impl WorkspacesClient {
         &self,
         request: &AdminWorkspaceIn,
         options: Option<RequestOptions>,
-    ) -> Result<WorkspaceEnrichedOut, ApiError> {
+    ) -> Result<AdminWorkspaceEnrichedOut, ApiError> {
         self.http_client
             .execute_request(
                 Method::POST,
@@ -340,7 +342,75 @@ impl WorkspacesClient {
             .await
     }
 
+    /// List the members of a Workspace, direct or through a group, with their roles.
+    ///
+    /// # Arguments
+    ///
+    /// * `workspace_uuid` - Workspace ID.
+    /// * `page` - Page number to return.
+    /// * `page_size` - Maximum number of results per page.
+    /// * `include_inactive` - Whether to include deactivated and blocked members.
+    /// * `options` - Additional request options such as headers, timeout, etc.
+    ///
+    /// # Returns
+    ///
+    /// JSON response from the API
+    ///
+    /// # Examples
+    ///
+    /// ```no_run
+    /// use mistralai_sdk::prelude::*;
+    ///
+    /// #[tokio::main]
+    /// async fn main() {
+    ///     let config = ClientConfig {
+    ///         token: Some("<token>".to_string()),
+    ///         ..Default::default()
+    ///     };
+    ///     let client = Mistral::new(config).expect("Failed to build client");
+    ///     client
+    ///         .beta
+    ///         .admin
+    ///         .workspaces
+    ///         .list_users(
+    ///             &"workspace_uuid".to_string(),
+    ///             &ListUsersQueryRequest {
+    ///                 page: Some(1),
+    ///                 page_size: Some(25),
+    ///                 include_inactive: Some(false),
+    ///                 ..Default::default()
+    ///             },
+    ///             None,
+    ///         )
+    ///         .await;
+    /// }
+    /// ```
+    pub async fn list_users(
+        &self,
+        workspace_uuid: &str,
+        request: &ListUsersQueryRequest,
+        options: Option<RequestOptions>,
+    ) -> Result<AdminWorkspaceUsersOut, ApiError> {
+        self.http_client
+            .execute_request(
+                Method::GET,
+                &format!("v1/admin/workspaces/{}/users", workspace_uuid),
+                None,
+                QueryBuilder::new()
+                    .int("page", request.page.clone())
+                    .int("page_size", request.page_size.clone())
+                    .bool("include_inactive", request.include_inactive.clone())
+                    .build(),
+                options,
+            )
+            .await
+    }
+
     /// Add or update Workspace members.
+    ///
+    /// For each member, either set its roles with `roles` or `role_names`, which replaces all the roles it has in
+    /// the Workspace, or change them with `add_roles`/`add_role_names` and `remove_roles`/`remove_role_names`,
+    /// which keeps its other roles. Users who are not yet members are added with the given roles.
     ///
     /// # Arguments
     ///
@@ -369,7 +439,7 @@ impl WorkspacesClient {
     ///         .workspaces
     ///         .upsert_users(
     ///             &"workspace_uuid".to_string(),
-    ///             &AdminWorkspaceMemberIn {
+    ///             &AdminWorkspaceMemberUpsertIn {
     ///                 ..Default::default()
     ///             },
     ///             None,
@@ -380,7 +450,7 @@ impl WorkspacesClient {
     pub async fn upsert_users(
         &self,
         workspace_uuid: &str,
-        request: &AdminWorkspaceMemberIn,
+        request: &AdminWorkspaceMemberUpsertIn,
         options: Option<RequestOptions>,
     ) -> Result<AddOrUpdateUsersToWorkspaceOut, ApiError> {
         self.http_client
