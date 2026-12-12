@@ -4,7 +4,7 @@ pub use crate::prelude::*;
 pub struct OrganizationAdminUsersOut {
     /// Pending Organization invitations on this page.
     #[serde(default)]
-    pub invites: Vec<OrganizationInviteOut>,
+    pub invites: Vec<AdminOrganizationInviteOut>,
     /// Organization members on this page.
     #[serde(default)]
     pub members: Vec<AdminOrganizationMemberOut>,
@@ -14,7 +14,7 @@ pub struct OrganizationAdminUsersOut {
     /// Maximum number of results per page.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub page_size: Option<i64>,
-    /// Total number of users and invitations that match the request.
+    /// Total number of Organization members that match the request. Pending invitations are not counted.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub total: Option<i64>,
 }
@@ -28,7 +28,7 @@ impl OrganizationAdminUsersOut {
 #[derive(Clone, PartialEq, Default, Debug)]
 #[non_exhaustive]
 pub struct OrganizationAdminUsersOutBuilder {
-    invites: Option<Vec<OrganizationInviteOut>>,
+    invites: Option<Vec<AdminOrganizationInviteOut>>,
     members: Option<Vec<AdminOrganizationMemberOut>>,
     page: Option<i64>,
     page_size: Option<i64>,
@@ -36,7 +36,7 @@ pub struct OrganizationAdminUsersOutBuilder {
 }
 
 impl OrganizationAdminUsersOutBuilder {
-    pub fn invites(mut self, value: Vec<OrganizationInviteOut>) -> Self {
+    pub fn invites(mut self, value: Vec<AdminOrganizationInviteOut>) -> Self {
         self.invites = Some(value);
         self
     }

@@ -12,13 +12,21 @@ pub enum EvaluatorStatistics {
         #[serde(skip_serializing_if = "Option::is_none")]
         count: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        expected_count: Option<i64>,
+        #[serde(skip_serializing_if = "Option::is_none")]
         max: Option<f64>,
         #[serde(skip_serializing_if = "Option::is_none")]
         min: Option<f64>,
         #[serde(skip_serializing_if = "Option::is_none")]
         sample_count: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
+        scorer_error_count: Option<i64>,
+        #[serde(skip_serializing_if = "Option::is_none")]
         std: Option<f64>,
+        #[serde(skip_serializing_if = "Option::is_none")]
+        std_error: Option<f64>,
+        #[serde(skip_serializing_if = "Option::is_none")]
+        task_error_count: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
         values: Option<Vec<ScalarStatisticValue>>,
     },
@@ -32,10 +40,16 @@ pub enum EvaluatorStatistics {
         count: i64,
         #[serde(skip_serializing_if = "Option::is_none")]
         excluded_count: Option<i64>,
+        #[serde(skip_serializing_if = "Option::is_none")]
+        expected_count: Option<i64>,
         #[serde(default)]
         frequencies: HashMap<String, i64>,
         #[serde(default)]
         mode: Vec<String>,
+        #[serde(skip_serializing_if = "Option::is_none")]
+        scorer_error_count: Option<i64>,
+        #[serde(skip_serializing_if = "Option::is_none")]
+        task_error_count: Option<i64>,
         #[serde(skip_serializing_if = "Option::is_none")]
         values: Option<Vec<ScalarStatisticValue>>,
     },
@@ -45,6 +59,12 @@ pub enum EvaluatorStatistics {
     Unsupported {
         #[serde(default)]
         count: i64,
+        #[serde(skip_serializing_if = "Option::is_none")]
+        expected_count: Option<i64>,
+        #[serde(skip_serializing_if = "Option::is_none")]
+        scorer_error_count: Option<i64>,
+        #[serde(skip_serializing_if = "Option::is_none")]
+        task_error_count: Option<i64>,
     },
 
     /// Catch-all variant for unrecognized discriminant values.
@@ -59,10 +79,14 @@ impl EvaluatorStatistics {
         Self::Numeric {
             avg: None,
             count: None,
+            expected_count: None,
             max: None,
             min: None,
             sample_count: None,
+            scorer_error_count: None,
             std: None,
+            std_error: None,
+            task_error_count: None,
             values: None,
         }
     }
@@ -72,32 +96,48 @@ impl EvaluatorStatistics {
             confusion_matrix: None,
             count,
             excluded_count: None,
+            expected_count: None,
             frequencies,
             mode,
+            scorer_error_count: None,
+            task_error_count: None,
             values: None,
         }
     }
 
     pub fn unsupported(count: i64) -> Self {
-        Self::Unsupported { count }
+        Self::Unsupported {
+            count,
+            expected_count: None,
+            scorer_error_count: None,
+            task_error_count: None,
+        }
     }
 
     pub fn numeric_with_avg(
         avg: f64,
         count: Option<i64>,
+        expected_count: Option<i64>,
         max: Option<f64>,
         min: Option<f64>,
         sample_count: Option<i64>,
+        scorer_error_count: Option<i64>,
         std: Option<f64>,
+        std_error: Option<f64>,
+        task_error_count: Option<i64>,
         values: Option<Vec<ScalarStatisticValue>>,
     ) -> Self {
         Self::Numeric {
             avg: Some(avg),
             count,
+            expected_count,
             max,
             min,
             sample_count,
+            scorer_error_count,
             std,
+            std_error,
+            task_error_count,
             values,
         }
     }
@@ -105,19 +145,55 @@ impl EvaluatorStatistics {
     pub fn numeric_with_count(
         avg: Option<f64>,
         count: i64,
+        expected_count: Option<i64>,
         max: Option<f64>,
         min: Option<f64>,
         sample_count: Option<i64>,
+        scorer_error_count: Option<i64>,
         std: Option<f64>,
+        std_error: Option<f64>,
+        task_error_count: Option<i64>,
         values: Option<Vec<ScalarStatisticValue>>,
     ) -> Self {
         Self::Numeric {
             avg,
             count: Some(count),
+            expected_count,
             max,
             min,
             sample_count,
+            scorer_error_count,
             std,
+            std_error,
+            task_error_count,
+            values,
+        }
+    }
+
+    pub fn numeric_with_expected_count(
+        avg: Option<f64>,
+        count: Option<i64>,
+        expected_count: i64,
+        max: Option<f64>,
+        min: Option<f64>,
+        sample_count: Option<i64>,
+        scorer_error_count: Option<i64>,
+        std: Option<f64>,
+        std_error: Option<f64>,
+        task_error_count: Option<i64>,
+        values: Option<Vec<ScalarStatisticValue>>,
+    ) -> Self {
+        Self::Numeric {
+            avg,
+            count,
+            expected_count: Some(expected_count),
+            max,
+            min,
+            sample_count,
+            scorer_error_count,
+            std,
+            std_error,
+            task_error_count,
             values,
         }
     }
@@ -125,19 +201,27 @@ impl EvaluatorStatistics {
     pub fn numeric_with_max(
         avg: Option<f64>,
         count: Option<i64>,
+        expected_count: Option<i64>,
         max: f64,
         min: Option<f64>,
         sample_count: Option<i64>,
+        scorer_error_count: Option<i64>,
         std: Option<f64>,
+        std_error: Option<f64>,
+        task_error_count: Option<i64>,
         values: Option<Vec<ScalarStatisticValue>>,
     ) -> Self {
         Self::Numeric {
             avg,
             count,
+            expected_count,
             max: Some(max),
             min,
             sample_count,
+            scorer_error_count,
             std,
+            std_error,
+            task_error_count,
             values,
         }
     }
@@ -145,19 +229,27 @@ impl EvaluatorStatistics {
     pub fn numeric_with_min(
         avg: Option<f64>,
         count: Option<i64>,
+        expected_count: Option<i64>,
         max: Option<f64>,
         min: f64,
         sample_count: Option<i64>,
+        scorer_error_count: Option<i64>,
         std: Option<f64>,
+        std_error: Option<f64>,
+        task_error_count: Option<i64>,
         values: Option<Vec<ScalarStatisticValue>>,
     ) -> Self {
         Self::Numeric {
             avg,
             count,
+            expected_count,
             max,
             min: Some(min),
             sample_count,
+            scorer_error_count,
             std,
+            std_error,
+            task_error_count,
             values,
         }
     }
@@ -165,19 +257,55 @@ impl EvaluatorStatistics {
     pub fn numeric_with_sample_count(
         avg: Option<f64>,
         count: Option<i64>,
+        expected_count: Option<i64>,
         max: Option<f64>,
         min: Option<f64>,
         sample_count: i64,
+        scorer_error_count: Option<i64>,
         std: Option<f64>,
+        std_error: Option<f64>,
+        task_error_count: Option<i64>,
         values: Option<Vec<ScalarStatisticValue>>,
     ) -> Self {
         Self::Numeric {
             avg,
             count,
+            expected_count,
             max,
             min,
             sample_count: Some(sample_count),
+            scorer_error_count,
             std,
+            std_error,
+            task_error_count,
+            values,
+        }
+    }
+
+    pub fn numeric_with_scorer_error_count(
+        avg: Option<f64>,
+        count: Option<i64>,
+        expected_count: Option<i64>,
+        max: Option<f64>,
+        min: Option<f64>,
+        sample_count: Option<i64>,
+        scorer_error_count: i64,
+        std: Option<f64>,
+        std_error: Option<f64>,
+        task_error_count: Option<i64>,
+        values: Option<Vec<ScalarStatisticValue>>,
+    ) -> Self {
+        Self::Numeric {
+            avg,
+            count,
+            expected_count,
+            max,
+            min,
+            sample_count,
+            scorer_error_count: Some(scorer_error_count),
+            std,
+            std_error,
+            task_error_count,
             values,
         }
     }
@@ -185,19 +313,83 @@ impl EvaluatorStatistics {
     pub fn numeric_with_std(
         avg: Option<f64>,
         count: Option<i64>,
+        expected_count: Option<i64>,
         max: Option<f64>,
         min: Option<f64>,
         sample_count: Option<i64>,
+        scorer_error_count: Option<i64>,
         std: f64,
+        std_error: Option<f64>,
+        task_error_count: Option<i64>,
         values: Option<Vec<ScalarStatisticValue>>,
     ) -> Self {
         Self::Numeric {
             avg,
             count,
+            expected_count,
             max,
             min,
             sample_count,
+            scorer_error_count,
             std: Some(std),
+            std_error,
+            task_error_count,
+            values,
+        }
+    }
+
+    pub fn numeric_with_std_error(
+        avg: Option<f64>,
+        count: Option<i64>,
+        expected_count: Option<i64>,
+        max: Option<f64>,
+        min: Option<f64>,
+        sample_count: Option<i64>,
+        scorer_error_count: Option<i64>,
+        std: Option<f64>,
+        std_error: f64,
+        task_error_count: Option<i64>,
+        values: Option<Vec<ScalarStatisticValue>>,
+    ) -> Self {
+        Self::Numeric {
+            avg,
+            count,
+            expected_count,
+            max,
+            min,
+            sample_count,
+            scorer_error_count,
+            std,
+            std_error: Some(std_error),
+            task_error_count,
+            values,
+        }
+    }
+
+    pub fn numeric_with_task_error_count(
+        avg: Option<f64>,
+        count: Option<i64>,
+        expected_count: Option<i64>,
+        max: Option<f64>,
+        min: Option<f64>,
+        sample_count: Option<i64>,
+        scorer_error_count: Option<i64>,
+        std: Option<f64>,
+        std_error: Option<f64>,
+        task_error_count: i64,
+        values: Option<Vec<ScalarStatisticValue>>,
+    ) -> Self {
+        Self::Numeric {
+            avg,
+            count,
+            expected_count,
+            max,
+            min,
+            sample_count,
+            scorer_error_count,
+            std,
+            std_error,
+            task_error_count: Some(task_error_count),
             values,
         }
     }
@@ -205,19 +397,27 @@ impl EvaluatorStatistics {
     pub fn numeric_with_values(
         avg: Option<f64>,
         count: Option<i64>,
+        expected_count: Option<i64>,
         max: Option<f64>,
         min: Option<f64>,
         sample_count: Option<i64>,
+        scorer_error_count: Option<i64>,
         std: Option<f64>,
+        std_error: Option<f64>,
+        task_error_count: Option<i64>,
         values: Vec<ScalarStatisticValue>,
     ) -> Self {
         Self::Numeric {
             avg,
             count,
+            expected_count,
             max,
             min,
             sample_count,
+            scorer_error_count,
             std,
+            std_error,
+            task_error_count,
             values: Some(values),
         }
     }
@@ -226,16 +426,22 @@ impl EvaluatorStatistics {
         confusion_matrix: ConfusionMatrix,
         count: i64,
         excluded_count: Option<i64>,
+        expected_count: Option<i64>,
         frequencies: HashMap<String, i64>,
         mode: Vec<String>,
+        scorer_error_count: Option<i64>,
+        task_error_count: Option<i64>,
         values: Option<Vec<ScalarStatisticValue>>,
     ) -> Self {
         Self::Categorical {
             confusion_matrix: Some(confusion_matrix),
             count,
             excluded_count,
+            expected_count,
             frequencies,
             mode,
+            scorer_error_count,
+            task_error_count,
             values,
         }
     }
@@ -244,16 +450,94 @@ impl EvaluatorStatistics {
         confusion_matrix: Option<ConfusionMatrix>,
         count: i64,
         excluded_count: i64,
+        expected_count: Option<i64>,
         frequencies: HashMap<String, i64>,
         mode: Vec<String>,
+        scorer_error_count: Option<i64>,
+        task_error_count: Option<i64>,
         values: Option<Vec<ScalarStatisticValue>>,
     ) -> Self {
         Self::Categorical {
             confusion_matrix,
             count,
             excluded_count: Some(excluded_count),
+            expected_count,
             frequencies,
             mode,
+            scorer_error_count,
+            task_error_count,
+            values,
+        }
+    }
+
+    pub fn categorical_with_expected_count(
+        confusion_matrix: Option<ConfusionMatrix>,
+        count: i64,
+        excluded_count: Option<i64>,
+        expected_count: i64,
+        frequencies: HashMap<String, i64>,
+        mode: Vec<String>,
+        scorer_error_count: Option<i64>,
+        task_error_count: Option<i64>,
+        values: Option<Vec<ScalarStatisticValue>>,
+    ) -> Self {
+        Self::Categorical {
+            confusion_matrix,
+            count,
+            excluded_count,
+            expected_count: Some(expected_count),
+            frequencies,
+            mode,
+            scorer_error_count,
+            task_error_count,
+            values,
+        }
+    }
+
+    pub fn categorical_with_scorer_error_count(
+        confusion_matrix: Option<ConfusionMatrix>,
+        count: i64,
+        excluded_count: Option<i64>,
+        expected_count: Option<i64>,
+        frequencies: HashMap<String, i64>,
+        mode: Vec<String>,
+        scorer_error_count: i64,
+        task_error_count: Option<i64>,
+        values: Option<Vec<ScalarStatisticValue>>,
+    ) -> Self {
+        Self::Categorical {
+            confusion_matrix,
+            count,
+            excluded_count,
+            expected_count,
+            frequencies,
+            mode,
+            scorer_error_count: Some(scorer_error_count),
+            task_error_count,
+            values,
+        }
+    }
+
+    pub fn categorical_with_task_error_count(
+        confusion_matrix: Option<ConfusionMatrix>,
+        count: i64,
+        excluded_count: Option<i64>,
+        expected_count: Option<i64>,
+        frequencies: HashMap<String, i64>,
+        mode: Vec<String>,
+        scorer_error_count: Option<i64>,
+        task_error_count: i64,
+        values: Option<Vec<ScalarStatisticValue>>,
+    ) -> Self {
+        Self::Categorical {
+            confusion_matrix,
+            count,
+            excluded_count,
+            expected_count,
+            frequencies,
+            mode,
+            scorer_error_count,
+            task_error_count: Some(task_error_count),
             values,
         }
     }
@@ -262,17 +546,65 @@ impl EvaluatorStatistics {
         confusion_matrix: Option<ConfusionMatrix>,
         count: i64,
         excluded_count: Option<i64>,
+        expected_count: Option<i64>,
         frequencies: HashMap<String, i64>,
         mode: Vec<String>,
+        scorer_error_count: Option<i64>,
+        task_error_count: Option<i64>,
         values: Vec<ScalarStatisticValue>,
     ) -> Self {
         Self::Categorical {
             confusion_matrix,
             count,
             excluded_count,
+            expected_count,
             frequencies,
             mode,
+            scorer_error_count,
+            task_error_count,
             values: Some(values),
+        }
+    }
+
+    pub fn unsupported_with_expected_count(
+        count: i64,
+        expected_count: i64,
+        scorer_error_count: Option<i64>,
+        task_error_count: Option<i64>,
+    ) -> Self {
+        Self::Unsupported {
+            count,
+            expected_count: Some(expected_count),
+            scorer_error_count,
+            task_error_count,
+        }
+    }
+
+    pub fn unsupported_with_scorer_error_count(
+        count: i64,
+        expected_count: Option<i64>,
+        scorer_error_count: i64,
+        task_error_count: Option<i64>,
+    ) -> Self {
+        Self::Unsupported {
+            count,
+            expected_count,
+            scorer_error_count: Some(scorer_error_count),
+            task_error_count,
+        }
+    }
+
+    pub fn unsupported_with_task_error_count(
+        count: i64,
+        expected_count: Option<i64>,
+        scorer_error_count: Option<i64>,
+        task_error_count: i64,
+    ) -> Self {
+        Self::Unsupported {
+            count,
+            expected_count,
+            scorer_error_count,
+            task_error_count: Some(task_error_count),
         }
     }
 

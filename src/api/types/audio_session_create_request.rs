@@ -20,6 +20,9 @@ pub struct AudioSessionCreateRequest {
     pub turn: Option<AudioTurnConfig>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub welcome_message: Option<String>,
+    /// Custom worker to dispatch to: omit it for the managed worker, send an empty string for the workspace's default custom worker, or the name a worker registered with. Custom workers must be enabled for the workspace.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub worker_name: Option<String>,
 }
 
 impl AudioSessionCreateRequest {
@@ -40,6 +43,7 @@ pub struct AudioSessionCreateRequestBuilder {
     tts: Option<AudioTtsConfig>,
     turn: Option<AudioTurnConfig>,
     welcome_message: Option<String>,
+    worker_name: Option<String>,
 }
 
 impl AudioSessionCreateRequestBuilder {
@@ -88,6 +92,11 @@ impl AudioSessionCreateRequestBuilder {
         self
     }
 
+    pub fn worker_name(mut self, value: impl Into<String>) -> Self {
+        self.worker_name = Some(value.into());
+        self
+    }
+
     /// Consumes the builder and constructs a [`AudioSessionCreateRequest`].
     pub fn build(self) -> Result<AudioSessionCreateRequest, BuildError> {
         Ok(AudioSessionCreateRequest {
@@ -100,6 +109,7 @@ impl AudioSessionCreateRequestBuilder {
             tts: self.tts,
             turn: self.turn,
             welcome_message: self.welcome_message,
+            worker_name: self.worker_name,
         })
     }
 }

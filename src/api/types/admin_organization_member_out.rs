@@ -1,6 +1,6 @@
 pub use crate::prelude::*;
 
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
+#[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq, Eq, Hash)]
 pub struct AdminOrganizationMemberOut {
     /// Date the member was added to the Organization.
     #[serde(default)]
@@ -21,11 +21,18 @@ pub struct AdminOrganizationMemberOut {
     /// Identity provider ID for the member.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub oid_id: Option<String>,
-    /// Deprecated single organization role. Use 'raw_roles' instead.
-    pub raw_role: StaticOrganizationRoles,
+    /// Deprecated first role of 'raw_roles'. Use 'raw_roles' instead.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub raw_role: Option<StaticOrganizationRoles>,
     /// Organization roles assigned to the member.
     #[serde(default)]
     pub raw_roles: Vec<StaticOrganizationRoles>,
+    /// Deprecated name of the first role of 'raw_roles'. Use 'raw_roles' instead.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub role: Option<String>,
+    /// Names of the Organization roles assigned to the member.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub roles: Option<Vec<String>>,
     /// Account status of the member. Deactivated and blocked members cannot access the Organization.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub status: Option<MemberStatus>,
@@ -40,7 +47,7 @@ pub struct AdminOrganizationMemberOut {
     pub uuid: String,
     /// Deprecated: limited to the first 100 Workspaces the member belongs to, ordered by name. Use GET /users/{user_id}/workspaces instead.
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub workspaces: Option<Vec<MemberWorkspaceInfo>>,
+    pub workspaces: Option<Vec<AdminMemberWorkspaceInfo>>,
     /// Total number of Workspaces the member belongs to, including those not returned in 'workspaces'.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub workspaces_total: Option<i64>,
@@ -63,11 +70,13 @@ pub struct AdminOrganizationMemberOutBuilder {
     oid_id: Option<String>,
     raw_role: Option<StaticOrganizationRoles>,
     raw_roles: Option<Vec<StaticOrganizationRoles>>,
+    role: Option<String>,
+    roles: Option<Vec<String>>,
     status: Option<MemberStatus>,
     subscription_types: Option<Vec<AdminOrganizationMemberOutSubscriptionTypesItem>>,
     subscriptions: Option<Vec<MemberSubscriptionOut>>,
     uuid: Option<String>,
-    workspaces: Option<Vec<MemberWorkspaceInfo>>,
+    workspaces: Option<Vec<AdminMemberWorkspaceInfo>>,
     workspaces_total: Option<i64>,
 }
 
@@ -112,6 +121,16 @@ impl AdminOrganizationMemberOutBuilder {
         self
     }
 
+    pub fn role(mut self, value: impl Into<String>) -> Self {
+        self.role = Some(value.into());
+        self
+    }
+
+    pub fn roles(mut self, value: Vec<String>) -> Self {
+        self.roles = Some(value);
+        self
+    }
+
     pub fn status(mut self, value: MemberStatus) -> Self {
         self.status = Some(value);
         self
@@ -135,7 +154,7 @@ impl AdminOrganizationMemberOutBuilder {
         self
     }
 
-    pub fn workspaces(mut self, value: Vec<MemberWorkspaceInfo>) -> Self {
+    pub fn workspaces(mut self, value: Vec<AdminMemberWorkspaceInfo>) -> Self {
         self.workspaces = Some(value);
         self
     }
@@ -148,7 +167,6 @@ impl AdminOrganizationMemberOutBuilder {
     /// Consumes the builder and constructs a [`AdminOrganizationMemberOut`].
     /// This method will fail if any of the following fields are not set:
     /// - [`created_at`](AdminOrganizationMemberOutBuilder::created_at)
-    /// - [`raw_role`](AdminOrganizationMemberOutBuilder::raw_role)
     /// - [`raw_roles`](AdminOrganizationMemberOutBuilder::raw_roles)
     /// - [`uuid`](AdminOrganizationMemberOutBuilder::uuid)
     pub fn build(self) -> Result<AdminOrganizationMemberOut, BuildError> {
@@ -161,12 +179,12 @@ impl AdminOrganizationMemberOutBuilder {
             last_login_at: self.last_login_at,
             name: self.name,
             oid_id: self.oid_id,
-            raw_role: self
-                .raw_role
-                .ok_or_else(|| BuildError::missing_field("raw_role"))?,
+            raw_role: self.raw_role,
             raw_roles: self
                 .raw_roles
                 .ok_or_else(|| BuildError::missing_field("raw_roles"))?,
+            role: self.role,
+            roles: self.roles,
             status: self.status,
             subscription_types: self.subscription_types,
             subscriptions: self.subscriptions,

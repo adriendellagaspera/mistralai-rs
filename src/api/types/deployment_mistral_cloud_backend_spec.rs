@@ -1,6 +1,6 @@
 pub use crate::prelude::*;
 
-/// Worker configuration for the Mistral Cloud backend.
+/// Deprecated nested form of the spec's 'build_directory', 'dockerfile_path' and 'secrets'.
 #[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq, Eq, Hash)]
 pub struct DeploymentMistralCloudBackendSpec {
     /// Docker build context, as a path in the repo. Defaults to the repo root.
@@ -9,7 +9,7 @@ pub struct DeploymentMistralCloudBackendSpec {
     /// Path to the Dockerfile, relative to 'build_directory'. Defaults to 'Dockerfile'.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub dockerfile_path: Option<String>,
-    /// Secrets to bind to the worker, as 'secret:workspace:<NAME>' references. Each is available during build and run: as a Dockerfile build arg (declare a matching 'ARG') and as an env var. On update, the field carries the complete set: send the full list to rebind, an empty list to unbind all, omit it to leave the bindings unchanged.
+    /// Secrets to bind to the worker, as 'secret:workspace:&lt;NAME&gt;' references. Each is available during build and run: as a Dockerfile build arg (declare a matching 'ARG') and as an env var. On update, the field carries the complete set: send the full list to rebind, an empty list to unbind all, omit it to leave the bindings unchanged.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub secrets: Option<Vec<DeploymentSecretBinding>>,
     #[serde(skip_serializing_if = "Option::is_none")]

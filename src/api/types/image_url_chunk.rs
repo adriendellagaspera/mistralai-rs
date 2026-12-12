@@ -4,6 +4,8 @@ pub use crate::prelude::*;
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 pub struct ImageUrlChunk {
     pub image_url: ImageUrlChunkImageUrl,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub r#type: Option<ImageUrlChunkType>,
 }
 
 impl ImageUrlChunk {
@@ -16,11 +18,17 @@ impl ImageUrlChunk {
 #[non_exhaustive]
 pub struct ImageUrlChunkBuilder {
     image_url: Option<ImageUrlChunkImageUrl>,
+    r#type: Option<ImageUrlChunkType>,
 }
 
 impl ImageUrlChunkBuilder {
     pub fn image_url(mut self, value: ImageUrlChunkImageUrl) -> Self {
         self.image_url = Some(value);
+        self
+    }
+
+    pub fn r#type(mut self, value: ImageUrlChunkType) -> Self {
+        self.r#type = Some(value);
         self
     }
 
@@ -32,6 +40,7 @@ impl ImageUrlChunkBuilder {
             image_url: self
                 .image_url
                 .ok_or_else(|| BuildError::missing_field("image_url"))?,
+            r#type: self.r#type,
         })
     }
 }

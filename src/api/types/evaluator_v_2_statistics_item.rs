@@ -39,6 +39,20 @@ pub enum EvaluatorV2StatisticsItem {
         data: SimpleNumericStatisticSpec,
     },
 
+    #[serde(rename = "pass_at")]
+    #[non_exhaustive]
+    PassAt {
+        #[serde(flatten)]
+        data: PassStatisticSpec,
+    },
+
+    #[serde(rename = "pass_k")]
+    #[non_exhaustive]
+    PassK {
+        #[serde(flatten)]
+        data: PassStatisticSpec,
+    },
+
     #[serde(rename = "percentile")]
     #[non_exhaustive]
     Percentile {
@@ -101,6 +115,14 @@ impl EvaluatorV2StatisticsItem {
 
     pub fn min(data: SimpleNumericStatisticSpec) -> Self {
         Self::Min { data }
+    }
+
+    pub fn pass_at(data: PassStatisticSpec) -> Self {
+        Self::PassAt { data }
+    }
+
+    pub fn pass_k(data: PassStatisticSpec) -> Self {
+        Self::PassK { data }
     }
 
     pub fn percentile(percentile: PercentileStatisticSpecPercentile) -> Self {

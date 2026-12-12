@@ -27,7 +27,7 @@ pub struct AgentsCompletionRequest {
     pub n: Option<i64>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub parallel_tool_calls: Option<bool>,
-    /// Enable users to specify expected results, optimizing response times by leveraging known or predictable content. This approach is especially effective for updating text documents or code files with minimal changes, reducing latency while maintaining high-quality results.
+    /// Deprecated: the API accepts this field but ignores it, and it will be removed in a future major version.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub prediction: Option<Prediction>,
     /// The `presence_penalty` determines how much the model penalizes the repetition of words or phrases. A higher presence penalty encourages the model to use a wider variety of words and phrases, making the output more diverse and creative.
@@ -49,7 +49,7 @@ pub struct AgentsCompletionRequest {
     pub repetition_penalty: Option<f64>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub response_format: Option<ResponseFormat>,
-    /// Determines whether to serve the request using priority or standard capacity.
+    /// Use auto to request priority capacity with standard fallback. Use priority or fast to require priority capacity. No entitlement returns 403, exhausted priority limits return 429, and unavailable priority service returns 503. Priority requires an enabled model and an available allocation. Use standard_only to request standard capacity. An omitted field selects standard capacity, unless the customer is configured to default to auto.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub service_tier: Option<RequestedServiceTier>,
     /// Stop generation if this token is detected. Or if one of these tokens is detected when providing an array

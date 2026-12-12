@@ -3,32 +3,18 @@ pub use crate::prelude::*;
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 #[serde(untagged)]
 pub enum CompleteChatStreamRequestToolChoice {
-    ToolChoice(ToolChoice),
-
     ToolChoiceEnum(ToolChoiceEnum),
+
+    NamedToolChoice(NamedToolChoice),
 }
 
 impl CompleteChatStreamRequestToolChoice {
-    pub fn is_tool_choice(&self) -> bool {
-        matches!(self, Self::ToolChoice(_))
-    }
-
     pub fn is_tool_choice_enum(&self) -> bool {
         matches!(self, Self::ToolChoiceEnum(_))
     }
 
-    pub fn as_tool_choice(&self) -> Option<&ToolChoice> {
-        match self {
-            Self::ToolChoice(value) => Some(value),
-            _ => None,
-        }
-    }
-
-    pub fn into_tool_choice(self) -> Option<ToolChoice> {
-        match self {
-            Self::ToolChoice(value) => Some(value),
-            _ => None,
-        }
+    pub fn is_named_tool_choice(&self) -> bool {
+        matches!(self, Self::NamedToolChoice(_))
     }
 
     pub fn as_tool_choice_enum(&self) -> Option<&ToolChoiceEnum> {
@@ -44,17 +30,31 @@ impl CompleteChatStreamRequestToolChoice {
             _ => None,
         }
     }
+
+    pub fn as_named_tool_choice(&self) -> Option<&NamedToolChoice> {
+        match self {
+            Self::NamedToolChoice(value) => Some(value),
+            _ => None,
+        }
+    }
+
+    pub fn into_named_tool_choice(self) -> Option<NamedToolChoice> {
+        match self {
+            Self::NamedToolChoice(value) => Some(value),
+            _ => None,
+        }
+    }
 }
 
 impl fmt::Display for CompleteChatStreamRequestToolChoice {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
-            Self::ToolChoice(value) => write!(
+            Self::ToolChoiceEnum(value) => write!(
                 f,
                 "{}",
                 serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))
             ),
-            Self::ToolChoiceEnum(value) => write!(
+            Self::NamedToolChoice(value) => write!(
                 f,
                 "{}",
                 serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))

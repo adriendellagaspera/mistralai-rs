@@ -7,6 +7,7 @@ pub enum TriggerStatusValue {
     SubmissionFailed,
     Triggered,
     TriggerFailed,
+    Skipped,
     /// This variant is used for forward compatibility.
     /// If the server sends a value not recognized by the current SDK version,
     /// it will be captured here with the raw string value.
@@ -19,6 +20,7 @@ impl Serialize for TriggerStatusValue {
             Self::SubmissionFailed => serializer.serialize_str("SUBMISSION_FAILED"),
             Self::Triggered => serializer.serialize_str("TRIGGERED"),
             Self::TriggerFailed => serializer.serialize_str("TRIGGER_FAILED"),
+            Self::Skipped => serializer.serialize_str("SKIPPED"),
             Self::__Unknown(val) => serializer.serialize_str(val),
         }
     }
@@ -32,6 +34,7 @@ impl<'de> Deserialize<'de> for TriggerStatusValue {
             "SUBMISSION_FAILED" => Ok(Self::SubmissionFailed),
             "TRIGGERED" => Ok(Self::Triggered),
             "TRIGGER_FAILED" => Ok(Self::TriggerFailed),
+            "SKIPPED" => Ok(Self::Skipped),
             _ => Ok(Self::__Unknown(value)),
         }
     }
@@ -44,6 +47,7 @@ impl fmt::Display for TriggerStatusValue {
             Self::SubmissionFailed => write!(f, "SUBMISSION_FAILED"),
             Self::Triggered => write!(f, "TRIGGERED"),
             Self::TriggerFailed => write!(f, "TRIGGER_FAILED"),
+            Self::Skipped => write!(f, "SKIPPED"),
             Self::__Unknown(val) => write!(f, "{}", val),
         }
     }

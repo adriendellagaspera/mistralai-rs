@@ -13,7 +13,10 @@ impl SpendLimitsClient {
         })
     }
 
-    /// Get usage, rate, and job limits for the Organization.
+    /// Get the organization's monthly cap on what it is billed beyond its included usage, with this month's usage.
+    ///
+    /// The spending limits on all usage (organization, workspace, user group, user, API key) are at
+    /// `/v1/admin/spending-limits`.
     ///
     /// # Arguments
     ///
@@ -44,7 +47,10 @@ impl SpendLimitsClient {
             .await
     }
 
-    /// Update the Organization usage limit.
+    /// Set or remove the organization's monthly cap on what it is billed beyond its included usage.
+    ///
+    /// The spending limits on all usage (organization, workspace, user group, user, API key) are at
+    /// `/v1/admin/spending-limits`.
     ///
     /// # Arguments
     ///

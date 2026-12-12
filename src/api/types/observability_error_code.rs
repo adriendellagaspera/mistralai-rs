@@ -28,6 +28,7 @@ pub enum ObservabilityErrorCode {
     DatasetNotFound,
     DatasetTaskNotFound,
     DatasetRecordNotFound,
+    DatasetRecordIdConflict,
     DatasetRecordFormatError,
     AgentNotFound,
     AgentMistralApiError,
@@ -46,18 +47,24 @@ pub enum ObservabilityErrorCode {
     ProjectNameAlreadyExists,
     PipelineConfigNotFound,
     PipelineConfigAlreadyExists,
+    DestinationNotFound,
+    DestinationAlreadyExists,
     PipelineNotFound,
     PipelineAlreadyExists,
     ScorerNotFound,
     ScorerAlreadyExists,
     ScorerConfigKindMismatch,
     EvaluationNameAlreadyExists,
+    EvaluationRunNotInEvaluation,
+    ComparisonWorkLimitExceeded,
+    ComparisonRunsChanged,
     OptimizationNotFound,
     OptimizationTrialKeyAlreadyExists,
     OptimizationTrialObservationAlreadyExists,
     TracesFilterQueryParseError,
     TraceNotFound,
     SpanNotFound,
+    OcsfNotEnabled,
     /// This variant is used for forward compatibility.
     /// If the server sends a value not recognized by the current SDK version,
     /// it will be captured here with the raw string value.
@@ -101,6 +108,7 @@ impl Serialize for ObservabilityErrorCode {
             Self::DatasetNotFound => serializer.serialize_str("DATASET_NOT_FOUND"),
             Self::DatasetTaskNotFound => serializer.serialize_str("DATASET_TASK_NOT_FOUND"),
             Self::DatasetRecordNotFound => serializer.serialize_str("DATASET_RECORD_NOT_FOUND"),
+            Self::DatasetRecordIdConflict => serializer.serialize_str("DATASET_RECORD_ID_CONFLICT"),
             Self::DatasetRecordFormatError => {
                 serializer.serialize_str("DATASET_RECORD_FORMAT_ERROR")
             }
@@ -139,6 +147,10 @@ impl Serialize for ObservabilityErrorCode {
             Self::PipelineConfigAlreadyExists => {
                 serializer.serialize_str("PIPELINE_CONFIG_ALREADY_EXISTS")
             }
+            Self::DestinationNotFound => serializer.serialize_str("DESTINATION_NOT_FOUND"),
+            Self::DestinationAlreadyExists => {
+                serializer.serialize_str("DESTINATION_ALREADY_EXISTS")
+            }
             Self::PipelineNotFound => serializer.serialize_str("PIPELINE_NOT_FOUND"),
             Self::PipelineAlreadyExists => serializer.serialize_str("PIPELINE_ALREADY_EXISTS"),
             Self::ScorerNotFound => serializer.serialize_str("SCORER_NOT_FOUND"),
@@ -149,6 +161,13 @@ impl Serialize for ObservabilityErrorCode {
             Self::EvaluationNameAlreadyExists => {
                 serializer.serialize_str("EVALUATION_NAME_ALREADY_EXISTS")
             }
+            Self::EvaluationRunNotInEvaluation => {
+                serializer.serialize_str("EVALUATION_RUN_NOT_IN_EVALUATION")
+            }
+            Self::ComparisonWorkLimitExceeded => {
+                serializer.serialize_str("COMPARISON_WORK_LIMIT_EXCEEDED")
+            }
+            Self::ComparisonRunsChanged => serializer.serialize_str("COMPARISON_RUNS_CHANGED"),
             Self::OptimizationNotFound => serializer.serialize_str("OPTIMIZATION_NOT_FOUND"),
             Self::OptimizationTrialKeyAlreadyExists => {
                 serializer.serialize_str("OPTIMIZATION_TRIAL_KEY_ALREADY_EXISTS")
@@ -161,6 +180,7 @@ impl Serialize for ObservabilityErrorCode {
             }
             Self::TraceNotFound => serializer.serialize_str("TRACE_NOT_FOUND"),
             Self::SpanNotFound => serializer.serialize_str("SPAN_NOT_FOUND"),
+            Self::OcsfNotEnabled => serializer.serialize_str("OCSF_NOT_ENABLED"),
             Self::__Unknown(val) => serializer.serialize_str(val),
         }
     }
@@ -195,6 +215,7 @@ impl<'de> Deserialize<'de> for ObservabilityErrorCode {
             "DATASET_NOT_FOUND" => Ok(Self::DatasetNotFound),
             "DATASET_TASK_NOT_FOUND" => Ok(Self::DatasetTaskNotFound),
             "DATASET_RECORD_NOT_FOUND" => Ok(Self::DatasetRecordNotFound),
+            "DATASET_RECORD_ID_CONFLICT" => Ok(Self::DatasetRecordIdConflict),
             "DATASET_RECORD_FORMAT_ERROR" => Ok(Self::DatasetRecordFormatError),
             "AGENT_NOT_FOUND" => Ok(Self::AgentNotFound),
             "AGENT_MISTRAL_API_ERROR" => Ok(Self::AgentMistralApiError),
@@ -215,12 +236,17 @@ impl<'de> Deserialize<'de> for ObservabilityErrorCode {
             "PROJECT_NAME_ALREADY_EXISTS" => Ok(Self::ProjectNameAlreadyExists),
             "PIPELINE_CONFIG_NOT_FOUND" => Ok(Self::PipelineConfigNotFound),
             "PIPELINE_CONFIG_ALREADY_EXISTS" => Ok(Self::PipelineConfigAlreadyExists),
+            "DESTINATION_NOT_FOUND" => Ok(Self::DestinationNotFound),
+            "DESTINATION_ALREADY_EXISTS" => Ok(Self::DestinationAlreadyExists),
             "PIPELINE_NOT_FOUND" => Ok(Self::PipelineNotFound),
             "PIPELINE_ALREADY_EXISTS" => Ok(Self::PipelineAlreadyExists),
             "SCORER_NOT_FOUND" => Ok(Self::ScorerNotFound),
             "SCORER_ALREADY_EXISTS" => Ok(Self::ScorerAlreadyExists),
             "SCORER_CONFIG_KIND_MISMATCH" => Ok(Self::ScorerConfigKindMismatch),
             "EVALUATION_NAME_ALREADY_EXISTS" => Ok(Self::EvaluationNameAlreadyExists),
+            "EVALUATION_RUN_NOT_IN_EVALUATION" => Ok(Self::EvaluationRunNotInEvaluation),
+            "COMPARISON_WORK_LIMIT_EXCEEDED" => Ok(Self::ComparisonWorkLimitExceeded),
+            "COMPARISON_RUNS_CHANGED" => Ok(Self::ComparisonRunsChanged),
             "OPTIMIZATION_NOT_FOUND" => Ok(Self::OptimizationNotFound),
             "OPTIMIZATION_TRIAL_KEY_ALREADY_EXISTS" => Ok(Self::OptimizationTrialKeyAlreadyExists),
             "OPTIMIZATION_TRIAL_OBSERVATION_ALREADY_EXISTS" => {
@@ -229,6 +255,7 @@ impl<'de> Deserialize<'de> for ObservabilityErrorCode {
             "TRACES_FILTER_QUERY_PARSE_ERROR" => Ok(Self::TracesFilterQueryParseError),
             "TRACE_NOT_FOUND" => Ok(Self::TraceNotFound),
             "SPAN_NOT_FOUND" => Ok(Self::SpanNotFound),
+            "OCSF_NOT_ENABLED" => Ok(Self::OcsfNotEnabled),
             _ => Ok(Self::__Unknown(value)),
         }
     }
@@ -264,6 +291,7 @@ impl fmt::Display for ObservabilityErrorCode {
             Self::DatasetNotFound => write!(f, "DATASET_NOT_FOUND"),
             Self::DatasetTaskNotFound => write!(f, "DATASET_TASK_NOT_FOUND"),
             Self::DatasetRecordNotFound => write!(f, "DATASET_RECORD_NOT_FOUND"),
+            Self::DatasetRecordIdConflict => write!(f, "DATASET_RECORD_ID_CONFLICT"),
             Self::DatasetRecordFormatError => write!(f, "DATASET_RECORD_FORMAT_ERROR"),
             Self::AgentNotFound => write!(f, "AGENT_NOT_FOUND"),
             Self::AgentMistralApiError => write!(f, "AGENT_MISTRAL_API_ERROR"),
@@ -290,12 +318,17 @@ impl fmt::Display for ObservabilityErrorCode {
             Self::ProjectNameAlreadyExists => write!(f, "PROJECT_NAME_ALREADY_EXISTS"),
             Self::PipelineConfigNotFound => write!(f, "PIPELINE_CONFIG_NOT_FOUND"),
             Self::PipelineConfigAlreadyExists => write!(f, "PIPELINE_CONFIG_ALREADY_EXISTS"),
+            Self::DestinationNotFound => write!(f, "DESTINATION_NOT_FOUND"),
+            Self::DestinationAlreadyExists => write!(f, "DESTINATION_ALREADY_EXISTS"),
             Self::PipelineNotFound => write!(f, "PIPELINE_NOT_FOUND"),
             Self::PipelineAlreadyExists => write!(f, "PIPELINE_ALREADY_EXISTS"),
             Self::ScorerNotFound => write!(f, "SCORER_NOT_FOUND"),
             Self::ScorerAlreadyExists => write!(f, "SCORER_ALREADY_EXISTS"),
             Self::ScorerConfigKindMismatch => write!(f, "SCORER_CONFIG_KIND_MISMATCH"),
             Self::EvaluationNameAlreadyExists => write!(f, "EVALUATION_NAME_ALREADY_EXISTS"),
+            Self::EvaluationRunNotInEvaluation => write!(f, "EVALUATION_RUN_NOT_IN_EVALUATION"),
+            Self::ComparisonWorkLimitExceeded => write!(f, "COMPARISON_WORK_LIMIT_EXCEEDED"),
+            Self::ComparisonRunsChanged => write!(f, "COMPARISON_RUNS_CHANGED"),
             Self::OptimizationNotFound => write!(f, "OPTIMIZATION_NOT_FOUND"),
             Self::OptimizationTrialKeyAlreadyExists => {
                 write!(f, "OPTIMIZATION_TRIAL_KEY_ALREADY_EXISTS")
@@ -306,6 +339,7 @@ impl fmt::Display for ObservabilityErrorCode {
             Self::TracesFilterQueryParseError => write!(f, "TRACES_FILTER_QUERY_PARSE_ERROR"),
             Self::TraceNotFound => write!(f, "TRACE_NOT_FOUND"),
             Self::SpanNotFound => write!(f, "SPAN_NOT_FOUND"),
+            Self::OcsfNotEnabled => write!(f, "OCSF_NOT_ENABLED"),
             Self::__Unknown(val) => write!(f, "{}", val),
         }
     }

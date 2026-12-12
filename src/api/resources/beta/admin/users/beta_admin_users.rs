@@ -45,6 +45,8 @@ impl UsersClient2 {
     ///         .users
     ///         .list(
     ///             &BetaAdminUsersListQueryRequest {
+    ///                 page: Some(1),
+    ///                 page_size: Some(25),
     ///                 include_inactive: Some(true),
     ///                 ..Default::default()
     ///             },
@@ -222,7 +224,7 @@ impl UsersClient2 {
             .await
     }
 
-    /// Delete Invite
+    /// Delete a pending Organization invitation.
     ///
     /// # Arguments
     ///
@@ -257,7 +259,7 @@ impl UsersClient2 {
         &self,
         invite_uuid: &str,
         options: Option<RequestOptions>,
-    ) -> Result<DeleteOut, ApiError> {
+    ) -> Result<DeleteInviteOut, ApiError> {
         self.http_client
             .execute_request(
                 Method::DELETE,

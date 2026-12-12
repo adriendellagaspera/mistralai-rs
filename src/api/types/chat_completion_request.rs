@@ -28,7 +28,7 @@ pub struct ChatCompletionRequest {
     /// Whether to enable parallel function calling during tool use, when enabled the model can call multiple tools in parallel.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub parallel_tool_calls: Option<bool>,
-    /// Enable users to specify expected results, optimizing response times by leveraging known or predictable content. This approach is especially effective for updating text documents or code files with minimal changes, reducing latency while maintaining high-quality results.
+    /// Deprecated: the API accepts this field but ignores it, and it will be removed in a future major version.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub prediction: Option<Prediction>,
     /// The `presence_penalty` determines how much the model penalizes the repetition of words or phrases. A higher presence penalty encourages the model to use a wider variety of words and phrases, making the output more diverse and creative.
@@ -53,7 +53,7 @@ pub struct ChatCompletionRequest {
     /// Whether to inject a safety prompt before all conversations.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub safe_prompt: Option<bool>,
-    /// Determines whether to serve the request using priority or standard capacity.
+    /// Use auto to request priority capacity with standard fallback. Use priority or fast to require priority capacity. No entitlement returns 403, exhausted priority limits return 429, and unavailable priority service returns 503. Priority requires an enabled model and an available allocation. Use standard_only to request standard capacity. An omitted field selects standard capacity, unless the customer is configured to default to auto.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub service_tier: Option<RequestedServiceTier>,
     /// Stop generation if this token is detected. Or if one of these tokens is detected when providing an array
@@ -80,6 +80,9 @@ pub struct ChatCompletionRequest {
     pub top_p: Option<f64>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub top_prompt_logprobs: Option<i64>,
+    /// Set to true to watermark the generated text.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub watermarking: Option<bool>,
 }
 
 impl ChatCompletionRequest {
@@ -121,6 +124,7 @@ pub struct ChatCompletionRequestBuilder {
     top_logprobs: Option<i64>,
     top_p: Option<f64>,
     top_prompt_logprobs: Option<i64>,
+    watermarking: Option<bool>,
 }
 
 impl ChatCompletionRequestBuilder {
@@ -274,6 +278,11 @@ impl ChatCompletionRequestBuilder {
         self
     }
 
+    pub fn watermarking(mut self, value: bool) -> Self {
+        self.watermarking = Some(value);
+        self
+    }
+
     /// Consumes the builder and constructs a [`ChatCompletionRequest`].
     /// This method will fail if any of the following fields are not set:
     /// - [`messages`](ChatCompletionRequestBuilder::messages)
@@ -314,6 +323,7 @@ impl ChatCompletionRequestBuilder {
             top_logprobs: self.top_logprobs,
             top_p: self.top_p,
             top_prompt_logprobs: self.top_prompt_logprobs,
+            watermarking: self.watermarking,
         })
     }
 }

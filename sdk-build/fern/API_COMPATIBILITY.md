@@ -16,3 +16,37 @@ This pre-1.0 migration intentionally replaces the former raw-bindings plus gener
 The cutover keeps explicit policy for chat JSON/SSE, FIM JSON/SSE, binary file download, speech JSON `audio_data`, and binary voice samples. Multipart+SSE audio transcription uses the narrow temporary patch tracked by fern-api/fern#17928.
 
 The machine-readable `inventory.json` is authoritative for 288/288 operation accounting, public surface identity, closure, provenance and collision checks.
+
+## Candidate upstream catalog update
+
+The pinned source grows from 347 to 356 HTTP operations (14 additions, five
+removals). These are proposed compatibility changes, not a claim that the
+candidate has generated successfully. The exact generated inventory and CI gate
+remain authoritative.
+
+Upstream removed these public methods; the Rust SDK cannot keep offering an
+endpoint that is no longer in the pinned source:
+
+- `beta.observability.datasets.import_from_playground`
+- `beta.rag.search_indexes.list_deployment_summaries`
+- `beta.rag.search_indexes.register_deployment`
+- `beta.rag.search_indexes.unregister_deployment`
+- `beta.rag.search_indexes.update_index_metrics`
+
+The deprecated DELETE audio-session close endpoint is still present. The
+canonical `audio.sessions.close` now selects the upstream-recommended POST
+`/v1/audio/sessions/{session_id}/close`; the original DELETE is exposed as
+`close_legacy`. Both operations remain explicitly accounted for.
+
+New admin spending-limit methods are under `beta.admin.billing`, separate
+from the existing monthly `beta.admin.spend_limits` cap. New dataset record
+and deployment archive methods follow the pinned official SDK names
+`create_records` and `create_deployment_archive`. Watermarking detection
+advertises JSON and multipart input upstream; native Fern generation and wire
+coverage for both content types must be verified before accepting the candidate.
+
+The source report also lists 41 modified operations, 32 removed schemas, 65
+added schemas and 95 modified schemas. Their impact on generated request,
+response and public type contracts must be reviewed using the regenerated
+inventory and Rust diff. No removal or change is deemed compatible solely from
+an operation count.

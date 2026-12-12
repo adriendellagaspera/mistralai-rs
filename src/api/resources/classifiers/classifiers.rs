@@ -153,8 +153,8 @@ impl ClassifiersClient {
     ///         .classify(
     ///             &ClassificationRequest {
     ///                 input: ClassificationRequestInput::String("input".to_string()),
-    ///                 metadata: None,
     ///                 model: "mistral-moderation-latest".to_string(),
+    ///                 metadata: None,
     ///             },
     ///             None,
     ///         )
@@ -202,10 +202,11 @@ impl ClassifiersClient {
     ///     client
     ///         .classifiers
     ///         .moderate(
-    ///             &ClassificationRequest {
-    ///                 input: ClassificationRequestInput::String("input".to_string()),
-    ///                 metadata: None,
+    ///             &ModerationRequest {
+    ///                 input: ModerationRequestInput::String("input".to_string()),
     ///                 model: "mistral-moderation-latest".to_string(),
+    ///                 metadata: None,
+    ///                 queries: None,
     ///             },
     ///             None,
     ///         )
@@ -214,7 +215,7 @@ impl ClassifiersClient {
     /// ```
     pub async fn moderate(
         &self,
-        request: &ClassificationRequest,
+        request: &ModerationRequest,
         options: Option<RequestOptions>,
     ) -> Result<ModerationResponse, ApiError> {
         self.http_client

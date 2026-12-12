@@ -16,6 +16,9 @@ pub enum OAuth2AuthMethod {
         #[serde(rename = "oauth2_server_metadata")]
         #[serde(skip_serializing_if = "Option::is_none")]
         oauth2server_metadata: Option<ExtendedOAuthServerMetadata>,
+        #[serde(skip_serializing_if = "Option::is_none")]
+        token_endpoint_auth_method:
+            Option<OAuth2AuthorizationCodeAuthMethodTokenEndpointAuthMethod>,
     },
 
     #[serde(rename = "client_credentials")]
@@ -45,6 +48,7 @@ impl OAuth2AuthMethod {
             headers: None,
             method_type: None,
             oauth2server_metadata: None,
+            token_endpoint_auth_method: None,
         }
     }
 
@@ -65,12 +69,16 @@ impl OAuth2AuthMethod {
         headers: Vec<ConnectorAuthenticationHeader>,
         method_type: Option<OAuth2AuthorizationCodeAuthMethodMethodType>,
         oauth2server_metadata: Option<ExtendedOAuthServerMetadata>,
+        token_endpoint_auth_method: Option<
+            OAuth2AuthorizationCodeAuthMethodTokenEndpointAuthMethod,
+        >,
     ) -> Self {
         Self::AuthorizationCode {
             auth_data,
             headers: Some(headers),
             method_type,
             oauth2server_metadata,
+            token_endpoint_auth_method,
         }
     }
 
@@ -79,12 +87,16 @@ impl OAuth2AuthMethod {
         headers: Option<Vec<ConnectorAuthenticationHeader>>,
         method_type: OAuth2AuthorizationCodeAuthMethodMethodType,
         oauth2server_metadata: Option<ExtendedOAuthServerMetadata>,
+        token_endpoint_auth_method: Option<
+            OAuth2AuthorizationCodeAuthMethodTokenEndpointAuthMethod,
+        >,
     ) -> Self {
         Self::AuthorizationCode {
             auth_data,
             headers,
             method_type: Some(method_type),
             oauth2server_metadata,
+            token_endpoint_auth_method,
         }
     }
 
@@ -93,12 +105,32 @@ impl OAuth2AuthMethod {
         headers: Option<Vec<ConnectorAuthenticationHeader>>,
         method_type: Option<OAuth2AuthorizationCodeAuthMethodMethodType>,
         oauth2server_metadata: ExtendedOAuthServerMetadata,
+        token_endpoint_auth_method: Option<
+            OAuth2AuthorizationCodeAuthMethodTokenEndpointAuthMethod,
+        >,
     ) -> Self {
         Self::AuthorizationCode {
             auth_data,
             headers,
             method_type,
             oauth2server_metadata: Some(oauth2server_metadata),
+            token_endpoint_auth_method,
+        }
+    }
+
+    pub fn authorization_code_with_token_endpoint_auth_method(
+        auth_data: AuthData,
+        headers: Option<Vec<ConnectorAuthenticationHeader>>,
+        method_type: Option<OAuth2AuthorizationCodeAuthMethodMethodType>,
+        oauth2server_metadata: Option<ExtendedOAuthServerMetadata>,
+        token_endpoint_auth_method: OAuth2AuthorizationCodeAuthMethodTokenEndpointAuthMethod,
+    ) -> Self {
+        Self::AuthorizationCode {
+            auth_data,
+            headers,
+            method_type,
+            oauth2server_metadata,
+            token_endpoint_auth_method: Some(token_endpoint_auth_method),
         }
     }
 

@@ -73,6 +73,7 @@ impl WebhooksClient {
     ///             &CreateWebhook {
     ///                 name: "name".to_string(),
     ///                 provider: WebhookProvider::Slack,
+    ///                 description: None,
     ///                 encryption_key: None,
     ///                 event_id_pattern: None,
     ///                 event_type_pattern: None,
@@ -86,6 +87,7 @@ impl WebhooksClient {
     ///                 signature_payload_pattern: None,
     ///                 success_status_code: None,
     ///                 timestamp_extractor_regex: None,
+    ///                 timestamp_pattern: None,
     ///                 url_verification_token: None,
     ///                 validity_period_second: None,
     ///             },

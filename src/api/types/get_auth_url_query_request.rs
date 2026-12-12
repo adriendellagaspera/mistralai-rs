@@ -12,7 +12,7 @@ pub struct GetAuthUrlQueryRequest {
     pub credentials_name: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub credentials_title: Option<String>,
-    /// Only valid with method_type=oauth2. When true, returns a GitHub App installation URL (https://github.com/apps/<slug>/installations/new) if the connector has the proper configuration The Github application needs to have 'Request user authorization (OAuth) during installation' enabled to perform the proper auth loop.
+    /// Only valid with method_type=oauth2. When true, returns a GitHub App installation URL (https://github.com/apps/&lt;slug&gt;/installations/new) if the connector has the proper configuration The Github application needs to have 'Request user authorization (OAuth) during installation' enabled to perform the proper auth loop.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub github_installation_link: Option<bool>,
 }
