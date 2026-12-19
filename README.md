@@ -1,6 +1,6 @@
 # mistralai-rs
 
-An independent, experimental asynchronous Rust SDK for Mistral AI. It's unofficial, but built to get real work done: generated reproducibly with Fern from a pinned official OpenAPI specification and validated with automated checks and tests. The project is not affiliated with or endorsed by Mistral AI.
+An unofficial async Rust SDK for Mistral AI. Experimental, but built for real-world use.
 
 [![OpenAPI compatibility check](https://github.com/adriendellagaspera/mistralai-rs/actions/workflows/monitor-public-openapi.yml/badge.svg?branch=main)](https://github.com/adriendellagaspera/mistralai-rs/actions/workflows/monitor-public-openapi.yml) [![Official SDK synchronization](https://github.com/adriendellagaspera/mistralai-rs/actions/workflows/update-sdk.yml/badge.svg?branch=main)](https://github.com/adriendellagaspera/mistralai-rs/actions/workflows/update-sdk.yml)
 
