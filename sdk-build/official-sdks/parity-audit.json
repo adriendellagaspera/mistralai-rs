@@ -57,12 +57,20 @@
   },
   "openapi_only_operation_ids": [
     "admin_create_spending_limit",
+    "admin_create_spending_limit_exemption",
     "admin_delete_spending_limit",
+    "admin_delete_spending_limit_exemption",
     "admin_get_applied_spending_limits",
+    "admin_get_spending_cap",
     "admin_get_spending_limit",
     "admin_get_spending_limit_api_keys",
+    "admin_get_spending_limit_exemption",
+    "admin_get_spending_limit_spend",
     "admin_get_spending_limit_users",
+    "admin_list_seat_budgets",
+    "admin_list_spending_limit_exemptions",
     "admin_list_spending_limits",
+    "admin_update_spending_cap",
     "admin_update_spending_limit",
     "get_by_agent_stats_v1_admin_analytics_vibe_work_usage_by_agent_stats",
     "get_by_time_stats_v1_admin_analytics_vibe_work_usage_by_time_stats",
@@ -95,6 +103,7 @@
     "users_api_admin_user_groups_provision_group_to_workspace",
     "users_api_admin_user_groups_remove_users_from_group",
     "users_api_admin_user_groups_update_user_group",
+    "users_api_admin_users_create_user",
     "users_api_admin_users_create_users",
     "users_api_admin_users_deactivate_user",
     "users_api_admin_users_delete_invite",
@@ -117,162 +126,6 @@
   ],
   "schema_version": 1,
   "sdk_only_http": [
-    {
-      "classification": "sdk_observed_both",
-      "http_method": "DELETE",
-      "http_path": "/v1/observability/scorers/{scorer_slug}",
-      "sdk_evidence": {
-        "python": [
-          {
-            "normalized_public_path": "beta.observability.evaluations.scorers.delete",
-            "operation_id": "delete_scorer_v1_observability_scorers__scorer_slug__delete",
-            "public_path": "beta.observability.evaluations.scorers.delete",
-            "reason": "no_http_match",
-            "source_file": "src/mistralai/client/scorers.py",
-            "transport_variant": "default"
-          }
-        ],
-        "typescript": [
-          {
-            "normalized_public_path": "beta.observability.evaluations.scorers.delete",
-            "operation_id": "delete_scorer_v1_observability_scorers__scorer_slug__delete",
-            "public_path": "beta.observability.evaluations.scorers.delete",
-            "reason": "no_http_match",
-            "transport_variant": "default"
-          }
-        ]
-      }
-    },
-    {
-      "classification": "sdk_observed_both",
-      "http_method": "GET",
-      "http_path": "/v1/billing/spending-limits/me",
-      "sdk_evidence": {
-        "python": [
-          {
-            "normalized_public_path": "beta.billing.get_my_spending_limits",
-            "operation_id": "billing_api_public_get_my_spending_limits",
-            "public_path": "beta.billing.get_my_spending_limits",
-            "reason": "no_http_match",
-            "source_file": "src/mistralai/client/billing.py",
-            "transport_variant": "default"
-          }
-        ],
-        "typescript": [
-          {
-            "normalized_public_path": "beta.billing.get_my_spending_limits",
-            "operation_id": "billing_api_public_get_my_spending_limits",
-            "public_path": "beta.billing.getMySpendingLimits",
-            "reason": "no_http_match",
-            "transport_variant": "default"
-          }
-        ]
-      }
-    },
-    {
-      "classification": "sdk_observed_both",
-      "http_method": "GET",
-      "http_path": "/v1/observability/scorer-templates",
-      "sdk_evidence": {
-        "python": [
-          {
-            "normalized_public_path": "beta.observability.evaluations.scorers.list_templates",
-            "operation_id": "list_scorer_templates_v1_observability_scorer_templates_get",
-            "public_path": "beta.observability.evaluations.scorers.list_templates",
-            "reason": "no_http_match",
-            "source_file": "src/mistralai/client/scorers.py",
-            "transport_variant": "default"
-          }
-        ],
-        "typescript": [
-          {
-            "normalized_public_path": "beta.observability.evaluations.scorers.list_templates",
-            "operation_id": "list_scorer_templates_v1_observability_scorer_templates_get",
-            "public_path": "beta.observability.evaluations.scorers.listTemplates",
-            "reason": "no_http_match",
-            "transport_variant": "default"
-          }
-        ]
-      }
-    },
-    {
-      "classification": "sdk_observed_both",
-      "http_method": "GET",
-      "http_path": "/v1/observability/scorer-templates/{slug}",
-      "sdk_evidence": {
-        "python": [
-          {
-            "normalized_public_path": "beta.observability.evaluations.scorers.get_template",
-            "operation_id": "get_scorer_template_v1_observability_scorer_templates__slug__get",
-            "public_path": "beta.observability.evaluations.scorers.get_template",
-            "reason": "no_http_match",
-            "source_file": "src/mistralai/client/scorers.py",
-            "transport_variant": "default"
-          }
-        ],
-        "typescript": [
-          {
-            "normalized_public_path": "beta.observability.evaluations.scorers.get_template",
-            "operation_id": "get_scorer_template_v1_observability_scorer_templates__slug__get",
-            "public_path": "beta.observability.evaluations.scorers.getTemplate",
-            "reason": "no_http_match",
-            "transport_variant": "default"
-          }
-        ]
-      }
-    },
-    {
-      "classification": "sdk_observed_both",
-      "http_method": "GET",
-      "http_path": "/v1/observability/scorers/{scorer_slug}/versions/{version}",
-      "sdk_evidence": {
-        "python": [
-          {
-            "normalized_public_path": "beta.observability.evaluations.scorers.get_version",
-            "operation_id": "get_scorer_version_v1_observability_scorers__scorer_slug__versions__version__get",
-            "public_path": "beta.observability.evaluations.scorers.get_version",
-            "reason": "no_http_match",
-            "source_file": "src/mistralai/client/scorers.py",
-            "transport_variant": "default"
-          }
-        ],
-        "typescript": [
-          {
-            "normalized_public_path": "beta.observability.evaluations.scorers.get_version",
-            "operation_id": "get_scorer_version_v1_observability_scorers__scorer_slug__versions__version__get",
-            "public_path": "beta.observability.evaluations.scorers.getVersion",
-            "reason": "no_http_match",
-            "transport_variant": "default"
-          }
-        ]
-      }
-    },
-    {
-      "classification": "sdk_observed_both",
-      "http_method": "GET",
-      "http_path": "/v1/workflows/runs/{run_id}/history/stream",
-      "sdk_evidence": {
-        "python": [
-          {
-            "normalized_public_path": "workflows.runs.stream_run_history",
-            "operation_id": "stream_run_history",
-            "public_path": "workflows.runs.stream_run_history",
-            "reason": "no_http_match",
-            "source_file": "src/mistralai/client/workflows_runs.py",
-            "transport_variant": "default"
-          }
-        ],
-        "typescript": [
-          {
-            "normalized_public_path": "workflows.runs.stream_run_history",
-            "operation_id": "stream_run_history",
-            "public_path": "workflows.runs.streamRunHistory",
-            "reason": "no_http_match",
-            "transport_variant": "default"
-          }
-        ]
-      }
-    },
     {
       "classification": "sdk_observed_both",
       "http_method": "POST",
@@ -298,152 +151,22 @@
           }
         ]
       }
-    },
-    {
-      "classification": "sdk_observed_both",
-      "http_method": "POST",
-      "http_path": "/v1/context/search-indexes/{index_name}/documents/delete",
-      "sdk_evidence": {
-        "python": [
-          {
-            "normalized_public_path": "beta.context.search_indexes.delete_documents_by_filter",
-            "operation_id": "delete_documents_by_filter_v1_context_search_indexes__index_name__documents_delete_post",
-            "public_path": "beta.context.search_indexes.delete_documents_by_filter",
-            "reason": "no_http_match",
-            "source_file": "src/mistralai/client/search_indexes.py",
-            "transport_variant": "default"
-          }
-        ],
-        "typescript": [
-          {
-            "normalized_public_path": "beta.context.search_indexes.delete_documents_by_filter",
-            "operation_id": "delete_documents_by_filter_v1_context_search_indexes__index_name__documents_delete_post",
-            "public_path": "beta.context.searchIndexes.deleteDocumentsByFilter",
-            "reason": "no_http_match",
-            "transport_variant": "default"
-          }
-        ]
-      }
-    },
-    {
-      "classification": "sdk_observed_both",
-      "http_method": "POST",
-      "http_path": "/v1/service-accounts/{service_account_id}/resume",
-      "sdk_evidence": {
-        "python": [
-          {
-            "normalized_public_path": "beta.service_accounts.resume",
-            "operation_id": "resume_service_account_v1_service_accounts__service_account_id__resume_post",
-            "public_path": "beta.service_accounts.resume",
-            "reason": "no_http_match",
-            "source_file": "src/mistralai/client/service_accounts.py",
-            "transport_variant": "default"
-          }
-        ],
-        "typescript": [
-          {
-            "normalized_public_path": "beta.service_accounts.resume",
-            "operation_id": "resume_service_account_v1_service_accounts__service_account_id__resume_post",
-            "public_path": "beta.serviceAccounts.resume",
-            "reason": "no_http_match",
-            "transport_variant": "default"
-          }
-        ]
-      }
-    },
-    {
-      "classification": "sdk_observed_both",
-      "http_method": "POST",
-      "http_path": "/v1/service-accounts/{service_account_id}/suspend",
-      "sdk_evidence": {
-        "python": [
-          {
-            "normalized_public_path": "beta.service_accounts.suspend",
-            "operation_id": "suspend_service_account_v1_service_accounts__service_account_id__suspend_post",
-            "public_path": "beta.service_accounts.suspend",
-            "reason": "no_http_match",
-            "source_file": "src/mistralai/client/service_accounts.py",
-            "transport_variant": "default"
-          }
-        ],
-        "typescript": [
-          {
-            "normalized_public_path": "beta.service_accounts.suspend",
-            "operation_id": "suspend_service_account_v1_service_accounts__service_account_id__suspend_post",
-            "public_path": "beta.serviceAccounts.suspend",
-            "reason": "no_http_match",
-            "transport_variant": "default"
-          }
-        ]
-      }
-    },
-    {
-      "classification": "sdk_observed_both",
-      "http_method": "POST",
-      "http_path": "/v1/triggers/{trigger_id}/activate",
-      "sdk_evidence": {
-        "python": [
-          {
-            "normalized_public_path": "beta.triggers.activate",
-            "operation_id": "activate_trigger_v1_triggers__trigger_id__activate_post",
-            "public_path": "beta.triggers.activate",
-            "reason": "no_http_match",
-            "source_file": "src/mistralai/client/triggers.py",
-            "transport_variant": "default"
-          }
-        ],
-        "typescript": [
-          {
-            "normalized_public_path": "beta.triggers.activate",
-            "operation_id": "activate_trigger_v1_triggers__trigger_id__activate_post",
-            "public_path": "beta.triggers.activate",
-            "reason": "no_http_match",
-            "transport_variant": "default"
-          }
-        ]
-      }
-    },
-    {
-      "classification": "sdk_observed_both",
-      "http_method": "POST",
-      "http_path": "/v1/triggers/{trigger_id}/deactivate",
-      "sdk_evidence": {
-        "python": [
-          {
-            "normalized_public_path": "beta.triggers.deactivate",
-            "operation_id": "deactivate_trigger_v1_triggers__trigger_id__deactivate_post",
-            "public_path": "beta.triggers.deactivate",
-            "reason": "no_http_match",
-            "source_file": "src/mistralai/client/triggers.py",
-            "transport_variant": "default"
-          }
-        ],
-        "typescript": [
-          {
-            "normalized_public_path": "beta.triggers.deactivate",
-            "operation_id": "deactivate_trigger_v1_triggers__trigger_id__deactivate_post",
-            "public_path": "beta.triggers.deactivate",
-            "reason": "no_http_match",
-            "transport_variant": "default"
-          }
-        ]
-      }
     }
   ],
   "summary": {
-    "candidate_sdk_only_routes_both": 12,
+    "candidate_sdk_only_routes_both": 1,
     "candidate_sdk_only_routes_one": 0,
     "cross_sdk_divergences": 1,
     "existing_source_routes_unresolved": 0,
-    "openapi_only": 58,
+    "openapi_only": 67,
     "python_methods": 316,
     "python_non_http_resources": 2,
-    "python_unresolved": 12,
-    "raw_operations": 356,
+    "python_unresolved": 1,
+    "raw_operations": 376,
     "typescript_methods": 318,
-    "typescript_unresolved": 12,
-    "unmatched_distinct_routes": 12,
-    "upstream_operations": 356,
-    "upstream_with_official_taxonomy": 298
+    "typescript_unresolved": 1,
+    "unmatched_distinct_routes": 1,
+    "upstream_operations": 376,
+    "upstream_with_official_taxonomy": 309
   }
 }

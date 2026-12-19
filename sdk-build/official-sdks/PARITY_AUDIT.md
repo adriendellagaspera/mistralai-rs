@@ -14,13 +14,13 @@
 
 | Measure | Count |
 | --- | ---: |
-| Published OpenAPI operations | 356 |
-| OpenAPI operations with official SDK taxonomy | 298 |
+| Published OpenAPI operations | 376 |
+| OpenAPI operations with official SDK taxonomy | 309 |
 | Extracted Python SDK methods | 316 |
 | Extracted TypeScript SDK methods | 318 |
-| Unresolved Python methods | 12 |
-| Unresolved TypeScript methods | 12 |
-| New HTTP routes observed in both SDKs | 12 |
+| Unresolved Python methods | 1 |
+| Unresolved TypeScript methods | 1 |
+| New HTTP routes observed in both SDKs | 1 |
 | New HTTP routes observed in only one SDK | 0 |
 | Existing OpenAPI routes with unresolved SDK identity | 0 |
 | Public method taxonomy divergences | 1 |
@@ -32,18 +32,7 @@ Matching uses exact normalized method/path, not inferred request shapes.
 
 | HTTP route | Official SDKs | Classification |
 | --- | --- | --- |
-| `DELETE /v1/observability/scorers/{scorer_slug}` | python, typescript | sdk_observed_both |
-| `GET /v1/billing/spending-limits/me` | python, typescript | sdk_observed_both |
-| `GET /v1/observability/scorer-templates` | python, typescript | sdk_observed_both |
-| `GET /v1/observability/scorer-templates/{slug}` | python, typescript | sdk_observed_both |
-| `GET /v1/observability/scorers/{scorer_slug}/versions/{version}` | python, typescript | sdk_observed_both |
-| `GET /v1/workflows/runs/{run_id}/history/stream` | python, typescript | sdk_observed_both |
 | `POST /v1/api-keys/self-revoke` | python, typescript | sdk_observed_both |
-| `POST /v1/context/search-indexes/{index_name}/documents/delete` | python, typescript | sdk_observed_both |
-| `POST /v1/service-accounts/{service_account_id}/resume` | python, typescript | sdk_observed_both |
-| `POST /v1/service-accounts/{service_account_id}/suspend` | python, typescript | sdk_observed_both |
-| `POST /v1/triggers/{trigger_id}/activate` | python, typescript | sdk_observed_both |
-| `POST /v1/triggers/{trigger_id}/deactivate` | python, typescript | sdk_observed_both |
 
 Machine-readable evidence contains original operation IDs, public
 paths, transport variants, and matching failures.
