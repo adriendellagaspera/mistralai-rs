@@ -11,7 +11,7 @@ pub struct KeywordRetriever {
     pub filter: Option<KeywordRetrieverFilter>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub operator: Option<KeywordRetrieverOperator>,
-    /// The query string from which to match keywords: at most 20 whitespace-separated words.
+    /// The query string from which to match keywords: at most 20 words, punctuation separating words as spaces do.
     #[serde(default)]
     pub query: String,
     #[serde(skip_serializing_if = "Option::is_none")]

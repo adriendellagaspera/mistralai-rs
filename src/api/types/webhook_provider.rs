@@ -12,6 +12,8 @@ pub enum WebhookProvider {
     Ashby,
     Whatsapp,
     Rootly,
+    GooglePubsub,
+    Gitlab,
     Custom,
     /// This variant is used for forward compatibility.
     /// If the server sends a value not recognized by the current SDK version,
@@ -30,6 +32,8 @@ impl Serialize for WebhookProvider {
             Self::Ashby => serializer.serialize_str("ashby"),
             Self::Whatsapp => serializer.serialize_str("whatsapp"),
             Self::Rootly => serializer.serialize_str("rootly"),
+            Self::GooglePubsub => serializer.serialize_str("google_pubsub"),
+            Self::Gitlab => serializer.serialize_str("gitlab"),
             Self::Custom => serializer.serialize_str("custom"),
             Self::__Unknown(val) => serializer.serialize_str(val),
         }
@@ -49,6 +53,8 @@ impl<'de> Deserialize<'de> for WebhookProvider {
             "ashby" => Ok(Self::Ashby),
             "whatsapp" => Ok(Self::Whatsapp),
             "rootly" => Ok(Self::Rootly),
+            "google_pubsub" => Ok(Self::GooglePubsub),
+            "gitlab" => Ok(Self::Gitlab),
             "custom" => Ok(Self::Custom),
             _ => Ok(Self::__Unknown(value)),
         }
@@ -67,6 +73,8 @@ impl fmt::Display for WebhookProvider {
             Self::Ashby => write!(f, "ashby"),
             Self::Whatsapp => write!(f, "whatsapp"),
             Self::Rootly => write!(f, "rootly"),
+            Self::GooglePubsub => write!(f, "google_pubsub"),
+            Self::Gitlab => write!(f, "gitlab"),
             Self::Custom => write!(f, "custom"),
             Self::__Unknown(val) => write!(f, "{}", val),
         }

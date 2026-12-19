@@ -6,18 +6,18 @@
 
 | Source | Revision |
 | --- | --- |
-| OpenAPI | `40029ccac5cbdc306a367952b747a14299da144a10dffa5e3c47d370754ceaca` |
-| Python | `5af31d9b22a108478afafe9c9347c725fb918c07` |
-| TypeScript | `a08b2e0853e67fcba845742ade5815873f71640f` |
+| OpenAPI | `f9927e4a9ea7b6de550c6650ecd0ece20dc1fbe2553cf8e360c54cbe20ce8bc4` |
+| Python | `9c155667740d4a629f21ed0f3dcca6c45ba303a0` |
+| TypeScript | `21c1ef759743ac8678a57535d248578e5c518d74` |
 
 ## HTTP summary
 
 | Measure | Count |
 | --- | ---: |
-| Published OpenAPI operations | 356 |
-| OpenAPI operations with official SDK taxonomy | 296 |
-| Extracted Python SDK methods | 303 |
-| Extracted TypeScript SDK methods | 305 |
+| Published OpenAPI operations | 376 |
+| OpenAPI operations with official SDK taxonomy | 309 |
+| Extracted Python SDK methods | 316 |
+| Extracted TypeScript SDK methods | 318 |
 | Unresolved Python methods | 1 |
 | Unresolved TypeScript methods | 1 |
 | New HTTP routes observed in both SDKs | 1 |
@@ -32,7 +32,7 @@ Matching uses exact normalized method/path, not inferred request shapes.
 
 | HTTP route | Official SDKs | Classification |
 | --- | --- | --- |
-| `POST /v1/observability/evaluations_v2/{evaluation_slug}/runs/compare` | python, typescript | sdk_observed_both |
+| `POST /v1/api-keys/self-revoke` | python, typescript | sdk_observed_both |
 
 Machine-readable evidence contains original operation IDs, public
 paths, transport variants, and matching failures.

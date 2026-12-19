@@ -2,6 +2,9 @@
   "schema_version": 1,
   "client": "Mistral",
   "operations": {
+    "activate_trigger_v1_triggers__trigger_id__activate_post": [
+      "beta.triggers.activate"
+    ],
     "add_workflow_tags_v1_workflows__workflow_identifier__tags_post": [
       "workflows.add_workflow_tags"
     ],
@@ -96,6 +99,9 @@
     "audio_api_v1_transcriptions_post_stream": [
       "audio.transcriptions.stream"
     ],
+    "audio_v1_sessions_close": [
+      "audio.sessions.close"
+    ],
     "audio_v2_voices_list": [
       "audio.voices.search"
     ],
@@ -107,6 +113,9 @@
     ],
     "billing_api_public_get_budget": [
       "beta.billing.get_budget"
+    ],
+    "billing_api_public_get_my_spending_limits": [
+      "beta.billing.get_my_spending_limits"
     ],
     "billing_api_public_get_subscription": [
       "beta.billing.get_subscription"
@@ -255,6 +264,9 @@
     "create_webhook_v1_webhooks_post": [
       "beta.webhooks.create"
     ],
+    "deactivate_trigger_v1_triggers__trigger_id__deactivate_post": [
+      "beta.triggers.deactivate"
+    ],
     "delete_agent_v1_audio_agents__agent_id__delete": [
       "audio.agents.delete"
     ],
@@ -270,6 +282,9 @@
     "delete_deployment_v1_workflows_deployments__name__delete": [
       "workflows.deployments.delete_deployment"
     ],
+    "delete_documents_by_filter_v1_context_search_indexes__index_name__documents_delete_post": [
+      "beta.context.search_indexes.delete_documents_by_filter"
+    ],
     "delete_documents_v1_context_search_indexes__index_name__documents_delete": [
       "beta.context.search_indexes.delete_documents"
     ],
@@ -282,11 +297,14 @@
     "delete_pipeline_v1_observability_pipelines__pipeline_id__delete": [
       "beta.observability.evaluations.delete_pipeline"
     ],
+    "delete_scorer_v1_observability_scorers__scorer_slug__delete": [
+      "beta.observability.evaluations.scorers.delete"
+    ],
     "delete_service_account_v1_service_accounts__service_account_id__delete": [
       "beta.service_accounts.delete"
     ],
     "delete_session_v1_audio_sessions__session_id__delete": [
-      "audio.sessions.close"
+      "audio.sessions.delete"
     ],
     "delete_trigger_v1_triggers__trigger_id__delete": [
       "beta.triggers.delete"
@@ -428,8 +446,14 @@
     "get_schedules_v1_workflows_schedules_get": [
       "workflows.schedules.get_schedules"
     ],
+    "get_scorer_template_v1_observability_scorer_templates__slug__get": [
+      "beta.observability.evaluations.scorers.get_template"
+    ],
     "get_scorer_v1_observability_scorers__scorer_slug__get": [
       "beta.observability.evaluations.scorers.get"
+    ],
+    "get_scorer_version_v1_observability_scorers__scorer_slug__versions__version__get": [
+      "beta.observability.evaluations.scorers.get_version"
     ],
     "get_service_account_v1_service_accounts__service_account_id__get": [
       "beta.service_accounts.get"
@@ -652,6 +676,9 @@
     "list_runs_v1_workflows_runs_get": [
       "workflows.runs.list_runs"
     ],
+    "list_scorer_templates_v1_observability_scorer_templates_get": [
+      "beta.observability.evaluations.scorers.list_templates"
+    ],
     "list_scorers_v1_observability_scorers_get": [
       "beta.observability.evaluations.scorers.list"
     ],
@@ -739,6 +766,9 @@
     "resume_schedule_v1_workflows_schedules__schedule_id__resume_post": [
       "workflows.schedules.resume_schedule"
     ],
+    "resume_service_account_v1_service_accounts__service_account_id__resume_post": [
+      "beta.service_accounts.resume"
+    ],
     "retrieve_model_v1_models__model_id__get": [
       "models.retrieve"
     ],
@@ -823,11 +853,17 @@
     "stream_deployment_logs": [
       "workflows.deployments.stream_deployment_logs"
     ],
+    "stream_run_history": [
+      "workflows.runs.stream_run_history"
+    ],
     "stream_v1_workflows_executions__execution_id__stream_get": [
       "workflows.executions.stream"
     ],
     "stream_workflow_execution_logs": [
       "workflows.executions.stream_workflow_execution_logs"
+    ],
+    "suspend_service_account_v1_service_accounts__service_account_id__suspend_post": [
+      "beta.service_accounts.suspend"
     ],
     "terminate_workflow_execution_v1_workflows_executions__execution_id__terminate_post": [
       "workflows.executions.terminate_workflow_execution"
@@ -858,6 +894,9 @@
     ],
     "update_deployment_v1_workflows_deployments__name__patch": [
       "workflows.deployments.update_deployment"
+    ],
+    "update_document_v1_context_search_indexes__index_name__documents__document_id__patch": [
+      "beta.context.search_indexes.update_document"
     ],
     "update_index_v1_context_search_indexes__index_name__put": [
       "beta.context.search_indexes.update"

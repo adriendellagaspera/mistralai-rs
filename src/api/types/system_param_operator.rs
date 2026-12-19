@@ -9,6 +9,7 @@ pub enum SystemParamOperator {
     Gte,
     Lt,
     Lte,
+    In,
     /// This variant is used for forward compatibility.
     /// If the server sends a value not recognized by the current SDK version,
     /// it will be captured here with the raw string value.
@@ -23,6 +24,7 @@ impl Serialize for SystemParamOperator {
             Self::Gte => serializer.serialize_str("gte"),
             Self::Lt => serializer.serialize_str("lt"),
             Self::Lte => serializer.serialize_str("lte"),
+            Self::In => serializer.serialize_str("in"),
             Self::__Unknown(val) => serializer.serialize_str(val),
         }
     }
@@ -38,6 +40,7 @@ impl<'de> Deserialize<'de> for SystemParamOperator {
             "gte" => Ok(Self::Gte),
             "lt" => Ok(Self::Lt),
             "lte" => Ok(Self::Lte),
+            "in" => Ok(Self::In),
             _ => Ok(Self::__Unknown(value)),
         }
     }
@@ -52,6 +55,7 @@ impl fmt::Display for SystemParamOperator {
             Self::Gte => write!(f, "gte"),
             Self::Lt => write!(f, "lt"),
             Self::Lte => write!(f, "lte"),
+            Self::In => write!(f, "in"),
             Self::__Unknown(val) => write!(f, "{}", val),
         }
     }

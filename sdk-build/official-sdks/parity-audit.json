@@ -18,15 +18,15 @@
   "evidence": {
     "protocol": {
       "artifact": "sdk-build/fern/inventory.json",
-      "commit": "40029ccac5cbdc306a367952b747a14299da144a10dffa5e3c47d370754ceaca",
+      "commit": "f9927e4a9ea7b6de550c6650ecd0ece20dc1fbe2553cf8e360c54cbe20ce8bc4",
       "repository": "https://docs.mistral.ai/openapi.yaml"
     },
     "python": {
-      "commit": "5af31d9b22a108478afafe9c9347c725fb918c07",
+      "commit": "9c155667740d4a629f21ed0f3dcca6c45ba303a0",
       "repository": "mistralai/client-python"
     },
     "typescript": {
-      "commit": "a08b2e0853e67fcba845742ade5815873f71640f",
+      "commit": "21c1ef759743ac8678a57535d248578e5c518d74",
       "repository": "mistralai/client-ts"
     }
   },
@@ -57,20 +57,26 @@
   },
   "openapi_only_operation_ids": [
     "admin_create_spending_limit",
+    "admin_create_spending_limit_exemption",
     "admin_delete_spending_limit",
+    "admin_delete_spending_limit_exemption",
     "admin_get_applied_spending_limits",
+    "admin_get_spending_cap",
     "admin_get_spending_limit",
     "admin_get_spending_limit_api_keys",
+    "admin_get_spending_limit_exemption",
+    "admin_get_spending_limit_spend",
     "admin_get_spending_limit_users",
+    "admin_list_seat_budgets",
+    "admin_list_spending_limit_exemptions",
     "admin_list_spending_limits",
+    "admin_update_spending_cap",
     "admin_update_spending_limit",
-    "audio_v1_sessions_close",
     "get_by_agent_stats_v1_admin_analytics_vibe_work_usage_by_agent_stats",
     "get_by_time_stats_v1_admin_analytics_vibe_work_usage_by_time_stats",
     "get_by_user_stats_v1_admin_analytics_vibe_work_usage_by_user_stats",
     "get_organization_stats_v1_admin_analytics_vibe_code_usage_by_organization",
     "get_workspace_stats_v1_admin_analytics_vibe_code_usage_by_workspace",
-    "update_document_v1_context_search_indexes__index_name__documents__document_id__patch",
     "users_admin_user_groups_get_group_workspace_assignments",
     "users_admin_user_groups_remove_group_from_workspace",
     "users_admin_user_groups_update_group_workspace_assignment",
@@ -97,6 +103,7 @@
     "users_api_admin_user_groups_provision_group_to_workspace",
     "users_api_admin_user_groups_remove_users_from_group",
     "users_api_admin_user_groups_update_user_group",
+    "users_api_admin_users_create_user",
     "users_api_admin_users_create_users",
     "users_api_admin_users_deactivate_user",
     "users_api_admin_users_delete_invite",
@@ -122,23 +129,23 @@
     {
       "classification": "sdk_observed_both",
       "http_method": "POST",
-      "http_path": "/v1/observability/evaluations_v2/{evaluation_slug}/runs/compare",
+      "http_path": "/v1/api-keys/self-revoke",
       "sdk_evidence": {
         "python": [
           {
-            "normalized_public_path": "beta.observability.evaluations.runs.compare",
-            "operation_id": "compare_evaluation_runs_v2_v1_observability_evaluations_v2__evaluation_slug__runs_compare_post",
-            "public_path": "beta.observability.evaluations.runs.compare",
+            "normalized_public_path": "beta.api_keys.self_revoke",
+            "operation_id": "revoke_self_v1_api_keys_self_revoke_post",
+            "public_path": "beta.api_keys.self_revoke",
             "reason": "no_http_match",
-            "source_file": "src/mistralai/client/evaluations_runs.py",
+            "source_file": "src/mistralai/client/api_keys.py",
             "transport_variant": "default"
           }
         ],
         "typescript": [
           {
-            "normalized_public_path": "beta.observability.evaluations.runs.compare",
-            "operation_id": "compare_evaluation_runs_v2_v1_observability_evaluations_v2__evaluation_slug__runs_compare_post",
-            "public_path": "beta.observability.evaluations.runs.compare",
+            "normalized_public_path": "beta.api_keys.self_revoke",
+            "operation_id": "revoke_self_v1_api_keys_self_revoke_post",
+            "public_path": "beta.apiKeys.selfRevoke",
             "reason": "no_http_match",
             "transport_variant": "default"
           }
@@ -151,15 +158,15 @@
     "candidate_sdk_only_routes_one": 0,
     "cross_sdk_divergences": 1,
     "existing_source_routes_unresolved": 0,
-    "openapi_only": 60,
-    "python_methods": 303,
+    "openapi_only": 67,
+    "python_methods": 316,
     "python_non_http_resources": 2,
     "python_unresolved": 1,
-    "raw_operations": 356,
-    "typescript_methods": 305,
+    "raw_operations": 376,
+    "typescript_methods": 318,
     "typescript_unresolved": 1,
     "unmatched_distinct_routes": 1,
-    "upstream_operations": 356,
-    "upstream_with_official_taxonomy": 296
+    "upstream_operations": 376,
+    "upstream_with_official_taxonomy": 309
   }
 }

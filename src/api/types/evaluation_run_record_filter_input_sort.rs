@@ -20,7 +20,7 @@ pub enum EvaluationRunRecordFilterInputSort {
         #[serde(default)]
         evaluator_name: String,
         #[serde(skip_serializing_if = "Option::is_none")]
-        metric: Option<NumericScoreMetric>,
+        metric: Option<String>,
     },
 
     /// Catch-all variant for unrecognized discriminant values.
@@ -56,7 +56,7 @@ impl EvaluationRunRecordFilterInputSort {
     pub fn score_with_direction(
         direction: SortDirection,
         evaluator_name: String,
-        metric: Option<NumericScoreMetric>,
+        metric: Option<String>,
     ) -> Self {
         Self::Score {
             direction: Some(direction),
@@ -68,7 +68,7 @@ impl EvaluationRunRecordFilterInputSort {
     pub fn score_with_metric(
         direction: Option<SortDirection>,
         evaluator_name: String,
-        metric: NumericScoreMetric,
+        metric: String,
     ) -> Self {
         Self::Score {
             direction,

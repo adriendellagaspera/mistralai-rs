@@ -6,6 +6,7 @@ pub enum ChatPlan {
     Individual,
     Edu,
     Team,
+    Max,
     /// This variant is used for forward compatibility.
     /// If the server sends a value not recognized by the current SDK version,
     /// it will be captured here with the raw string value.
@@ -17,6 +18,7 @@ impl Serialize for ChatPlan {
             Self::Individual => serializer.serialize_str("INDIVIDUAL"),
             Self::Edu => serializer.serialize_str("EDU"),
             Self::Team => serializer.serialize_str("TEAM"),
+            Self::Max => serializer.serialize_str("MAX"),
             Self::__Unknown(val) => serializer.serialize_str(val),
         }
     }
@@ -29,6 +31,7 @@ impl<'de> Deserialize<'de> for ChatPlan {
             "INDIVIDUAL" => Ok(Self::Individual),
             "EDU" => Ok(Self::Edu),
             "TEAM" => Ok(Self::Team),
+            "MAX" => Ok(Self::Max),
             _ => Ok(Self::__Unknown(value)),
         }
     }
@@ -40,6 +43,7 @@ impl fmt::Display for ChatPlan {
             Self::Individual => write!(f, "INDIVIDUAL"),
             Self::Edu => write!(f, "EDU"),
             Self::Team => write!(f, "TEAM"),
+            Self::Max => write!(f, "MAX"),
             Self::__Unknown(val) => write!(f, "{}", val),
         }
     }

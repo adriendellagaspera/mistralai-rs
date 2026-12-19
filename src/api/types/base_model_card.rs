@@ -34,6 +34,8 @@ pub struct BaseModelCard {
     pub object: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub owned_by: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub released_at: Option<NaiveDate>,
 }
 
 impl BaseModelCard {
@@ -61,6 +63,7 @@ pub struct BaseModelCardBuilder {
     name: Option<String>,
     object: Option<String>,
     owned_by: Option<String>,
+    released_at: Option<NaiveDate>,
 }
 
 impl BaseModelCardBuilder {
@@ -147,6 +150,11 @@ impl BaseModelCardBuilder {
         self
     }
 
+    pub fn released_at(mut self, value: NaiveDate) -> Self {
+        self.released_at = Some(value);
+        self
+    }
+
     /// Consumes the builder and constructs a [`BaseModelCard`].
     /// This method will fail if any of the following fields are not set:
     /// - [`capabilities`](BaseModelCardBuilder::capabilities)
@@ -171,6 +179,7 @@ impl BaseModelCardBuilder {
             name: self.name,
             object: self.object,
             owned_by: self.owned_by,
+            released_at: self.released_at,
         })
     }
 }

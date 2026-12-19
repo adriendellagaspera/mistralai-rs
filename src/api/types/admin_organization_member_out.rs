@@ -30,6 +30,9 @@ pub struct AdminOrganizationMemberOut {
     /// Deprecated name of the first role of 'raw_roles'. Use 'raw_roles' instead.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub role: Option<String>,
+    /// Names of the Organization roles assigned to the member, in the form 'role_names' accepts.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub role_names: Option<Vec<String>>,
     /// Names of the Organization roles assigned to the member.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub roles: Option<Vec<String>>,
@@ -71,6 +74,7 @@ pub struct AdminOrganizationMemberOutBuilder {
     raw_role: Option<StaticOrganizationRoles>,
     raw_roles: Option<Vec<StaticOrganizationRoles>>,
     role: Option<String>,
+    role_names: Option<Vec<String>>,
     roles: Option<Vec<String>>,
     status: Option<MemberStatus>,
     subscription_types: Option<Vec<AdminOrganizationMemberOutSubscriptionTypesItem>>,
@@ -123,6 +127,11 @@ impl AdminOrganizationMemberOutBuilder {
 
     pub fn role(mut self, value: impl Into<String>) -> Self {
         self.role = Some(value.into());
+        self
+    }
+
+    pub fn role_names(mut self, value: Vec<String>) -> Self {
+        self.role_names = Some(value);
         self
     }
 
@@ -184,6 +193,7 @@ impl AdminOrganizationMemberOutBuilder {
                 .raw_roles
                 .ok_or_else(|| BuildError::missing_field("raw_roles"))?,
             role: self.role,
+            role_names: self.role_names,
             roles: self.roles,
             status: self.status,
             subscription_types: self.subscription_types,

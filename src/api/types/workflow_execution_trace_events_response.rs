@@ -10,6 +10,9 @@ pub struct WorkflowExecutionTraceEventsResponse {
     #[serde(default)]
     #[serde(with = "crate::core::flexible_datetime::offset::option")]
     pub end_time: Option<DateTime<FixedOffset>>,
+    /// Why the execution stopped, when the API can tell. Today only WF_1116: Billing's spend check terminated its latest run before any worker ran it.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub error: Option<ExecutionError>,
     /// The events of the workflow execution
     #[serde(skip_serializing_if = "Option::is_none")]
     pub events: Option<Vec<WorkflowExecutionTraceEventsResponseEventsItem>>,
@@ -63,6 +66,7 @@ impl WorkflowExecutionTraceEventsResponse {
 pub struct WorkflowExecutionTraceEventsResponseBuilder {
     deployment_name: Option<String>,
     end_time: Option<DateTime<FixedOffset>>,
+    error: Option<ExecutionError>,
     events: Option<Vec<WorkflowExecutionTraceEventsResponseEventsItem>>,
     execution_id: Option<String>,
     parent_execution_id: Option<String>,
@@ -86,6 +90,11 @@ impl WorkflowExecutionTraceEventsResponseBuilder {
 
     pub fn end_time(mut self, value: DateTime<FixedOffset>) -> Self {
         self.end_time = Some(value);
+        self
+    }
+
+    pub fn error(mut self, value: ExecutionError) -> Self {
+        self.error = Some(value);
         self
     }
 
@@ -164,6 +173,7 @@ impl WorkflowExecutionTraceEventsResponseBuilder {
         Ok(WorkflowExecutionTraceEventsResponse {
             deployment_name: self.deployment_name,
             end_time: self.end_time,
+            error: self.error,
             events: self.events,
             execution_id: self
                 .execution_id

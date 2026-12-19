@@ -2,7 +2,7 @@ pub use crate::prelude::*;
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 pub struct CreateWebhook {
-    /// What this webhook is used for
+    /// What this webhook is used for. Surrounding whitespace is trimmed; a blank value is stored as null.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
     /// Encryption key used to decrypt webhook payloads

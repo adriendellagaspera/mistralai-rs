@@ -6,6 +6,8 @@ pub enum ScoreFilterValue {
     Double(f64),
 
     String(String),
+
+    StringList(Vec<String>),
 }
 
 impl ScoreFilterValue {
@@ -15,6 +17,10 @@ impl ScoreFilterValue {
 
     pub fn is_string(&self) -> bool {
         matches!(self, Self::String(_))
+    }
+
+    pub fn is_string_list(&self) -> bool {
+        matches!(self, Self::StringList(_))
     }
 
     pub fn as_double(&self) -> Option<&f64> {
@@ -44,13 +50,18 @@ impl ScoreFilterValue {
             _ => None,
         }
     }
-}
 
-impl fmt::Display for ScoreFilterValue {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+    pub fn as_string_list(&self) -> Option<&Vec<String>> {
         match self {
-            Self::Double(value) => write!(f, "{}", value),
-            Self::String(value) => write!(f, "{}", value),
+            Self::StringList(value) => Some(value),
+            _ => None,
+        }
+    }
+
+    pub fn into_string_list(self) -> Option<Vec<String>> {
+        match self {
+            Self::StringList(value) => Some(value),
+            _ => None,
         }
     }
 }

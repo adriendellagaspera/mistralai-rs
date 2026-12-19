@@ -9,6 +9,25 @@ pub enum ApiError {
         field: Option<String>,
         validation_error: Option<String>,
     },
+    #[error("TooManyRequestsError: Rate limit exceeded - {message}")]
+    TooManyRequestsError {
+        message: String,
+        retry_after_seconds: Option<u64>,
+        limit_type: Option<String>,
+    },
+    #[error("InternalServerError: Internal server error - {message}")]
+    InternalServerError {
+        message: String,
+        error_id: Option<String>,
+    },
+    #[error("NotFoundError: Resource not found - {message}")]
+    NotFoundError {
+        message: String,
+        resource_id: Option<String>,
+        resource_type: Option<String>,
+    },
+    #[error("ServiceUnavailableError: {message}")]
+    ServiceUnavailableError { message: String },
     #[error("ConflictError: Conflict - {message}")]
     ConflictError {
         message: String,
@@ -20,11 +39,11 @@ pub enum ApiError {
         field: Option<String>,
         details: Option<String>,
     },
-    #[error("NotFoundError: Resource not found - {message}")]
-    NotFoundError {
+    #[error("ForbiddenError: Access forbidden - {message}")]
+    ForbiddenError {
         message: String,
-        resource_id: Option<String>,
-        resource_type: Option<String>,
+        resource: Option<String>,
+        required_permission: Option<String>,
     },
     #[error("UnauthorizedError: Authentication failed - {message}")]
     UnauthorizedError {
@@ -32,32 +51,15 @@ pub enum ApiError {
         code: Option<ConnectorErrorCode>,
         detail: Option<String>,
     },
-    #[error("ForbiddenError: Access forbidden - {message}")]
-    ForbiddenError {
-        message: String,
-        resource: Option<String>,
-        required_permission: Option<String>,
-    },
-    #[error("ServiceUnavailableError: {message}")]
-    ServiceUnavailableError { message: String },
-    #[error("InternalServerError: Internal server error - {message}")]
-    InternalServerError {
-        message: String,
-        error_id: Option<String>,
-    },
     #[error("PaymentRequiredError: {message}")]
     PaymentRequiredError { message: String },
-    #[error("TooManyRequestsError: Rate limit exceeded - {message}")]
-    TooManyRequestsError {
-        message: String,
-        retry_after_seconds: Option<u64>,
-        limit_type: Option<String>,
-    },
     #[error("RequestTimeoutError: {message}")]
     RequestTimeoutError {
         message: String,
         detail: Option<ObservabilityErrorDetail>,
     },
+    #[error("GoneError: {message}")]
+    GoneError { message: String },
     #[error("HTTP error {status}: {message}")]
     Http { status: u16, message: String },
     #[error("Network error: {0}")]
@@ -108,6 +110,94 @@ impl ApiError {
                     validation_error: None,
                 };
             }
+            429 => {
+                // Parse error body for TooManyRequestsError;
+                if let Some(body_str) = body {
+                    if let Ok(parsed) = serde_json::from_str::<serde_json::Value>(body_str) {
+                        return Self::TooManyRequestsError {
+                            message: parsed
+                                .get("message")
+                                .and_then(|v| v.as_str())
+                                .unwrap_or("Unknown error")
+                                .to_string(),
+                            retry_after_seconds: parsed
+                                .get("retryAfterSeconds")
+                                .and_then(|v| v.as_u64()),
+                            limit_type: parsed
+                                .get("limitType")
+                                .and_then(|v| v.as_str().map(|s| s.to_string())),
+                        };
+                    }
+                }
+                return Self::TooManyRequestsError {
+                    message: body.unwrap_or("Unknown error").to_string(),
+                    retry_after_seconds: None,
+                    limit_type: None,
+                };
+            }
+            500 => {
+                // Parse error body for InternalServerError;
+                if let Some(body_str) = body {
+                    if let Ok(parsed) = serde_json::from_str::<serde_json::Value>(body_str) {
+                        return Self::InternalServerError {
+                            message: parsed
+                                .get("message")
+                                .and_then(|v| v.as_str())
+                                .unwrap_or("Unknown error")
+                                .to_string(),
+                            error_id: parsed
+                                .get("errorId")
+                                .and_then(|v| v.as_str().map(|s| s.to_string())),
+                        };
+                    }
+                }
+                return Self::InternalServerError {
+                    message: body.unwrap_or("Unknown error").to_string(),
+                    error_id: None,
+                };
+            }
+            404 => {
+                // Parse error body for NotFoundError;
+                if let Some(body_str) = body {
+                    if let Ok(parsed) = serde_json::from_str::<serde_json::Value>(body_str) {
+                        return Self::NotFoundError {
+                            message: parsed
+                                .get("message")
+                                .and_then(|v| v.as_str())
+                                .unwrap_or("Unknown error")
+                                .to_string(),
+                            resource_id: parsed
+                                .get("resourceId")
+                                .and_then(|v| v.as_str().map(|s| s.to_string())),
+                            resource_type: parsed
+                                .get("resourceType")
+                                .and_then(|v| v.as_str().map(|s| s.to_string())),
+                        };
+                    }
+                }
+                return Self::NotFoundError {
+                    message: body.unwrap_or("Unknown error").to_string(),
+                    resource_id: None,
+                    resource_type: None,
+                };
+            }
+            503 => {
+                // Parse error body for ServiceUnavailableError;
+                if let Some(body_str) = body {
+                    if let Ok(parsed) = serde_json::from_str::<serde_json::Value>(body_str) {
+                        return Self::ServiceUnavailableError {
+                            message: parsed
+                                .get("message")
+                                .and_then(|v| v.as_str())
+                                .unwrap_or("Unknown error")
+                                .to_string(),
+                        };
+                    }
+                }
+                return Self::ServiceUnavailableError {
+                    message: body.unwrap_or("Unknown error").to_string(),
+                };
+            }
             409 => {
                 // Parse error body for ConflictError;
                 if let Some(body_str) = body {
@@ -154,29 +244,29 @@ impl ApiError {
                     details: None,
                 };
             }
-            404 => {
-                // Parse error body for NotFoundError;
+            403 => {
+                // Parse error body for ForbiddenError;
                 if let Some(body_str) = body {
                     if let Ok(parsed) = serde_json::from_str::<serde_json::Value>(body_str) {
-                        return Self::NotFoundError {
+                        return Self::ForbiddenError {
                             message: parsed
                                 .get("message")
                                 .and_then(|v| v.as_str())
                                 .unwrap_or("Unknown error")
                                 .to_string(),
-                            resource_id: parsed
-                                .get("resourceId")
+                            resource: parsed
+                                .get("resource")
                                 .and_then(|v| v.as_str().map(|s| s.to_string())),
-                            resource_type: parsed
-                                .get("resourceType")
+                            required_permission: parsed
+                                .get("requiredPermission")
                                 .and_then(|v| v.as_str().map(|s| s.to_string())),
                         };
                     }
                 }
-                return Self::NotFoundError {
+                return Self::ForbiddenError {
                     message: body.unwrap_or("Unknown error").to_string(),
-                    resource_id: None,
-                    resource_type: None,
+                    resource: None,
+                    required_permission: None,
                 };
             }
             401 => {
@@ -204,69 +294,6 @@ impl ApiError {
                     detail: None,
                 };
             }
-            403 => {
-                // Parse error body for ForbiddenError;
-                if let Some(body_str) = body {
-                    if let Ok(parsed) = serde_json::from_str::<serde_json::Value>(body_str) {
-                        return Self::ForbiddenError {
-                            message: parsed
-                                .get("message")
-                                .and_then(|v| v.as_str())
-                                .unwrap_or("Unknown error")
-                                .to_string(),
-                            resource: parsed
-                                .get("resource")
-                                .and_then(|v| v.as_str().map(|s| s.to_string())),
-                            required_permission: parsed
-                                .get("requiredPermission")
-                                .and_then(|v| v.as_str().map(|s| s.to_string())),
-                        };
-                    }
-                }
-                return Self::ForbiddenError {
-                    message: body.unwrap_or("Unknown error").to_string(),
-                    resource: None,
-                    required_permission: None,
-                };
-            }
-            503 => {
-                // Parse error body for ServiceUnavailableError;
-                if let Some(body_str) = body {
-                    if let Ok(parsed) = serde_json::from_str::<serde_json::Value>(body_str) {
-                        return Self::ServiceUnavailableError {
-                            message: parsed
-                                .get("message")
-                                .and_then(|v| v.as_str())
-                                .unwrap_or("Unknown error")
-                                .to_string(),
-                        };
-                    }
-                }
-                return Self::ServiceUnavailableError {
-                    message: body.unwrap_or("Unknown error").to_string(),
-                };
-            }
-            500 => {
-                // Parse error body for InternalServerError;
-                if let Some(body_str) = body {
-                    if let Ok(parsed) = serde_json::from_str::<serde_json::Value>(body_str) {
-                        return Self::InternalServerError {
-                            message: parsed
-                                .get("message")
-                                .and_then(|v| v.as_str())
-                                .unwrap_or("Unknown error")
-                                .to_string(),
-                            error_id: parsed
-                                .get("errorId")
-                                .and_then(|v| v.as_str().map(|s| s.to_string())),
-                        };
-                    }
-                }
-                return Self::InternalServerError {
-                    message: body.unwrap_or("Unknown error").to_string(),
-                    error_id: None,
-                };
-            }
             402 => {
                 // Parse error body for PaymentRequiredError;
                 if let Some(body_str) = body {
@@ -282,31 +309,6 @@ impl ApiError {
                 }
                 return Self::PaymentRequiredError {
                     message: body.unwrap_or("Unknown error").to_string(),
-                };
-            }
-            429 => {
-                // Parse error body for TooManyRequestsError;
-                if let Some(body_str) = body {
-                    if let Ok(parsed) = serde_json::from_str::<serde_json::Value>(body_str) {
-                        return Self::TooManyRequestsError {
-                            message: parsed
-                                .get("message")
-                                .and_then(|v| v.as_str())
-                                .unwrap_or("Unknown error")
-                                .to_string(),
-                            retry_after_seconds: parsed
-                                .get("retryAfterSeconds")
-                                .and_then(|v| v.as_u64()),
-                            limit_type: parsed
-                                .get("limitType")
-                                .and_then(|v| v.as_str().map(|s| s.to_string())),
-                        };
-                    }
-                }
-                return Self::TooManyRequestsError {
-                    message: body.unwrap_or("Unknown error").to_string(),
-                    retry_after_seconds: None,
-                    limit_type: None,
                 };
             }
             408 => {
@@ -328,6 +330,23 @@ impl ApiError {
                 return Self::RequestTimeoutError {
                     message: body.unwrap_or("Unknown error").to_string(),
                     detail: None,
+                };
+            }
+            410 => {
+                // Parse error body for GoneError;
+                if let Some(body_str) = body {
+                    if let Ok(parsed) = serde_json::from_str::<serde_json::Value>(body_str) {
+                        return Self::GoneError {
+                            message: parsed
+                                .get("message")
+                                .and_then(|v| v.as_str())
+                                .unwrap_or("Unknown error")
+                                .to_string(),
+                        };
+                    }
+                }
+                return Self::GoneError {
+                    message: body.unwrap_or("Unknown error").to_string(),
                 };
             }
             _ => Self::Http {

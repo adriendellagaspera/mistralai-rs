@@ -125,3 +125,52 @@ async fn binary_stream_round_trip() {
     assert_eq!(bytes, vec![0, 1, 2, 3]);
     assert!(request.await.unwrap().starts_with("GET /binary HTTP/1.1"));
 }
+
+#[tokio::test]
+async fn workflow_history_exposes_data_and_metadata() {
+    use mistralai_sdk::{Mistral, RequestOptions, StreamRunHistoryQueryRequest};
+
+    let body = concat!(
+        "event: history_event\nid: 42\ndata: {\"eventId\":42,\"eventType\":\"WORKFLOW_EXECUTION_STARTED\"}\n\n",
+        "event: error\ndata: {\"error\":\"stream_error\",\"reason\":\"test\"}\n\n"
+    );
+    let response = format!(
+        "HTTP/1.1 200 OK\r\nContent-Type: text/event-stream\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{}",
+        body.len(), body
+    );
+    let (base_url, wire_request) =
+        serve_once(Box::leak(response.into_bytes().into_boxed_slice())).await;
+    let sdk = Mistral::new(ClientConfig {
+        base_url,
+        ..Default::default()
+    })
+    .unwrap();
+    let request = StreamRunHistoryQueryRequest::builder()
+        .last_event_id("40")
+        .build()
+        .unwrap();
+    let stream = sdk
+        .workflows
+        .runs
+        .stream_run_history(
+            "run-id",
+            &request,
+            Some(RequestOptions::new().additional_header("Last-Event-ID", "41")),
+        )
+        .await
+        .unwrap();
+    let mut stream = Box::pin(stream.with_metadata());
+    let event = stream.next().await.unwrap().unwrap();
+    assert_eq!(event.metadata.event, "history_event");
+    assert_eq!(event.metadata.id.as_deref(), Some("42"));
+    assert_eq!(serde_json::to_value(event.data).unwrap()["eventId"], 42);
+    let error = stream.next().await.unwrap().unwrap();
+    assert_eq!(error.metadata.event, "error");
+    assert_eq!(serde_json::to_value(error.data).unwrap()["reason"], "test");
+    assert!(stream.next().await.is_none());
+    let wire_request = wire_request.await.unwrap().to_ascii_lowercase();
+    assert!(
+        wire_request.starts_with("get /v1/workflows/runs/run-id/history/stream?last_event_id=40 ")
+    );
+    assert!(wire_request.contains("last-event-id: 41"));
+}

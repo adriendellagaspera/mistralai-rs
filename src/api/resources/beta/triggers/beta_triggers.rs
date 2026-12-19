@@ -105,7 +105,9 @@ impl TriggersClient {
     ///                 handler: TriggerHandler::Workflows,
     ///                 owner_type: TriggersOwnerType::Workspace,
     ///                 title: "title".to_string(),
+    ///                 description: None,
     ///                 filters: None,
+    ///                 metadata: None,
     ///             },
     ///             None,
     ///         )
@@ -211,6 +213,103 @@ impl TriggersClient {
             .execute_request(
                 Method::DELETE,
                 &format!("v1/triggers/{}", trigger_id),
+                None,
+                None,
+                options,
+            )
+            .await
+    }
+
+    /// Activate a trigger, whether a user deactivated it or it was deactivated after repeated failures. Creator only.
+    ///
+    /// Its runs act as its creator, so only the creator restarts them.
+    /// A deactivated scheduled trigger is scheduled again from now: runs missed while it was deactivated don't run. An
+    /// active trigger is returned unchanged.
+    ///
+    /// # Arguments
+    ///
+    /// * `options` - Additional request options such as headers, timeout, etc.
+    ///
+    /// # Returns
+    ///
+    /// JSON response from the API
+    ///
+    /// # Examples
+    ///
+    /// ```no_run
+    /// use mistralai_sdk::prelude::*;
+    ///
+    /// #[tokio::main]
+    /// async fn main() {
+    ///     let config = ClientConfig {
+    ///         token: Some("<token>".to_string()),
+    ///         ..Default::default()
+    ///     };
+    ///     let client = Mistral::new(config).expect("Failed to build client");
+    ///     client
+    ///         .beta
+    ///         .triggers
+    ///         .activate(&"trigger_id".to_string(), None)
+    ///         .await;
+    /// }
+    /// ```
+    pub async fn activate(
+        &self,
+        trigger_id: &str,
+        options: Option<RequestOptions>,
+    ) -> Result<Trigger, ApiError> {
+        self.http_client
+            .execute_request(
+                Method::POST,
+                &format!("v1/triggers/{}/activate", trigger_id),
+                None,
+                None,
+                options,
+            )
+            .await
+    }
+
+    /// Deactivate a trigger: its events don't run its action, and its schedule doesn't run, until it is activated again.
+    ///
+    /// Any workspace member who sees the trigger may deactivate it. A trigger already deactivated is returned unchanged,
+    /// including one deactivated after repeated failures.
+    ///
+    /// # Arguments
+    ///
+    /// * `options` - Additional request options such as headers, timeout, etc.
+    ///
+    /// # Returns
+    ///
+    /// JSON response from the API
+    ///
+    /// # Examples
+    ///
+    /// ```no_run
+    /// use mistralai_sdk::prelude::*;
+    ///
+    /// #[tokio::main]
+    /// async fn main() {
+    ///     let config = ClientConfig {
+    ///         token: Some("<token>".to_string()),
+    ///         ..Default::default()
+    ///     };
+    ///     let client = Mistral::new(config).expect("Failed to build client");
+    ///     client
+    ///         .beta
+    ///         .triggers
+    ///         .deactivate(&"trigger_id".to_string(), None)
+    ///         .await;
+    /// }
+    /// ```
+    pub async fn deactivate(
+        &self,
+        trigger_id: &str,
+        options: Option<RequestOptions>,
+    ) -> Result<Trigger, ApiError> {
+        self.http_client
+            .execute_request(
+                Method::POST,
+                &format!("v1/triggers/{}/deactivate", trigger_id),
                 None,
                 None,
                 options,

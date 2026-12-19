@@ -14,6 +14,7 @@ pub enum BillingEventType {
     ApiManagedIndexStorageBytes,
     ApiManagedIndexWrittenBytes,
     ApiManagedIndexSearches,
+    ApiWorkflowExecutions,
     DeploymentTokens,
     GpuHour,
     ReservedInstance,
@@ -45,6 +46,7 @@ impl Serialize for BillingEventType {
                 serializer.serialize_str("api_managed_index_written_bytes")
             }
             Self::ApiManagedIndexSearches => serializer.serialize_str("api_managed_index_searches"),
+            Self::ApiWorkflowExecutions => serializer.serialize_str("api_workflow_executions"),
             Self::DeploymentTokens => serializer.serialize_str("deployment_tokens"),
             Self::GpuHour => serializer.serialize_str("gpu_hour"),
             Self::ReservedInstance => serializer.serialize_str("reserved_instance"),
@@ -73,6 +75,7 @@ impl<'de> Deserialize<'de> for BillingEventType {
             "api_managed_index_storage_bytes" => Ok(Self::ApiManagedIndexStorageBytes),
             "api_managed_index_written_bytes" => Ok(Self::ApiManagedIndexWrittenBytes),
             "api_managed_index_searches" => Ok(Self::ApiManagedIndexSearches),
+            "api_workflow_executions" => Ok(Self::ApiWorkflowExecutions),
             "deployment_tokens" => Ok(Self::DeploymentTokens),
             "gpu_hour" => Ok(Self::GpuHour),
             "reserved_instance" => Ok(Self::ReservedInstance),
@@ -100,6 +103,7 @@ impl fmt::Display for BillingEventType {
             Self::ApiManagedIndexStorageBytes => write!(f, "api_managed_index_storage_bytes"),
             Self::ApiManagedIndexWrittenBytes => write!(f, "api_managed_index_written_bytes"),
             Self::ApiManagedIndexSearches => write!(f, "api_managed_index_searches"),
+            Self::ApiWorkflowExecutions => write!(f, "api_workflow_executions"),
             Self::DeploymentTokens => write!(f, "deployment_tokens"),
             Self::GpuHour => write!(f, "gpu_hour"),
             Self::ReservedInstance => write!(f, "reserved_instance"),

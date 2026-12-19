@@ -34,7 +34,7 @@ Generation additionally requires Fern CLI 5.112.0 and PyYAML 6.0.3; all project-
 ## Gated invariants
 
 - [policy] `CLAUDE.md` MUST contain only `@AGENTS.md`, root agent instructions MUST fit the repository line budget, third-party actions MUST be SHA-pinned, and workflows MUST NOT use `pull_request_target`.
-- [generation] Fern 0.48.0 MUST deterministically account for all 288 pinned operations and reproduce committed `src/`.
+- [generation] Fern 0.48.0 MUST deterministically account for all pinned operations and reproduce committed `src/`.
 - [generation] Surface inventory, closure, source provenance and collisions MUST remain verified by the local policy compiler/verifier.
 - [lint] Generated Rust MUST pass Clippy correctness and suspicious gates.
 - [dependencies] Locked Rust dependencies MUST pass advisory, license, source and TLS policy; cargo-shear MUST not report unused direct dependencies.

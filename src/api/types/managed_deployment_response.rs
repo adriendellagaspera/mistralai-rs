@@ -21,6 +21,7 @@ pub struct ManagedDeploymentResponse {
     pub rollout_status: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub runtime_credential_id: Option<String>,
+    /// Deprecated: every managed deployment runs as a service account. 'service_account' when a runtime credential exists, null otherwise.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub runtime_principal_type: Option<PrincipalType>,
     #[serde(default)]

@@ -111,6 +111,27 @@ class SurfaceContractTests(unittest.TestCase):
         self.assertEqual(resolution["source_operation_count"], 2)
         self.assertEqual(resolution["published_operation_count"], 2)
 
+    def test_sse_data_representation_preserves_payload(self) -> None:
+        source = json.loads(json.dumps(SOURCE))
+        policy = json.loads(json.dumps(POLICY))
+        open_object = {"type": "object", "additionalProperties": True}
+        payload = {"anyOf": [{"$ref": "#/components/schemas/StreamError"}, open_object]}
+        content = {"text/event-stream": {"schema": {"type": "object", "properties": {
+            "event": {"type": "string"}, "id": {"type": "string"},
+            "retry": {"type": "integer"}, "data": payload,
+        }}}}
+        source["paths"]["/files"]["get"]["responses"]["200"]["content"] = content
+        policy["operations"]["operationId:files_list"]["representation"] = "native-sse-data"
+        output, resolution = compile_fern_input(source, policy)
+        schema = output["paths"]["/files"]["get"]["responses"]["200"]["content"]["text/event-stream"]["schema"]
+        self.assertEqual(schema, {"$ref": "#/components/schemas/WorkflowHistoryEventData"})
+        self.assertEqual(output["components"]["schemas"]["WorkflowHistoryEventData"], open_object)
+        self.assertEqual(content["text/event-stream"]["schema"]["type"], "object")
+        self.assertEqual(resolution["published_operation_count"], 2)
+        del content["text/event-stream"]["schema"]["properties"]["data"]
+        with self.assertRaisesRegex(ContractError, "expected SSE protocol envelope"):
+            compile_fern_input(source, policy)
+
     def test_verifies_fern_ir_without_parsing_rust(self) -> None:
         inventory = semantic_inventory(SOURCE, POLICY, IR)
         self.assertEqual(
