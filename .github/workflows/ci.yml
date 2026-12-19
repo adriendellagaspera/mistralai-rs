@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       run_fern_v1:
-        description: "Run the native Fern v1 generation diagnostic"
+        description: "Run the native Fern v1 local-generation diagnostic"
         required: false
         default: false
         type: boolean
@@ -75,8 +75,6 @@ jobs:
       - run: npm install --global fern-api@5.245.1 # zizmor: ignore[adhoc-packages]
       - run: python3 -m pip install --disable-pip-version-check PyYAML==6.0.3
       - name: Generate and compile both Fern v1 parameter styles
-        env:
-          FERN_TOKEN: ${{ secrets.FERN_TOKEN }}
         run: bash sdk-build/fern-v1/build.sh
       - name: Check repository tests against the native Fern v1 output
         run: |
