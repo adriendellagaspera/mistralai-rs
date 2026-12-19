@@ -1,44 +1,13 @@
-# Fern Rust SDK generator 1.x experiment
+# Fern Rust SDK generator v1 migration
 
-This isolated workspace tests the Rust SDK Config generator without changing the
-production Fern 0.48 `generators.yml` pipeline. Production SDK sources are still
-generated only by that pinned production pipeline; the v1 workspace is diagnostic.
+Draft native-generation evaluation against the current production source and policy (SDK 0.5.1, 356 HTTP operations, 358 public method paths). Production remains unchanged.
 
-The build regenerates the exact compatibility-filtered OpenAPI input used by
-production, then generates two Rust SDKs with Fern Rust generator 1.0.0 in Fern
-guest mode (remote execution, no account token):
+Pins: Fern CLI 5.245.1 (2026-12-09), Rust generator 1.0.0 (latest documented stable Rust release, 2026-10-19). See https://buildwithfern.com/learn/cli-api-reference/cli-reference/changelog and https://buildwithfern.com/learn/sdks/generators/rust/changelog.
 
-- `client.requestParameterStyle: wrapped`
-- `client.requestParameterStyle: inline`
+Run `bash sdk-build/fern-v1/build.sh` with the pinned CLI, PyYAML 6.0.3, Docker and Rust installed. Local file output does not require a Fern API token. The SDK Config CLI uses the on-prem generator image `fernenterprise/fern-rust-sdk:1.0.0`, which requires authorized registry access; the anonymous pull failed in run 49028436310. On 2026-12-19 the Docker Hub tag API returned HTTP 200 for `fernapi/fern-rust-sdk:0.48.0` and `0.53.3`, but HTTP 404 for `fernapi/fern-rust-sdk:1.0.0` and `fernenterprise/fern-rust-sdk:1.0.0`. Fern documents [Rust SDK Config generation](https://buildwithfern.com/learn/sdks/current/generators/rust/quickstart) as Enterprise and [local SDK Config generation](https://buildwithfern.com/learn/sdks/current/deep-dives/self-hosted) without a custom registry setting.
 
-For each mode, the script inventories public `*QueryRequest` declarations and
-public Rust function signatures **before** running `cargo check`. It then
-compares both inventories. This distinguishes type-name stability from changes
-to generated client method signatures. A compilation failure therefore does
-not prevent the second mode from being generated or the inventories from being
-compared.
+This is an external migration blocker, not a missing repository secret. Guest generation is a trial with [one SDK build per session](https://buildwithfern.com/learn/docs/getting-started/try-without-account#usage-limits), not a reliable two-variant CI path. No automatic fallback, Fern Replay, or generated-source patching. Keep the migration gate required until a supported and reproducible generation path is available.
 
-The `fern-v1-sdk-audit` CI artifact (7-day retention) contains the inventories,
-their diffs, Fern generation logs, Cargo diagnostics, schema resolution, and
-the exact OpenAPI input. Generated crate trees are not uploaded.
+Both wrapped and inline variants are generated, inventoried, checked for formatting, compiled, linted and tested without rewriting generated Rust. The wrapped candidate is additionally exercised against repository tests in a separate integration workspace. The migration PR requires generation-v1 to pass; a skipped diagnostic is not evidence.
 
-Run from the repository root:
-
-```sh
-npm install --global fern-api@5.226.1
-python3 -m pip install PyYAML==6.0.3
-bash sdk-build/fern-v1/build.sh
-```
-
-
-The v1 CI job is opt-in because Fern guest mode has a daily session quota. To run
-it, dispatch the **CI** workflow with the `run_fern_v1` input enabled. Ordinary
-pull-request CI validates the production generator and does not consume guest
-sessions.
-
-The v1 Rust generator currently flattens some nested resource groups, which can
-introduce numeric method-name suffixes. Production Fern 0.48 preserves those
-nested groups, so the v1-specific suffixes are not copied into the production
-naming policy.
-
-Generated files are temporary and are not production SDK sources.
+Historical patch scripts and their tests remain solely as records of prior experiments. They are not invoked by the generation path and must not be used to qualify or publish a candidate. Historical compatibility notes describe findings from the old source, not verified current behavior. See VALIDATION.md for the current gate.
