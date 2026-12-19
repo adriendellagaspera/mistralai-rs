@@ -4,6 +4,10 @@ pub use crate::prelude::*;
 #[serde(tag = "type")]
 #[non_exhaustive]
 pub enum TransferTargetDestination {
+    #[serde(rename = "amazon_connect")]
+    #[non_exhaustive]
+    AmazonConnect {},
+
     #[serde(rename = "phone")]
     #[non_exhaustive]
     Phone {
@@ -26,6 +30,10 @@ pub enum TransferTargetDestination {
 }
 
 impl TransferTargetDestination {
+    pub fn amazon_connect() -> Self {
+        Self::AmazonConnect {}
+    }
+
     pub fn phone(number: String) -> Self {
         Self::Phone { number }
     }

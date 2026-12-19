@@ -20,7 +20,8 @@ impl ServiceAccountsClient {
     /// admin (`organization_admin`) role instead.
     ///
     /// ``q`` narrows the list to accounts whose name or description contains it. ``order``
-    /// sorts by creation time (ascending by default).
+    /// sorts by creation time (ascending by default). ``kind`` narrows the list to one
+    /// kind of service account; omitted, every kind is returned.
     ///
     /// # Arguments
     ///
@@ -53,6 +54,7 @@ impl ServiceAccountsClient {
     ///                 include_deleted: None,
     ///                 q: None,
     ///                 order: None,
+    ///                 kind: None,
     ///             },
     ///             None,
     ///         )
@@ -74,6 +76,7 @@ impl ServiceAccountsClient {
                     .bool("include_deleted", request.include_deleted.clone())
                     .serialize("q", request.q.clone())
                     .serialize("order", request.order.clone())
+                    .serialize("kind", request.kind.clone())
                     .int("offset", request.offset.clone())
                     .int("limit", request.limit.clone())
                     .build(),
@@ -192,6 +195,7 @@ impl ServiceAccountsClient {
     /// Retrieve a service account.
     ///
     /// Requires the `see_all_workspace_service_accounts` or `read_workspace_service_account` permission.
+    /// Only the former returns the account's `role_ids`.
     ///
     /// # Arguments
     ///
@@ -285,6 +289,7 @@ impl ServiceAccountsClient {
 
     /// Update a service account.
     ///
+    /// `role_ids`, when set, becomes the account's full set of workspace roles.
     /// Requires the Workspace admin (`workspace_admin`) role.
     ///
     /// # Arguments
@@ -331,6 +336,53 @@ impl ServiceAccountsClient {
                 Method::PATCH,
                 &format!("v1/service-accounts/{}", service_account_id),
                 Some(serde_json::to_value(request).map_err(ApiError::Serialization)?),
+                None,
+                options,
+            )
+            .await
+    }
+
+    /// Resume a suspended service account so it can authenticate again.
+    ///
+    /// Requires the Workspace admin (`workspace_admin`) role.
+    ///
+    /// # Arguments
+    ///
+    /// * `options` - Additional request options such as headers, timeout, etc.
+    ///
+    /// # Returns
+    ///
+    /// JSON response from the API
+    ///
+    /// # Examples
+    ///
+    /// ```no_run
+    /// use mistralai_sdk::prelude::*;
+    ///
+    /// #[tokio::main]
+    /// async fn main() {
+    ///     let config = ClientConfig {
+    ///         token: Some("<token>".to_string()),
+    ///         ..Default::default()
+    ///     };
+    ///     let client = Mistral::new(config).expect("Failed to build client");
+    ///     client
+    ///         .beta
+    ///         .service_accounts
+    ///         .resume(&"service_account_id".to_string(), None)
+    ///         .await;
+    /// }
+    /// ```
+    pub async fn resume(
+        &self,
+        service_account_id: &str,
+        options: Option<RequestOptions>,
+    ) -> Result<ServiceAccount, ApiError> {
+        self.http_client
+            .execute_request(
+                Method::POST,
+                &format!("v1/service-accounts/{}/resume", service_account_id),
+                None,
                 None,
                 options,
             )
@@ -432,6 +484,53 @@ impl ServiceAccountsClient {
                 Method::PUT,
                 &format!("v1/service-accounts/{}/roles", service_account_id),
                 Some(serde_json::to_value(request).map_err(ApiError::Serialization)?),
+                None,
+                options,
+            )
+            .await
+    }
+
+    /// Suspend a service account so it can no longer authenticate, until it is resumed.
+    ///
+    /// Requires the Workspace admin (`workspace_admin`) role.
+    ///
+    /// # Arguments
+    ///
+    /// * `options` - Additional request options such as headers, timeout, etc.
+    ///
+    /// # Returns
+    ///
+    /// JSON response from the API
+    ///
+    /// # Examples
+    ///
+    /// ```no_run
+    /// use mistralai_sdk::prelude::*;
+    ///
+    /// #[tokio::main]
+    /// async fn main() {
+    ///     let config = ClientConfig {
+    ///         token: Some("<token>".to_string()),
+    ///         ..Default::default()
+    ///     };
+    ///     let client = Mistral::new(config).expect("Failed to build client");
+    ///     client
+    ///         .beta
+    ///         .service_accounts
+    ///         .suspend(&"service_account_id".to_string(), None)
+    ///         .await;
+    /// }
+    /// ```
+    pub async fn suspend(
+        &self,
+        service_account_id: &str,
+        options: Option<RequestOptions>,
+    ) -> Result<ServiceAccount, ApiError> {
+        self.http_client
+            .execute_request(
+                Method::POST,
+                &format!("v1/service-accounts/{}/suspend", service_account_id),
+                None,
                 None,
                 options,
             )

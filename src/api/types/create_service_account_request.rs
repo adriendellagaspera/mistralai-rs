@@ -4,9 +4,10 @@ pub use crate::prelude::*;
 pub struct CreateServiceAccountRequest {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
+    /// Workspace-unique, immutable slug: a lowercase letter followed by lowercase letters, digits, or hyphens, 2-63 characters total. The `agent-` prefix is reserved for agent service accounts, so new non-agent service accounts cannot use it.
     #[serde(default)]
     pub name: String,
-    /// Workspace role UUIDs to assign. Omitted or empty lists default to member, which grants no role permissions. Workspace-wide sharing may still grant access.
+    /// Workspace role UUIDs to assign; omit them to get member, which grants no role permissions.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub role_ids: Option<Vec<String>>,
     #[serde(default)]

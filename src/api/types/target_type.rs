@@ -62,6 +62,8 @@ pub enum TargetType {
     Schedule,
     ObservabilityDestination,
     WebhookEndpoint,
+    EveryUser,
+    EveryApiKey,
     /// This variant is used for forward compatibility.
     /// If the server sends a value not recognized by the current SDK version,
     /// it will be captured here with the raw string value.
@@ -129,6 +131,8 @@ impl Serialize for TargetType {
             Self::Schedule => serializer.serialize_str("SCHEDULE"),
             Self::ObservabilityDestination => serializer.serialize_str("OBSERVABILITY_DESTINATION"),
             Self::WebhookEndpoint => serializer.serialize_str("WEBHOOK_ENDPOINT"),
+            Self::EveryUser => serializer.serialize_str("every_user"),
+            Self::EveryApiKey => serializer.serialize_str("every_api_key"),
             Self::__Unknown(val) => serializer.serialize_str(val),
         }
     }
@@ -197,6 +201,8 @@ impl<'de> Deserialize<'de> for TargetType {
             "SCHEDULE" => Ok(Self::Schedule),
             "OBSERVABILITY_DESTINATION" => Ok(Self::ObservabilityDestination),
             "WEBHOOK_ENDPOINT" => Ok(Self::WebhookEndpoint),
+            "every_user" => Ok(Self::EveryUser),
+            "every_api_key" => Ok(Self::EveryApiKey),
             _ => Ok(Self::__Unknown(value)),
         }
     }
@@ -264,6 +270,8 @@ impl fmt::Display for TargetType {
             Self::Schedule => write!(f, "SCHEDULE"),
             Self::ObservabilityDestination => write!(f, "OBSERVABILITY_DESTINATION"),
             Self::WebhookEndpoint => write!(f, "WEBHOOK_ENDPOINT"),
+            Self::EveryUser => write!(f, "every_user"),
+            Self::EveryApiKey => write!(f, "every_api_key"),
             Self::__Unknown(val) => write!(f, "{}", val),
         }
     }

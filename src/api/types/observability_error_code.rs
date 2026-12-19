@@ -49,11 +49,14 @@ pub enum ObservabilityErrorCode {
     PipelineConfigAlreadyExists,
     DestinationNotFound,
     DestinationAlreadyExists,
+    WorkspaceNotFound,
     PipelineNotFound,
     PipelineAlreadyExists,
     ScorerNotFound,
     ScorerAlreadyExists,
+    ScorerInUse,
     ScorerConfigKindMismatch,
+    ScorerTemplateNotFound,
     EvaluationNameAlreadyExists,
     EvaluationRunNotInEvaluation,
     ComparisonWorkLimitExceeded,
@@ -151,13 +154,16 @@ impl Serialize for ObservabilityErrorCode {
             Self::DestinationAlreadyExists => {
                 serializer.serialize_str("DESTINATION_ALREADY_EXISTS")
             }
+            Self::WorkspaceNotFound => serializer.serialize_str("WORKSPACE_NOT_FOUND"),
             Self::PipelineNotFound => serializer.serialize_str("PIPELINE_NOT_FOUND"),
             Self::PipelineAlreadyExists => serializer.serialize_str("PIPELINE_ALREADY_EXISTS"),
             Self::ScorerNotFound => serializer.serialize_str("SCORER_NOT_FOUND"),
             Self::ScorerAlreadyExists => serializer.serialize_str("SCORER_ALREADY_EXISTS"),
+            Self::ScorerInUse => serializer.serialize_str("SCORER_IN_USE"),
             Self::ScorerConfigKindMismatch => {
                 serializer.serialize_str("SCORER_CONFIG_KIND_MISMATCH")
             }
+            Self::ScorerTemplateNotFound => serializer.serialize_str("SCORER_TEMPLATE_NOT_FOUND"),
             Self::EvaluationNameAlreadyExists => {
                 serializer.serialize_str("EVALUATION_NAME_ALREADY_EXISTS")
             }
@@ -238,11 +244,14 @@ impl<'de> Deserialize<'de> for ObservabilityErrorCode {
             "PIPELINE_CONFIG_ALREADY_EXISTS" => Ok(Self::PipelineConfigAlreadyExists),
             "DESTINATION_NOT_FOUND" => Ok(Self::DestinationNotFound),
             "DESTINATION_ALREADY_EXISTS" => Ok(Self::DestinationAlreadyExists),
+            "WORKSPACE_NOT_FOUND" => Ok(Self::WorkspaceNotFound),
             "PIPELINE_NOT_FOUND" => Ok(Self::PipelineNotFound),
             "PIPELINE_ALREADY_EXISTS" => Ok(Self::PipelineAlreadyExists),
             "SCORER_NOT_FOUND" => Ok(Self::ScorerNotFound),
             "SCORER_ALREADY_EXISTS" => Ok(Self::ScorerAlreadyExists),
+            "SCORER_IN_USE" => Ok(Self::ScorerInUse),
             "SCORER_CONFIG_KIND_MISMATCH" => Ok(Self::ScorerConfigKindMismatch),
+            "SCORER_TEMPLATE_NOT_FOUND" => Ok(Self::ScorerTemplateNotFound),
             "EVALUATION_NAME_ALREADY_EXISTS" => Ok(Self::EvaluationNameAlreadyExists),
             "EVALUATION_RUN_NOT_IN_EVALUATION" => Ok(Self::EvaluationRunNotInEvaluation),
             "COMPARISON_WORK_LIMIT_EXCEEDED" => Ok(Self::ComparisonWorkLimitExceeded),
@@ -320,11 +329,14 @@ impl fmt::Display for ObservabilityErrorCode {
             Self::PipelineConfigAlreadyExists => write!(f, "PIPELINE_CONFIG_ALREADY_EXISTS"),
             Self::DestinationNotFound => write!(f, "DESTINATION_NOT_FOUND"),
             Self::DestinationAlreadyExists => write!(f, "DESTINATION_ALREADY_EXISTS"),
+            Self::WorkspaceNotFound => write!(f, "WORKSPACE_NOT_FOUND"),
             Self::PipelineNotFound => write!(f, "PIPELINE_NOT_FOUND"),
             Self::PipelineAlreadyExists => write!(f, "PIPELINE_ALREADY_EXISTS"),
             Self::ScorerNotFound => write!(f, "SCORER_NOT_FOUND"),
             Self::ScorerAlreadyExists => write!(f, "SCORER_ALREADY_EXISTS"),
+            Self::ScorerInUse => write!(f, "SCORER_IN_USE"),
             Self::ScorerConfigKindMismatch => write!(f, "SCORER_CONFIG_KIND_MISMATCH"),
+            Self::ScorerTemplateNotFound => write!(f, "SCORER_TEMPLATE_NOT_FOUND"),
             Self::EvaluationNameAlreadyExists => write!(f, "EVALUATION_NAME_ALREADY_EXISTS"),
             Self::EvaluationRunNotInEvaluation => write!(f, "EVALUATION_RUN_NOT_IN_EVALUATION"),
             Self::ComparisonWorkLimitExceeded => write!(f, "COMPARISON_WORK_LIMIT_EXCEEDED"),

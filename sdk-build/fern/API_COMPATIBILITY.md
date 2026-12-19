@@ -15,14 +15,11 @@ This pre-1.0 migration intentionally replaces the former raw-bindings plus gener
 
 The cutover keeps explicit policy for chat JSON/SSE, FIM JSON/SSE, binary file download, speech JSON `audio_data`, and binary voice samples. Multipart+SSE audio transcription uses the narrow temporary patch tracked by fern-api/fern#17928.
 
-The machine-readable `inventory.json` is authoritative for 288/288 operation accounting, public surface identity, closure, provenance and collision checks.
+The machine-readable `inventory.json` is authoritative for complete operation accounting, public surface identity, closure, provenance and collision checks.
 
-## Candidate upstream catalog update
+## Previous upstream catalog update
 
-The pinned source grows from 347 to 356 HTTP operations (14 additions, five
-removals). These are proposed compatibility changes, not a claim that the
-candidate has generated successfully. The exact generated inventory and CI gate
-remain authoritative.
+The preceding source update grew from 347 to 356 HTTP operations (14 additions, five removals).
 
 Upstream removed these public methods; the Rust SDK cannot keep offering an
 endpoint that is no longer in the pinned source:
@@ -50,3 +47,33 @@ added schemas and 95 modified schemas. Their impact on generated request,
 response and public type contracts must be reviewed using the regenerated
 inventory and Rust diff. No removal or change is deemed compatible solely from
 an operation count.
+
+
+## Current upstream catalog update
+
+The pinned source grows from 356 to 376 HTTP operations (20 additions, no
+removals, 66 modified operations). All existing operation names are retained.
+The new methods cover administration and billing, scorer versions/templates,
+service account and trigger lifecycle, filtered document deletion, and workflow
+run history streaming.
+
+This pre-1.0 update includes upstream model changes:
+
+- `AdminLimitIn` replaces `scope`, `subject_id` and `group_kind` with
+  required `target` and makes `amount` non-nullable; exemptions now use
+  the dedicated endpoints. `AdminLimitOut` adds required `target` and `locked`.
+- `AdminHeldByOut` adds required `locked`, and organization member/user
+  responses add required `role_names`.
+- `ServiceAccount` adds required `kind`, `owner_id`, `owner_type` and
+  `suspended_at` (some values can be null).
+- `NumericScoreMetric` is removed upstream. `PriceData.price` now uses a
+  string rather than the previous number/string union. Enum expansions can affect
+  exhaustive matches, in particular transcription events, billing products,
+  target types, observability errors and webhook providers.
+
+The workflow history stream preserves each JSON data payload as an open object. Use
+`.with_metadata()` to retrieve event type, ID and retry metadata. Resume
+through the `last_event_id` query parameter or use
+`RequestOptions::additional_header("Last-Event-ID", ...)` for the
+header, which has precedence upstream. The Fern source annotation avoids
+colliding parameter names without changing either wire name.

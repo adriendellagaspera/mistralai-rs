@@ -21,6 +21,7 @@ impl PromptsClient {
     /// * `sort_direction_legacy` - Defaults to descending for timestamp fields and ascending for text fields.
     /// * `sort_by` - REST-friendly alias for sort.field. Supported values: created_at, last_modified_at, name, title.
     /// * `sort_direction` - REST-friendly alias for sort.direction. Supported values: asc, desc.
+    /// * `search` - Case-insensitive substring match against the prompt name, title, description and content. Blank values do not filter.
     /// * `options` - Additional request options such as headers, timeout, etc.
     ///
     /// # Returns
@@ -52,6 +53,7 @@ impl PromptsClient {
     ///                 sort_direction_legacy: None,
     ///                 sort_by: None,
     ///                 sort_direction: None,
+    ///                 search: None,
     ///             },
     ///             None,
     ///         )
@@ -77,6 +79,7 @@ impl PromptsClient {
                     .serialize("sort.direction", request.sort_direction_legacy.clone())
                     .string("sort_by", request.sort_by.clone())
                     .string("sort_direction", request.sort_direction.clone())
+                    .string("search", request.search.clone())
                     .build(),
                 options,
             )

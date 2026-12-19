@@ -15,10 +15,40 @@ impl UsersClient2 {
 
     /// List Organization members and pending invitations.
     ///
+    /// **Collecting the full list.** Call the endpoint once, then pass the `next_cursor` of each response
+    /// as `cursor` on the next request until `next_cursor` is `null`. Keep the same `page_size` and
+    /// `include_inactive` on every request.
+    ///
+    /// **Guarantees with a cursor.**
+    /// - Members are ordered by their membership ID, invitations by their invitation ID. Both IDs are
+    /// unique and never change, so the order is the same on every request.
+    /// - Each membership and each pending invitation is returned at most once, even if members are
+    /// added, removed or deactivated while you page.
+    /// - A member or invitation removed, deactivated, accepted or cancelled before the walk reaches it
+    /// is not returned.
+    /// - A member removed and added back during the walk gets a new membership, so it can appear again
+    /// under the same `uuid`. Key your export on `uuid` and ignore repeats.
+    /// - A member or invitation created during the collection is returned if you reach the end of the
+    /// list after it was created.
+    /// - `total` is not computed (`null`), so it cannot change between pages.
+    /// - Each page holds up to `page_size` members and up to `page_size` invitations. Once one list is
+    /// exhausted, later pages return it empty while the other continues.
+    /// - A page can contain fewer than `page_size` members without being the last one: only a `null`
+    /// `next_cursor` marks the end.
+    ///
+    /// **Offset pagination is deprecated.** `page` still works, together with `page_size`, and still
+    /// returns `total`, but it will be removed in a future version. Page windows shift when the
+    /// organization changes between requests, so use the cursor to read a complete list. The
+    /// `next_cursor` of an offset response continues from that page without gaps, so you can switch to
+    /// the cursor at any point.
+    ///
+    /// An invalid `cursor` returns a 400.
+    ///
     /// # Arguments
     ///
-    /// * `page` - Page number to return.
+    /// * `page` - Deprecated: use `cursor` instead. Page number to return. Page windows shift when members change between requests, so a full list read with `page` can miss or repeat rows.
     /// * `page_size` - Maximum number of results per page.
+    /// * `cursor` - Continuation token from the `next_cursor` of a previous response. When set, the deprecated `page` is ignored and the response has no `total`. Prefer it over `page` to read a full, consistent list.
     /// * `email` - Email address to filter users and invitations.
     /// * `include_inactive` - Also return deactivated and blocked members.
     /// * `options` - Additional request options such as headers, timeout, etc.
@@ -68,6 +98,7 @@ impl UsersClient2 {
                 QueryBuilder::new()
                     .int("page", request.page.clone())
                     .int("page_size", request.page_size.clone())
+                    .serialize("cursor", request.cursor.clone())
                     .serialize("email", request.email.clone())
                     .bool("include_inactive", request.include_inactive.clone())
                     .build(),
@@ -265,6 +296,64 @@ impl UsersClient2 {
                 Method::DELETE,
                 &format!("v1/admin/users-invite/{}", invite_uuid),
                 None,
+                None,
+                options,
+            )
+            .await
+    }
+
+    /// Create one Organization member and return it.
+    ///
+    /// # Arguments
+    ///
+    /// * `options` - Additional request options such as headers, timeout, etc.
+    ///
+    /// # Returns
+    ///
+    /// JSON response from the API
+    ///
+    /// # Examples
+    ///
+    /// ```no_run
+    /// use mistralai_sdk::prelude::*;
+    ///
+    /// #[tokio::main]
+    /// async fn main() {
+    ///     let config = ClientConfig {
+    ///         token: Some("<token>".to_string()),
+    ///         ..Default::default()
+    ///     };
+    ///     let client = Mistral::new(config).expect("Failed to build client");
+    ///     client
+    ///         .beta
+    ///         .admin
+    ///         .users
+    ///         .create_single(
+    ///             &AdminUserCreateIn {
+    ///                 email: "alice.martin@example.com".to_string(),
+    ///                 first_name: "Alice".to_string(),
+    ///                 last_name: "Martin".to_string(),
+    ///                 role: None,
+    ///                 role_name: None,
+    ///                 role_names: None,
+    ///                 roles: None,
+    ///                 subscription_types: None,
+    ///             },
+    ///             None,
+    ///         )
+    ///         .await;
+    /// }
+    /// ```
+    pub async fn create_single(
+        &self,
+        request: &AdminUserCreateIn,
+        options: Option<RequestOptions>,
+    ) -> Result<AdminUserOut, ApiError> {
+        self.http_client
+            .execute_request(
+                Method::POST,
+                "v1/admin/users/single",
+                Some(serde_json::to_value(request).map_err(ApiError::Serialization)?),
                 None,
                 options,
             )

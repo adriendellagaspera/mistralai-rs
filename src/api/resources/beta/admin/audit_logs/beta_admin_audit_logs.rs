@@ -15,6 +15,11 @@ impl AuditLogsClient {
 
     /// List audit log entries for the Organization.
     ///
+    /// **Deprecated.** Use `GET /v2/admin/audit-logs`, which pages with a cursor. Paging this route with
+    /// `before` or `after` skips or repeats entries that share a creation time.
+    ///
+    /// Answers 500 with error code 16003 when the query exceeds its time limit; narrow the filters and retry.
+    ///
     /// # Arguments
     ///
     /// * `actor_type` - Actor types to include in the audit log results.

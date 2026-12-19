@@ -19,6 +19,10 @@ pub enum TranscriptionStreamEventsData {
         usage: UsageInfo,
     },
 
+    #[serde(rename = "transcription.flush_done")]
+    #[non_exhaustive]
+    TranscriptionFlushDone {},
+
     #[serde(rename = "transcription.language")]
     #[non_exhaustive]
     TranscriptionLanguage {
@@ -99,6 +103,10 @@ impl TranscriptionStreamEventsData {
             text,
             usage,
         }
+    }
+
+    pub fn transcription_flush_done() -> Self {
+        Self::TranscriptionFlushDone {}
     }
 
     pub fn transcription_language(audio_language: String) -> Self {

@@ -27,6 +27,9 @@ pub struct BetaPromptsListQueryRequest {
     /// REST-friendly alias for sort.direction. Supported values: asc, desc.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub sort_direction: Option<String>,
+    /// Case-insensitive substring match against the prompt name, title, description and content. Blank values do not filter.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub search: Option<String>,
 }
 
 impl BetaPromptsListQueryRequest {
@@ -46,6 +49,7 @@ pub struct BetaPromptsListQueryRequestBuilder {
     sort_direction_legacy: Option<ListSortDirection>,
     sort_by: Option<String>,
     sort_direction: Option<String>,
+    search: Option<String>,
 }
 
 impl BetaPromptsListQueryRequestBuilder {
@@ -89,6 +93,11 @@ impl BetaPromptsListQueryRequestBuilder {
         self
     }
 
+    pub fn search(mut self, value: impl Into<String>) -> Self {
+        self.search = Some(value.into());
+        self
+    }
+
     /// Consumes the builder and constructs a [`BetaPromptsListQueryRequest`].
     /// This method will fail if any of the following fields are not set:
     /// - [`fields`](BetaPromptsListQueryRequestBuilder::fields)
@@ -104,6 +113,7 @@ impl BetaPromptsListQueryRequestBuilder {
             sort_direction_legacy: self.sort_direction_legacy,
             sort_by: self.sort_by,
             sort_direction: self.sort_direction,
+            search: self.search,
         })
     }
 }

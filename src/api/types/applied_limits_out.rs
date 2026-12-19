@@ -4,7 +4,7 @@ pub use crate::prelude::*;
 pub struct AppliedLimitsOut {
     /// The limits that hold the user, with the user's own usage: their own limits (or exemption), else their groups' allowances for each member, else the default every user gets, window by window.
     #[serde(default)]
-    pub limits: Vec<AdminLimitOut>,
+    pub limits: Vec<AdminAppliedLimitOut>,
 }
 
 impl AppliedLimitsOut {
@@ -16,11 +16,11 @@ impl AppliedLimitsOut {
 #[derive(Clone, PartialEq, Default, Debug)]
 #[non_exhaustive]
 pub struct AppliedLimitsOutBuilder {
-    limits: Option<Vec<AdminLimitOut>>,
+    limits: Option<Vec<AdminAppliedLimitOut>>,
 }
 
 impl AppliedLimitsOutBuilder {
-    pub fn limits(mut self, value: Vec<AdminLimitOut>) -> Self {
+    pub fn limits(mut self, value: Vec<AdminAppliedLimitOut>) -> Self {
         self.limits = Some(value);
         self
     }

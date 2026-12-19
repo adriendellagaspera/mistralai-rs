@@ -1,9 +1,12 @@
 pub use crate::prelude::*;
 
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 pub struct CreateTrigger {
     /// Action to execute when the trigger fires
     pub action: CreateTriggerAction,
+    /// What this trigger is for. Surrounding whitespace is trimmed; a blank value is stored as null.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
     /// ID of the event source that fires this trigger
     #[serde(default)]
     pub event_source_id: String,
@@ -12,6 +15,9 @@ pub struct CreateTrigger {
     pub filters: Option<String>,
     /// workflows, agents, or spaces
     pub handler: TriggerHandler,
+    /// Optional key-value metadata for this trigger, at most 16 KiB as JSON.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub metadata: Option<HashMap<String, JsonValue>>,
     pub owner_type: TriggersOwnerType,
     /// Human-readable title of the trigger
     #[serde(default)]
@@ -28,9 +34,11 @@ impl CreateTrigger {
 #[non_exhaustive]
 pub struct CreateTriggerBuilder {
     action: Option<CreateTriggerAction>,
+    description: Option<String>,
     event_source_id: Option<String>,
     filters: Option<String>,
     handler: Option<TriggerHandler>,
+    metadata: Option<HashMap<String, JsonValue>>,
     owner_type: Option<TriggersOwnerType>,
     title: Option<String>,
 }
@@ -38,6 +46,11 @@ pub struct CreateTriggerBuilder {
 impl CreateTriggerBuilder {
     pub fn action(mut self, value: CreateTriggerAction) -> Self {
         self.action = Some(value);
+        self
+    }
+
+    pub fn description(mut self, value: impl Into<String>) -> Self {
+        self.description = Some(value.into());
         self
     }
 
@@ -53,6 +66,11 @@ impl CreateTriggerBuilder {
 
     pub fn handler(mut self, value: TriggerHandler) -> Self {
         self.handler = Some(value);
+        self
+    }
+
+    pub fn metadata(mut self, value: HashMap<String, JsonValue>) -> Self {
+        self.metadata = Some(value);
         self
     }
 
@@ -78,6 +96,7 @@ impl CreateTriggerBuilder {
             action: self
                 .action
                 .ok_or_else(|| BuildError::missing_field("action"))?,
+            description: self.description,
             event_source_id: self
                 .event_source_id
                 .ok_or_else(|| BuildError::missing_field("event_source_id"))?,
@@ -85,6 +104,7 @@ impl CreateTriggerBuilder {
             handler: self
                 .handler
                 .ok_or_else(|| BuildError::missing_field("handler"))?,
+            metadata: self.metadata,
             owner_type: self
                 .owner_type
                 .ok_or_else(|| BuildError::missing_field("owner_type"))?,

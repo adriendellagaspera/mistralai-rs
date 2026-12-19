@@ -7,6 +7,8 @@ pub struct AudioTtsConfig {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub model: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
+    pub phoneme_hints: Option<HashMap<String, Option<Vec<IpaPhoneme>>>>,
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub voice_id: Option<String>,
 }
 
@@ -21,6 +23,7 @@ impl AudioTtsConfig {
 pub struct AudioTtsConfigBuilder {
     expressiveness: Option<f64>,
     model: Option<String>,
+    phoneme_hints: Option<HashMap<String, Option<Vec<IpaPhoneme>>>>,
     voice_id: Option<String>,
 }
 
@@ -35,6 +38,11 @@ impl AudioTtsConfigBuilder {
         self
     }
 
+    pub fn phoneme_hints(mut self, value: HashMap<String, Option<Vec<IpaPhoneme>>>) -> Self {
+        self.phoneme_hints = Some(value);
+        self
+    }
+
     pub fn voice_id(mut self, value: impl Into<String>) -> Self {
         self.voice_id = Some(value.into());
         self
@@ -45,6 +53,7 @@ impl AudioTtsConfigBuilder {
         Ok(AudioTtsConfig {
             expressiveness: self.expressiveness,
             model: self.model,
+            phoneme_hints: self.phoneme_hints,
             voice_id: self.voice_id,
         })
     }

@@ -106,7 +106,7 @@ impl RunsClient {
         &self,
         run_id: &str,
         options: Option<RequestOptions>,
-    ) -> Result<EvaluationRunV2Response, ApiError> {
+    ) -> Result<EvaluationRunV2WithRefsResponse, ApiError> {
         self.http_client
             .execute_request(
                 Method::GET,

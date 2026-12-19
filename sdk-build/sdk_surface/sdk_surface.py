@@ -390,6 +390,45 @@ def compile_fern_input(
             operation = path_item[method]
             operation["x-fern-sdk-group-name"] = list(item.resource)
             operation["x-fern-sdk-method-name"] = item.method_name
+            if item.representation == "native-sse-data":
+                # Fern deserializes each SSE data frame, and exposes protocol
+                # metadata separately through SseStream::with_metadata().
+                content = operation.get("responses", {}).get("200", {}).get("content", {})
+                sse = content.get("text/event-stream", {})
+                schema = sse.get("schema", {})
+                props = schema.get("properties", {})
+                if (
+                    schema.get("type") != "object"
+                    or set(props) != {"event", "id", "retry", "data"}
+                    or not isinstance(props["data"], dict)
+                ):
+                    raise ContractError(
+                        f"{item.source.identity}: expected SSE protocol envelope"
+                    )
+                # This endpoint's data union includes an unrestricted object.
+                # A typed untagged StreamError branch with defaulted fields can
+                # otherwise swallow arbitrary history objects during decoding.
+                # Keep the complete JSON object; the SSE event name distinguishes
+                # history, error and completion frames.
+                payload = props["data"]
+                branches = payload.get("anyOf", [])
+                open_object = {"type": "object", "additionalProperties": True}
+                if (
+                    len(branches) != 2
+                    or open_object not in branches
+                    or {"$ref": "#/components/schemas/StreamError"} not in branches
+                ):
+                    raise ContractError(
+                        f"{item.source.identity}: expected open object or StreamError SSE payload"
+                    )
+                # Name the map so the Rust generator imports the alias rather
+                # than emitting an unqualified HashMap in the client.
+                schemas = output.setdefault("components", {}).setdefault("schemas", {})
+                name = "WorkflowHistoryEventData"
+                if name in schemas:
+                    raise ContractError(f"{item.source.identity}: SSE payload name collision")
+                schemas[name] = open_object
+                sse["schema"] = {"$ref": f"#/components/schemas/{name}"}
             if item.streaming is not None:
                 streaming = item.streaming
                 operation["x-fern-streaming"] = {

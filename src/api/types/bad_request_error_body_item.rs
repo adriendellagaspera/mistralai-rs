@@ -53,6 +53,19 @@ pub enum BadRequestErrorBodyItem {
         top_k: i64,
     },
 
+    #[serde(rename = "value_out_of_range")]
+    #[non_exhaustive]
+    ValueOutOfRange {
+        max: ValueOutOfRangeResponseMax,
+        min: ValueOutOfRangeResponseMin,
+        #[serde(default)]
+        name: String,
+    },
+
+    #[serde(rename = "zero_embedding")]
+    #[non_exhaustive]
+    ZeroEmbedding {},
+
     /// Catch-all variant for unrecognized discriminant values.
     /// If the server sends a discriminant not recognized by the current SDK
     /// version, the raw payload is captured here so callers can still inspect it.
@@ -94,6 +107,18 @@ impl BadRequestErrorBodyItem {
 
     pub fn top_k_too_large(limit: i64, top_k: i64) -> Self {
         Self::TopKTooLarge { limit, top_k }
+    }
+
+    pub fn value_out_of_range(
+        max: ValueOutOfRangeResponseMax,
+        min: ValueOutOfRangeResponseMin,
+        name: String,
+    ) -> Self {
+        Self::ValueOutOfRange { max, min, name }
+    }
+
+    pub fn zero_embedding() -> Self {
+        Self::ZeroEmbedding {}
     }
 
     pub fn unknown(value: serde_json::Value) -> Self {

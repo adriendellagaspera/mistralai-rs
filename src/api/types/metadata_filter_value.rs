@@ -8,6 +8,8 @@ pub enum MetadataFilterValue {
     String(String),
 
     Boolean(bool),
+
+    MetadataFilterValueThreeItemList(Vec<MetadataFilterValueThreeItem>),
 }
 
 impl MetadataFilterValue {
@@ -21,6 +23,10 @@ impl MetadataFilterValue {
 
     pub fn is_boolean(&self) -> bool {
         matches!(self, Self::Boolean(_))
+    }
+
+    pub fn is_metadata_filter_value_three_item_list(&self) -> bool {
+        matches!(self, Self::MetadataFilterValueThreeItemList(_))
     }
 
     pub fn as_double(&self) -> Option<&f64> {
@@ -64,14 +70,22 @@ impl MetadataFilterValue {
             _ => None,
         }
     }
-}
 
-impl fmt::Display for MetadataFilterValue {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+    pub fn as_metadata_filter_value_three_item_list(
+        &self,
+    ) -> Option<&Vec<MetadataFilterValueThreeItem>> {
         match self {
-            Self::Double(value) => write!(f, "{}", value),
-            Self::String(value) => write!(f, "{}", value),
-            Self::Boolean(value) => write!(f, "{}", value),
+            Self::MetadataFilterValueThreeItemList(value) => Some(value),
+            _ => None,
+        }
+    }
+
+    pub fn into_metadata_filter_value_three_item_list(
+        self,
+    ) -> Option<Vec<MetadataFilterValueThreeItem>> {
+        match self {
+            Self::MetadataFilterValueThreeItemList(value) => Some(value),
+            _ => None,
         }
     }
 }

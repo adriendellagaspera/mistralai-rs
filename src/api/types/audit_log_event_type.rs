@@ -36,6 +36,7 @@ pub enum AuditLogEventType {
     OrganizationSeatAutoAssignEnable,
     OrganizationSeatAutoAssignDisable,
     OrganizationKindUpdate,
+    OrganizationMemberRoleSelfGrant,
     OrganizationSsoSeatAutoAssignEnable,
     OrganizationSsoSeatAutoAssignDisable,
     WorkspaceCreate,
@@ -45,6 +46,7 @@ pub enum AuditLogEventType {
     WorkspaceMemberAdd,
     WorkspaceMemberRemove,
     WorkspaceMemberRoleUpdate,
+    WorkspaceMemberRoleSelfGrant,
     UserGroupCreate,
     UserGroupUpdate,
     UserGroupDelete,
@@ -110,6 +112,8 @@ pub enum AuditLogEventType {
     ServiceAccountCreate,
     ServiceAccountUpdate,
     ServiceAccountDelete,
+    ServiceAccountSuspend,
+    ServiceAccountResume,
     ServiceAccountClientSecretCreate,
     ServiceAccountClientSecretDelete,
     ServiceAccountRolesSet,
@@ -370,6 +374,9 @@ impl Serialize for AuditLogEventType {
                 serializer.serialize_str("organization.seat_auto_assign.disable")
             }
             Self::OrganizationKindUpdate => serializer.serialize_str("organization.kind.update"),
+            Self::OrganizationMemberRoleSelfGrant => {
+                serializer.serialize_str("organization.member.role.self_grant")
+            }
             Self::OrganizationSsoSeatAutoAssignEnable => {
                 serializer.serialize_str("organization.sso_seat_auto_assign.enable")
             }
@@ -384,6 +391,9 @@ impl Serialize for AuditLogEventType {
             Self::WorkspaceMemberRemove => serializer.serialize_str("workspace.member.remove"),
             Self::WorkspaceMemberRoleUpdate => {
                 serializer.serialize_str("workspace.member.role.update")
+            }
+            Self::WorkspaceMemberRoleSelfGrant => {
+                serializer.serialize_str("workspace.member.role.self_grant")
             }
             Self::UserGroupCreate => serializer.serialize_str("user_group.create"),
             Self::UserGroupUpdate => serializer.serialize_str("user_group.update"),
@@ -528,6 +538,8 @@ impl Serialize for AuditLogEventType {
             Self::ServiceAccountCreate => serializer.serialize_str("service_account.create"),
             Self::ServiceAccountUpdate => serializer.serialize_str("service_account.update"),
             Self::ServiceAccountDelete => serializer.serialize_str("service_account.delete"),
+            Self::ServiceAccountSuspend => serializer.serialize_str("service_account.suspend"),
+            Self::ServiceAccountResume => serializer.serialize_str("service_account.resume"),
             Self::ServiceAccountClientSecretCreate => {
                 serializer.serialize_str("service_account.client_secret.create")
             }
@@ -958,6 +970,7 @@ impl<'de> Deserialize<'de> for AuditLogEventType {
             "organization.seat_auto_assign.enable" => Ok(Self::OrganizationSeatAutoAssignEnable),
             "organization.seat_auto_assign.disable" => Ok(Self::OrganizationSeatAutoAssignDisable),
             "organization.kind.update" => Ok(Self::OrganizationKindUpdate),
+            "organization.member.role.self_grant" => Ok(Self::OrganizationMemberRoleSelfGrant),
             "organization.sso_seat_auto_assign.enable" => {
                 Ok(Self::OrganizationSsoSeatAutoAssignEnable)
             }
@@ -971,6 +984,7 @@ impl<'de> Deserialize<'de> for AuditLogEventType {
             "workspace.member.add" => Ok(Self::WorkspaceMemberAdd),
             "workspace.member.remove" => Ok(Self::WorkspaceMemberRemove),
             "workspace.member.role.update" => Ok(Self::WorkspaceMemberRoleUpdate),
+            "workspace.member.role.self_grant" => Ok(Self::WorkspaceMemberRoleSelfGrant),
             "user_group.create" => Ok(Self::UserGroupCreate),
             "user_group.update" => Ok(Self::UserGroupUpdate),
             "user_group.delete" => Ok(Self::UserGroupDelete),
@@ -1054,6 +1068,8 @@ impl<'de> Deserialize<'de> for AuditLogEventType {
             "service_account.create" => Ok(Self::ServiceAccountCreate),
             "service_account.update" => Ok(Self::ServiceAccountUpdate),
             "service_account.delete" => Ok(Self::ServiceAccountDelete),
+            "service_account.suspend" => Ok(Self::ServiceAccountSuspend),
+            "service_account.resume" => Ok(Self::ServiceAccountResume),
             "service_account.client_secret.create" => Ok(Self::ServiceAccountClientSecretCreate),
             "service_account.client_secret.delete" => Ok(Self::ServiceAccountClientSecretDelete),
             "service_account.roles.set" => Ok(Self::ServiceAccountRolesSet),
@@ -1346,6 +1362,9 @@ impl fmt::Display for AuditLogEventType {
                 write!(f, "organization.seat_auto_assign.disable")
             }
             Self::OrganizationKindUpdate => write!(f, "organization.kind.update"),
+            Self::OrganizationMemberRoleSelfGrant => {
+                write!(f, "organization.member.role.self_grant")
+            }
             Self::OrganizationSsoSeatAutoAssignEnable => {
                 write!(f, "organization.sso_seat_auto_assign.enable")
             }
@@ -1359,6 +1378,7 @@ impl fmt::Display for AuditLogEventType {
             Self::WorkspaceMemberAdd => write!(f, "workspace.member.add"),
             Self::WorkspaceMemberRemove => write!(f, "workspace.member.remove"),
             Self::WorkspaceMemberRoleUpdate => write!(f, "workspace.member.role.update"),
+            Self::WorkspaceMemberRoleSelfGrant => write!(f, "workspace.member.role.self_grant"),
             Self::UserGroupCreate => write!(f, "user_group.create"),
             Self::UserGroupUpdate => write!(f, "user_group.update"),
             Self::UserGroupDelete => write!(f, "user_group.delete"),
@@ -1450,6 +1470,8 @@ impl fmt::Display for AuditLogEventType {
             Self::ServiceAccountCreate => write!(f, "service_account.create"),
             Self::ServiceAccountUpdate => write!(f, "service_account.update"),
             Self::ServiceAccountDelete => write!(f, "service_account.delete"),
+            Self::ServiceAccountSuspend => write!(f, "service_account.suspend"),
+            Self::ServiceAccountResume => write!(f, "service_account.resume"),
             Self::ServiceAccountClientSecretCreate => {
                 write!(f, "service_account.client_secret.create")
             }

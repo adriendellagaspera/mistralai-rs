@@ -2,19 +2,25 @@ pub use crate::prelude::*;
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 #[serde(untagged)]
-pub enum PriceDataPrice {
+pub enum SystemParamFilterValueThreeItem {
     Double(f64),
 
     String(String),
+
+    Boolean(bool),
 }
 
-impl PriceDataPrice {
+impl SystemParamFilterValueThreeItem {
     pub fn is_double(&self) -> bool {
         matches!(self, Self::Double(_))
     }
 
     pub fn is_string(&self) -> bool {
         matches!(self, Self::String(_))
+    }
+
+    pub fn is_boolean(&self) -> bool {
+        matches!(self, Self::Boolean(_))
     }
 
     pub fn as_double(&self) -> Option<&f64> {
@@ -44,13 +50,28 @@ impl PriceDataPrice {
             _ => None,
         }
     }
+
+    pub fn as_boolean(&self) -> Option<&bool> {
+        match self {
+            Self::Boolean(value) => Some(value),
+            _ => None,
+        }
+    }
+
+    pub fn into_boolean(self) -> Option<bool> {
+        match self {
+            Self::Boolean(value) => Some(value),
+            _ => None,
+        }
+    }
 }
 
-impl fmt::Display for PriceDataPrice {
+impl fmt::Display for SystemParamFilterValueThreeItem {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
             Self::Double(value) => write!(f, "{}", value),
             Self::String(value) => write!(f, "{}", value),
+            Self::Boolean(value) => write!(f, "{}", value),
         }
     }
 }

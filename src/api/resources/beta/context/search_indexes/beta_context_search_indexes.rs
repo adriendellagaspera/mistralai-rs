@@ -443,6 +443,69 @@ impl SearchIndexesClient {
             .await
     }
 
+    /// Deletes every document with at least one chunk matching `filter`, in `document_id` order, up to 1000 documents per request. The filter takes the same form as a search filter. While `has_more` is true, send the request again to delete the next documents.
+    ///
+    /// # Arguments
+    ///
+    /// * `options` - Additional request options such as headers, timeout, etc.
+    ///
+    /// # Returns
+    ///
+    /// JSON response from the API
+    ///
+    /// # Examples
+    ///
+    /// ```no_run
+    /// use mistralai_sdk::prelude::*;
+    ///
+    /// #[tokio::main]
+    /// async fn main() {
+    ///     let config = ClientConfig {
+    ///         token: Some("<token>".to_string()),
+    ///         ..Default::default()
+    ///     };
+    ///     let client = Mistral::new(config).expect("Failed to build client");
+    ///     client
+    ///         .beta
+    ///         .context
+    ///         .search_indexes
+    ///         .delete_documents_by_filter(
+    ///             &"index_name".to_string(),
+    ///             &DeleteDocumentsByFilterRequest {
+    ///                 filter: DeleteDocumentsByFilterRequestFilter::And {
+    ///                     data: And {
+    ///                         matches: vec![AndMatchesItem::Equal {
+    ///                             data: Equal {
+    ///                                 field: "field".to_string(),
+    ///                                 value: EqualValue::Boolean(true),
+    ///                             },
+    ///                         }],
+    ///                         ..Default::default()
+    ///                     },
+    ///                 },
+    ///             },
+    ///             None,
+    ///         )
+    ///         .await;
+    /// }
+    /// ```
+    pub async fn delete_documents_by_filter(
+        &self,
+        index_name: &str,
+        request: &DeleteDocumentsByFilterRequest,
+        options: Option<RequestOptions>,
+    ) -> Result<DeleteDocumentsByFilterResponse, ApiError> {
+        self.http_client
+            .execute_request(
+                Method::POST,
+                &format!("v1/context/search-indexes/{}/documents/delete", index_name),
+                Some(serde_json::to_value(request).map_err(ApiError::Serialization)?),
+                None,
+                options,
+            )
+            .await
+    }
+
     /// Sets the given document fields on every chunk of the document, leaving its content, embeddings and other fields as they are. Only fields the index's `document_fields` declare can be set; any other field fails the request with 422, and nothing is written. Ingesting the document again replaces all its chunks, so it drops the values set here unless it carries them.
     ///
     /// # Arguments

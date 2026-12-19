@@ -100,7 +100,7 @@ impl ApiKeysClient {
     ///         .create(
     ///             &AdminCreateAPIKeyIn {
     ///                 user_id: "user_id".to_string(),
-    ///                 workspace_uuid: "workspace_uuid".to_string(),
+    ///                 workspace_uuid: "3f8a2c1e-5b7d-4e9f-a1c3-6d2b8e4f0a7c".to_string(),
     ///                 expiration: None,
     ///                 name: None,
     ///             },

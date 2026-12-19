@@ -257,8 +257,10 @@ def main() -> int:
                     in {
                         "stream_deployment_logs",
                         "stream_workflow_execution_logs",
+                        "stream_run_history",
                     }
                     and wire == "Last-Event-ID"
+                    and parameter.get("in") == "header"
                 ):
                     parameter["x-fern-parameter-name"] = (
                         "last_event_id_header"

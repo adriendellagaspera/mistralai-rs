@@ -96,6 +96,9 @@
     "audio_api_v1_transcriptions_post_stream": [
       "audio.transcriptions.stream"
     ],
+    "audio_v1_sessions_close": [
+      "audio.sessions.close"
+    ],
     "audio_v2_voices_list": [
       "audio.voices.search"
     ],
@@ -286,7 +289,7 @@
       "beta.service_accounts.delete"
     ],
     "delete_session_v1_audio_sessions__session_id__delete": [
-      "audio.sessions.close"
+      "audio.sessions.delete"
     ],
     "delete_trigger_v1_triggers__trigger_id__delete": [
       "beta.triggers.delete"
@@ -858,6 +861,9 @@
     ],
     "update_deployment_v1_workflows_deployments__name__patch": [
       "workflows.deployments.update_deployment"
+    ],
+    "update_document_v1_context_search_indexes__index_name__documents__document_id__patch": [
+      "beta.context.search_indexes.update_document"
     ],
     "update_index_v1_context_search_indexes__index_name__put": [
       "beta.context.search_indexes.update"

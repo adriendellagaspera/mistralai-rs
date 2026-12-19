@@ -8,6 +8,7 @@ pub enum ScoreOperator {
     Lt,
     Lte,
     Eq,
+    In,
     /// This variant is used for forward compatibility.
     /// If the server sends a value not recognized by the current SDK version,
     /// it will be captured here with the raw string value.
@@ -21,6 +22,7 @@ impl Serialize for ScoreOperator {
             Self::Lt => serializer.serialize_str("lt"),
             Self::Lte => serializer.serialize_str("lte"),
             Self::Eq => serializer.serialize_str("eq"),
+            Self::In => serializer.serialize_str("in"),
             Self::__Unknown(val) => serializer.serialize_str(val),
         }
     }
@@ -35,6 +37,7 @@ impl<'de> Deserialize<'de> for ScoreOperator {
             "lt" => Ok(Self::Lt),
             "lte" => Ok(Self::Lte),
             "eq" => Ok(Self::Eq),
+            "in" => Ok(Self::In),
             _ => Ok(Self::__Unknown(value)),
         }
     }
@@ -48,6 +51,7 @@ impl fmt::Display for ScoreOperator {
             Self::Lt => write!(f, "lt"),
             Self::Lte => write!(f, "lte"),
             Self::Eq => write!(f, "eq"),
+            Self::In => write!(f, "in"),
             Self::__Unknown(val) => write!(f, "{}", val),
         }
     }

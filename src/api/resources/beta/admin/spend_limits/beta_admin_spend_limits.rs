@@ -15,6 +15,8 @@ impl SpendLimitsClient {
 
     /// Get the organization's monthly cap on what it is billed beyond its included usage, with this month's usage.
     ///
+    /// Deprecated: use `/v1/admin/spending-cap`, which this path will stop serving on 2027-03-31.
+    ///
     /// The spending limits on all usage (organization, workspace, user group, user, API key) are at
     /// `/v1/admin/spending-limits`.
     ///
@@ -48,6 +50,8 @@ impl SpendLimitsClient {
     }
 
     /// Set or remove the organization's monthly cap on what it is billed beyond its included usage.
+    ///
+    /// Deprecated: use `/v1/admin/spending-cap`, which this path will stop serving on 2027-03-31.
     ///
     /// The spending limits on all usage (organization, workspace, user group, user, API key) are at
     /// `/v1/admin/spending-limits`.

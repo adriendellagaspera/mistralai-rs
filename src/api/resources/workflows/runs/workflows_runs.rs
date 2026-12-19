@@ -1,5 +1,5 @@
 use crate::api::*;
-use crate::{ApiError, ClientConfig, HttpClient, QueryBuilder, RequestOptions};
+use crate::{ApiError, ClientConfig, HttpClient, QueryBuilder, RequestOptions, SseStream};
 use reqwest::Method;
 
 pub struct RunsClient2 {
@@ -198,6 +198,63 @@ impl RunsClient2 {
                     .bool("decode_payloads", request.decode_payloads.clone())
                     .build(),
                 options,
+            )
+            .await
+    }
+
+    /// Stream Run History
+    ///
+    /// # Arguments
+    ///
+    /// * `last_event_id` - Resume after this Temporal event ID (exclusive) for the same run.
+    /// * `options` - Additional request options such as headers, timeout, etc.
+    ///
+    /// # Returns
+    ///
+    /// Server-Sent Events stream (use futures::StreamExt to iterate)
+    ///
+    /// # Examples
+    ///
+    /// ```no_run
+    /// use mistralai_sdk::prelude::*;
+    ///
+    /// #[tokio::main]
+    /// async fn main() {
+    ///     let config = ClientConfig {
+    ///         token: Some("<token>".to_string()),
+    ///         ..Default::default()
+    ///     };
+    ///     let client = Mistral::new(config).expect("Failed to build client");
+    ///     client
+    ///         .workflows
+    ///         .runs
+    ///         .stream_run_history(
+    ///             &"run_id".to_string(),
+    ///             &StreamRunHistoryQueryRequest {
+    ///                 ..Default::default()
+    ///             },
+    ///             Some(RequestOptions::new()),
+    ///         )
+    ///         .await;
+    /// }
+    /// ```
+    pub async fn stream_run_history(
+        &self,
+        run_id: &str,
+        request: &StreamRunHistoryQueryRequest,
+        options: Option<RequestOptions>,
+    ) -> Result<SseStream<WorkflowHistoryEventData>, ApiError> {
+        self.http_client
+            .execute_sse_request(
+                Method::GET,
+                &format!("v1/workflows/runs/{}/history/stream", run_id),
+                None,
+                QueryBuilder::new()
+                    .bool("decode_payloads", request.decode_payloads.clone())
+                    .serialize("last_event_id", request.last_event_id.clone())
+                    .build(),
+                options,
+                None,
             )
             .await
     }

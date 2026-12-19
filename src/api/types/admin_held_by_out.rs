@@ -8,6 +8,9 @@ pub struct AdminHeldByOut {
     /// The limit that holds the user or key instead.
     #[serde(default)]
     pub limit_id: String,
+    /// Whether Mistral set the limit: it can't be changed or deleted through this API.
+    #[serde(default)]
+    pub locked: bool,
     /// `user`, `api_key` or `user_group`.
     pub scope: LimitScope,
     /// What it counts for the user or key in its window, in its currency.
@@ -28,6 +31,7 @@ impl AdminHeldByOut {
 pub struct AdminHeldByOutBuilder {
     amount: Option<i64>,
     limit_id: Option<String>,
+    locked: Option<bool>,
     scope: Option<LimitScope>,
     used: Option<f64>,
 }
@@ -40,6 +44,11 @@ impl AdminHeldByOutBuilder {
 
     pub fn limit_id(mut self, value: impl Into<String>) -> Self {
         self.limit_id = Some(value.into());
+        self
+    }
+
+    pub fn locked(mut self, value: bool) -> Self {
+        self.locked = Some(value);
         self
     }
 
@@ -56,6 +65,7 @@ impl AdminHeldByOutBuilder {
     /// Consumes the builder and constructs a [`AdminHeldByOut`].
     /// This method will fail if any of the following fields are not set:
     /// - [`limit_id`](AdminHeldByOutBuilder::limit_id)
+    /// - [`locked`](AdminHeldByOutBuilder::locked)
     /// - [`scope`](AdminHeldByOutBuilder::scope)
     pub fn build(self) -> Result<AdminHeldByOut, BuildError> {
         Ok(AdminHeldByOut {
@@ -63,6 +73,9 @@ impl AdminHeldByOutBuilder {
             limit_id: self
                 .limit_id
                 .ok_or_else(|| BuildError::missing_field("limit_id"))?,
+            locked: self
+                .locked
+                .ok_or_else(|| BuildError::missing_field("locked"))?,
             scope: self
                 .scope
                 .ok_or_else(|| BuildError::missing_field("scope"))?,

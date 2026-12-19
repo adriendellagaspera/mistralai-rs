@@ -11,6 +11,8 @@ pub struct BetaServiceAccountsListQueryRequest {
     pub q: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub order: Option<SortOrder>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub kind: Option<ServiceAccountKind>,
     #[serde(default)]
     pub offset: i64,
     #[serde(default)]
@@ -30,6 +32,7 @@ pub struct BetaServiceAccountsListQueryRequestBuilder {
     include_deleted: Option<bool>,
     q: Option<String>,
     order: Option<SortOrder>,
+    kind: Option<ServiceAccountKind>,
     offset: Option<i64>,
     limit: Option<i64>,
 }
@@ -55,6 +58,11 @@ impl BetaServiceAccountsListQueryRequestBuilder {
         self
     }
 
+    pub fn kind(mut self, value: ServiceAccountKind) -> Self {
+        self.kind = Some(value);
+        self
+    }
+
     pub fn offset(mut self, value: i64) -> Self {
         self.offset = Some(value);
         self
@@ -75,6 +83,7 @@ impl BetaServiceAccountsListQueryRequestBuilder {
             include_deleted: self.include_deleted,
             q: self.q,
             order: self.order,
+            kind: self.kind,
             offset: self
                 .offset
                 .ok_or_else(|| BuildError::missing_field("offset"))?,

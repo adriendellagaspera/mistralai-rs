@@ -20,6 +20,9 @@ pub struct BudgetDetail {
     #[serde(default)]
     #[serde(with = "crate::core::number_serializers")]
     pub usage_percentage: f64,
+    /// The budget's windows: its billing period (`month`), then, on the Vibe budget for a user whose plan applies them, their own windows inside it (`week`, `5h`).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub windows: Option<Vec<BudgetWindow>>,
 }
 
 impl BudgetDetail {
@@ -36,6 +39,7 @@ pub struct BudgetDetailBuilder {
     payg_enabled: Option<bool>,
     reset_at: Option<DateTime<FixedOffset>>,
     usage_percentage: Option<f64>,
+    windows: Option<Vec<BudgetWindow>>,
 }
 
 impl BudgetDetailBuilder {
@@ -64,6 +68,11 @@ impl BudgetDetailBuilder {
         self
     }
 
+    pub fn windows(mut self, value: Vec<BudgetWindow>) -> Self {
+        self.windows = Some(value);
+        self
+    }
+
     /// Consumes the builder and constructs a [`BudgetDetail`].
     /// This method will fail if any of the following fields are not set:
     /// - [`initial_budget`](BudgetDetailBuilder::initial_budget)
@@ -82,6 +91,7 @@ impl BudgetDetailBuilder {
             usage_percentage: self
                 .usage_percentage
                 .ok_or_else(|| BuildError::missing_field("usage_percentage"))?,
+            windows: self.windows,
         })
     }
 }

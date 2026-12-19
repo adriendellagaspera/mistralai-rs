@@ -1,8 +1,8 @@
 # Mistral upstream synchronization
 
-**Human review required** | **Generation: FAILED / INCOMPLETE**
+**Human review required** | **Generation: MATERIALIZED / CI PENDING**
 
-> Automated candidate only. CI verifies technical consistency; a separate
+> Regenerated candidate. CI verifies technical consistency; a separate
 > GitHub PR approval is required to accept API and compatibility changes.
 
 ## Summary
@@ -22,7 +22,9 @@
 - [ ] Require regenerated Rust sources and a green CI `gate` check.
 - [ ] Approve this PR in GitHub after the final push (never via a lockfile flag).
 
-**Generation attempt:** FAILURE; the source update is not validated as a Rust SDK.
+**Generation attempt:** the pinned public Fern generator has materialized the Rust sources and semantic inventory (376/376 operations, 378 public method paths, no exclusions). Official SDK surface and parity evidence were regenerated and checked against the exact pinned revisions. The final candidate requires the complete CI gate and human compatibility review.
+
+The 20 new operations have explicit names in `policy.yaml`. The workflow history SSE method preserves open JSON data and exposes protocol metadata through Fern's native stream API. See `sdk-build/fern/API_COMPATIBILITY.md` for model changes and resume behavior.
 
 ## OpenAPI surface changes
 

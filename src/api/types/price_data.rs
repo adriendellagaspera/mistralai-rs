@@ -1,6 +1,6 @@
 pub use crate::prelude::*;
 
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 pub struct PriceData {
     /// API zone this price applies to.
     pub api_zone: ApiZone,
@@ -14,7 +14,8 @@ pub struct PriceData {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub event_type: Option<BillingEventType>,
     /// Unit price for the billing metric.
-    pub price: PriceDataPrice,
+    #[serde(default)]
+    pub price: String,
     /// Service tier this price applies to.
     pub service_tier: ServiceTier,
 }
@@ -32,7 +33,7 @@ pub struct PriceDataBuilder {
     billing_group: Option<String>,
     billing_metric: Option<String>,
     event_type: Option<BillingEventType>,
-    price: Option<PriceDataPrice>,
+    price: Option<String>,
     service_tier: Option<ServiceTier>,
 }
 
@@ -57,8 +58,8 @@ impl PriceDataBuilder {
         self
     }
 
-    pub fn price(mut self, value: PriceDataPrice) -> Self {
-        self.price = Some(value);
+    pub fn price(mut self, value: impl Into<String>) -> Self {
+        self.price = Some(value.into());
         self
     }
 

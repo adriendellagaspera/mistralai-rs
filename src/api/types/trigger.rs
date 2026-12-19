@@ -1,21 +1,33 @@
 pub use crate::prelude::*;
 
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 pub struct Trigger {
     pub action: TriggerAction,
     #[serde(default)]
     pub creator_id: String,
     #[serde(default)]
     pub customer_id: String,
+    /// When the trigger was deactivated. Null while it is active
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub deactivated_at: Option<DateTime<FixedOffset>>,
+    /// What this trigger is for. Null when not set
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
     pub event_source: Webhook,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub filters: Option<String>,
     pub handler: TriggerHandler,
     #[serde(default)]
     pub id: String,
+    /// Optional key-value metadata for this trigger, at most 16 KiB as JSON.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub metadata: Option<HashMap<String, JsonValue>>,
     #[serde(default)]
     pub organization_id: String,
     pub owner_type: TriggersOwnerType,
+    /// A deactivated trigger's events and scheduled runs don't run its action
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub state: Option<TriggerState>,
     #[serde(default)]
     pub title: String,
     #[serde(default)]
@@ -34,12 +46,16 @@ pub struct TriggerBuilder {
     action: Option<TriggerAction>,
     creator_id: Option<String>,
     customer_id: Option<String>,
+    deactivated_at: Option<DateTime<FixedOffset>>,
+    description: Option<String>,
     event_source: Option<Webhook>,
     filters: Option<String>,
     handler: Option<TriggerHandler>,
     id: Option<String>,
+    metadata: Option<HashMap<String, JsonValue>>,
     organization_id: Option<String>,
     owner_type: Option<TriggersOwnerType>,
+    state: Option<TriggerState>,
     title: Option<String>,
     workspace_id: Option<String>,
 }
@@ -57,6 +73,16 @@ impl TriggerBuilder {
 
     pub fn customer_id(mut self, value: impl Into<String>) -> Self {
         self.customer_id = Some(value.into());
+        self
+    }
+
+    pub fn deactivated_at(mut self, value: DateTime<FixedOffset>) -> Self {
+        self.deactivated_at = Some(value);
+        self
+    }
+
+    pub fn description(mut self, value: impl Into<String>) -> Self {
+        self.description = Some(value.into());
         self
     }
 
@@ -80,6 +106,11 @@ impl TriggerBuilder {
         self
     }
 
+    pub fn metadata(mut self, value: HashMap<String, JsonValue>) -> Self {
+        self.metadata = Some(value);
+        self
+    }
+
     pub fn organization_id(mut self, value: impl Into<String>) -> Self {
         self.organization_id = Some(value.into());
         self
@@ -87,6 +118,11 @@ impl TriggerBuilder {
 
     pub fn owner_type(mut self, value: TriggersOwnerType) -> Self {
         self.owner_type = Some(value);
+        self
+    }
+
+    pub fn state(mut self, value: TriggerState) -> Self {
+        self.state = Some(value);
         self
     }
 
@@ -123,6 +159,8 @@ impl TriggerBuilder {
             customer_id: self
                 .customer_id
                 .ok_or_else(|| BuildError::missing_field("customer_id"))?,
+            deactivated_at: self.deactivated_at,
+            description: self.description,
             event_source: self
                 .event_source
                 .ok_or_else(|| BuildError::missing_field("event_source"))?,
@@ -131,12 +169,14 @@ impl TriggerBuilder {
                 .handler
                 .ok_or_else(|| BuildError::missing_field("handler"))?,
             id: self.id.ok_or_else(|| BuildError::missing_field("id"))?,
+            metadata: self.metadata,
             organization_id: self
                 .organization_id
                 .ok_or_else(|| BuildError::missing_field("organization_id"))?,
             owner_type: self
                 .owner_type
                 .ok_or_else(|| BuildError::missing_field("owner_type"))?,
+            state: self.state,
             title: self
                 .title
                 .ok_or_else(|| BuildError::missing_field("title"))?,

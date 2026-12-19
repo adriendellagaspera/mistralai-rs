@@ -1094,6 +1094,69 @@ operations:
     resource: ["beta", "admin", "workspaces"]
     method: "list_users"
 
+  # Reviewed names for the pinned 376-operation catalog.
+  'operationId:activate_trigger_v1_triggers__trigger_id__activate_post':
+    resource: ["beta", "triggers"]
+    method: "activate"
+  'operationId:admin_create_spending_limit_exemption':
+    resource: ["beta", "admin", "billing"]
+    method: "create_spending_limit_exemption"
+  'operationId:admin_delete_spending_limit_exemption':
+    resource: ["beta", "admin", "billing"]
+    method: "delete_spending_limit_exemption"
+  'operationId:admin_get_spending_cap':
+    resource: ["beta", "admin", "billing"]
+    method: "get_spending_cap"
+  'operationId:admin_get_spending_limit_exemption':
+    resource: ["beta", "admin", "billing"]
+    method: "get_spending_limit_exemption"
+  'operationId:admin_get_spending_limit_spend':
+    resource: ["beta", "admin", "billing"]
+    method: "get_spending_limit_spend"
+  'operationId:admin_list_seat_budgets':
+    resource: ["beta", "admin", "billing"]
+    method: "list_seat_budgets"
+  'operationId:admin_list_spending_limit_exemptions':
+    resource: ["beta", "admin", "billing"]
+    method: "list_spending_limit_exemptions"
+  'operationId:admin_update_spending_cap':
+    resource: ["beta", "admin", "billing"]
+    method: "update_spending_cap"
+  'operationId:billing_api_public_get_my_spending_limits':
+    resource: ["beta", "billing"]
+    method: "get_my_spending_limits"
+  'operationId:deactivate_trigger_v1_triggers__trigger_id__deactivate_post':
+    resource: ["beta", "triggers"]
+    method: "deactivate"
+  'operationId:delete_documents_by_filter_v1_context_search_indexes__index_name__documents_delete_post':
+    resource: ["beta", "context", "search_indexes"]
+    method: "delete_documents_by_filter"
+  'operationId:delete_scorer_v1_observability_scorers__scorer_slug__delete':
+    resource: ["beta", "observability", "evaluations", "scorers"]
+    method: "delete"
+  'operationId:get_scorer_template_v1_observability_scorer_templates__slug__get':
+    resource: ["beta", "observability", "evaluations", "scorers"]
+    method: "get_template"
+  'operationId:get_scorer_version_v1_observability_scorers__scorer_slug__versions__version__get':
+    resource: ["beta", "observability", "evaluations", "scorers"]
+    method: "get_version"
+  'operationId:list_scorer_templates_v1_observability_scorer_templates_get':
+    resource: ["beta", "observability", "evaluations", "scorers"]
+    method: "list_templates"
+  'operationId:resume_service_account_v1_service_accounts__service_account_id__resume_post':
+    resource: ["beta", "service_accounts"]
+    method: "resume"
+  'operationId:stream_run_history':
+    resource: ["workflows", "runs"]
+    method: "stream_run_history"
+    representation: native-sse-data
+  'operationId:suspend_service_account_v1_service_accounts__service_account_id__suspend_post':
+    resource: ["beta", "service_accounts"]
+    method: "suspend"
+  'operationId:users_api_admin_users_create_user':
+    resource: ["beta", "admin", "users"]
+    method: "create_single"
+
 types:
   '#/components/schemas/Judge/properties/output':
     name: JudgeOutputConfig
