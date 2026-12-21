@@ -40,17 +40,17 @@ impl TranscriptionsClient {
     ///         .transcriptions
     ///         .complete(
     ///             &CompleteRequest {
+    ///                 file: b"test file content".to_vec(),
     ///                 context_bias: None,
     ///                 diarize: None,
-    ///                 file: None,
-    ///                 file_id: None,
-    ///                 file_url: None,
-    ///                 language: None,
     ///                 model: "model".to_string(),
     ///                 speaker_references: None,
     ///                 stream: None,
     ///                 temperature: None,
     ///                 timestamp_granularities: None,
+    ///                 file_id: None,
+    ///                 file_url: None,
+    ///                 language: None,
     ///             },
     ///             None,
     ///         )
@@ -100,17 +100,17 @@ impl TranscriptionsClient {
     ///         .transcriptions
     ///         .stream(
     ///             &StreamRequest {
+    ///                 file: b"test file content".to_vec(),
     ///                 context_bias: None,
     ///                 diarize: None,
-    ///                 file: None,
-    ///                 file_id: None,
-    ///                 file_url: None,
-    ///                 language: None,
     ///                 model: "model".to_string(),
     ///                 speaker_references: None,
     ///                 stream: None,
     ///                 temperature: None,
     ///                 timestamp_granularities: None,
+    ///                 file_id: None,
+    ///                 file_url: None,
+    ///                 language: None,
     ///             },
     ///             None,
     ///         )

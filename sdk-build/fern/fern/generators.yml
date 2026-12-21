@@ -1,6 +1,9 @@
 api:
   specs:
     - openapi: ./openapi.json
+      overlays: ./devx.overlay.yml
+      settings:
+        inline-all-of-schemas: true
 
 default-group: rust-sdk
 

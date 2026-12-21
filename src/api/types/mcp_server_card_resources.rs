@@ -3,30 +3,30 @@ pub use crate::prelude::*;
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 #[serde(untagged)]
 pub enum McpServerCardResources {
-    McpServerCardResourcesZero(McpServerCardResourcesZero),
+    McpDynamicResources(McpDynamicResources),
 
     McpResourceList(Vec<McpResource>),
 }
 
 impl McpServerCardResources {
-    pub fn is_mcp_server_card_resources_zero(&self) -> bool {
-        matches!(self, Self::McpServerCardResourcesZero(_))
+    pub fn is_mcp_dynamic_resources(&self) -> bool {
+        matches!(self, Self::McpDynamicResources(_))
     }
 
     pub fn is_mcp_resource_list(&self) -> bool {
         matches!(self, Self::McpResourceList(_))
     }
 
-    pub fn as_mcp_server_card_resources_zero(&self) -> Option<&McpServerCardResourcesZero> {
+    pub fn as_mcp_dynamic_resources(&self) -> Option<&McpDynamicResources> {
         match self {
-            Self::McpServerCardResourcesZero(value) => Some(value),
+            Self::McpDynamicResources(value) => Some(value),
             _ => None,
         }
     }
 
-    pub fn into_mcp_server_card_resources_zero(self) -> Option<McpServerCardResourcesZero> {
+    pub fn into_mcp_dynamic_resources(self) -> Option<McpDynamicResources> {
         match self {
-            Self::McpServerCardResourcesZero(value) => Some(value),
+            Self::McpDynamicResources(value) => Some(value),
             _ => None,
         }
     }

@@ -2,8 +2,14 @@ pub use crate::prelude::*;
 
 #[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq)]
 pub struct EmbeddingResponse {
-    #[serde(flatten)]
-    pub response_base_fields: ResponseBase,
+    #[serde(default)]
+    pub id: String,
+    #[serde(default)]
+    pub model: String,
+    #[serde(default)]
+    pub object: String,
+    #[serde(default)]
+    pub usage: UsageInfo,
     #[serde(default)]
     pub data: Vec<EmbeddingResponseData>,
 }
@@ -17,13 +23,31 @@ impl EmbeddingResponse {
 #[derive(Clone, PartialEq, Default, Debug)]
 #[non_exhaustive]
 pub struct EmbeddingResponseBuilder {
-    response_base_fields: Option<ResponseBase>,
+    id: Option<String>,
+    model: Option<String>,
+    object: Option<String>,
+    usage: Option<UsageInfo>,
     data: Option<Vec<EmbeddingResponseData>>,
 }
 
 impl EmbeddingResponseBuilder {
-    pub fn response_base_fields(mut self, value: ResponseBase) -> Self {
-        self.response_base_fields = Some(value);
+    pub fn id(mut self, value: impl Into<String>) -> Self {
+        self.id = Some(value.into());
+        self
+    }
+
+    pub fn model(mut self, value: impl Into<String>) -> Self {
+        self.model = Some(value.into());
+        self
+    }
+
+    pub fn object(mut self, value: impl Into<String>) -> Self {
+        self.object = Some(value.into());
+        self
+    }
+
+    pub fn usage(mut self, value: UsageInfo) -> Self {
+        self.usage = Some(value);
         self
     }
 
@@ -34,13 +58,23 @@ impl EmbeddingResponseBuilder {
 
     /// Consumes the builder and constructs a [`EmbeddingResponse`].
     /// This method will fail if any of the following fields are not set:
-    /// - [`response_base_fields`](EmbeddingResponseBuilder::response_base_fields)
+    /// - [`id`](EmbeddingResponseBuilder::id)
+    /// - [`model`](EmbeddingResponseBuilder::model)
+    /// - [`object`](EmbeddingResponseBuilder::object)
+    /// - [`usage`](EmbeddingResponseBuilder::usage)
     /// - [`data`](EmbeddingResponseBuilder::data)
     pub fn build(self) -> Result<EmbeddingResponse, BuildError> {
         Ok(EmbeddingResponse {
-            response_base_fields: self
-                .response_base_fields
-                .ok_or_else(|| BuildError::missing_field("response_base_fields"))?,
+            id: self.id.ok_or_else(|| BuildError::missing_field("id"))?,
+            model: self
+                .model
+                .ok_or_else(|| BuildError::missing_field("model"))?,
+            object: self
+                .object
+                .ok_or_else(|| BuildError::missing_field("object"))?,
+            usage: self
+                .usage
+                .ok_or_else(|| BuildError::missing_field("usage"))?,
             data: self.data.ok_or_else(|| BuildError::missing_field("data"))?,
         })
     }

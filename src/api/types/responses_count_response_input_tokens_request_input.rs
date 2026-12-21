@@ -5,9 +5,7 @@ pub use crate::prelude::*;
 pub enum CountResponseInputTokensRequestInput {
     String(String),
 
-    CountResponseInputTokensRequestInputOneItemList(
-        Vec<CountResponseInputTokensRequestInputOneItem>,
-    ),
+    TokenCountInputItemList(Vec<TokenCountInputItem>),
 }
 
 impl CountResponseInputTokensRequestInput {
@@ -15,11 +13,8 @@ impl CountResponseInputTokensRequestInput {
         matches!(self, Self::String(_))
     }
 
-    pub fn is_count_response_input_tokens_request_input_one_item_list(&self) -> bool {
-        matches!(
-            self,
-            Self::CountResponseInputTokensRequestInputOneItemList(_)
-        )
+    pub fn is_token_count_input_item_list(&self) -> bool {
+        matches!(self, Self::TokenCountInputItemList(_))
     }
 
     pub fn as_string(&self) -> Option<&str> {
@@ -36,20 +31,16 @@ impl CountResponseInputTokensRequestInput {
         }
     }
 
-    pub fn as_count_response_input_tokens_request_input_one_item_list(
-        &self,
-    ) -> Option<&Vec<CountResponseInputTokensRequestInputOneItem>> {
+    pub fn as_token_count_input_item_list(&self) -> Option<&Vec<TokenCountInputItem>> {
         match self {
-            Self::CountResponseInputTokensRequestInputOneItemList(value) => Some(value),
+            Self::TokenCountInputItemList(value) => Some(value),
             _ => None,
         }
     }
 
-    pub fn into_count_response_input_tokens_request_input_one_item_list(
-        self,
-    ) -> Option<Vec<CountResponseInputTokensRequestInputOneItem>> {
+    pub fn into_token_count_input_item_list(self) -> Option<Vec<TokenCountInputItem>> {
         match self {
-            Self::CountResponseInputTokensRequestInputOneItemList(value) => Some(value),
+            Self::TokenCountInputItemList(value) => Some(value),
             _ => None,
         }
     }

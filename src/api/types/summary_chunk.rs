@@ -2,8 +2,8 @@ pub use crate::prelude::*;
 
 /// Regular content.
 #[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq, Eq, Hash)]
-#[serde(transparent)]
 pub struct SummaryChunk {
+    #[serde(default)]
     pub content: String,
 }
 

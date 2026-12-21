@@ -6,14 +6,6 @@ pub struct CompleteRequest {
     pub context_bias: Option<Vec<String>>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub diarize: Option<bool>,
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub file: Option<File>,
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub file_id: Option<String>,
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub file_url: Option<String>,
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub language: Option<String>,
     #[serde(default)]
     pub model: String,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -24,10 +16,30 @@ pub struct CompleteRequest {
     pub temperature: Option<f64>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub timestamp_granularities: Option<Vec<TimestampGranularity>>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    #[serde(default)]
+    #[serde(with = "crate::core::base64_bytes::option")]
+    pub file: Option<Vec<u8>>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub file_id: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub file_url: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub language: Option<String>,
 }
 impl CompleteRequest {
     pub fn to_multipart(self) -> reqwest::multipart::Form {
         let mut form = reqwest::multipart::Form::new();
+
+        if let Some(ref file_data) = self.file {
+            form = form.part(
+                "file",
+                reqwest::multipart::Part::bytes(file_data.clone())
+                    .file_name("file")
+                    .mime_str("application/octet-stream")
+                    .unwrap(),
+            );
+        }
 
         if let Some(ref value) = self.context_bias {
             if let Ok(json_str) = serde_json::to_string(value) {
@@ -38,30 +50,6 @@ impl CompleteRequest {
         if let Some(ref value) = self.diarize {
             if let Ok(json_str) = serde_json::to_string(value) {
                 form = form.text("diarize", json_str);
-            }
-        }
-
-        if let Some(ref value) = self.file {
-            if let Ok(json_str) = serde_json::to_string(value) {
-                form = form.text("file", json_str);
-            }
-        }
-
-        if let Some(ref value) = self.file_id {
-            if let Ok(json_str) = serde_json::to_string(value) {
-                form = form.text("file_id", json_str);
-            }
-        }
-
-        if let Some(ref value) = self.file_url {
-            if let Ok(json_str) = serde_json::to_string(value) {
-                form = form.text("file_url", json_str);
-            }
-        }
-
-        if let Some(ref value) = self.language {
-            if let Ok(json_str) = serde_json::to_string(value) {
-                form = form.text("language", json_str);
             }
         }
 
@@ -91,6 +79,18 @@ impl CompleteRequest {
             }
         }
 
+        if let Some(ref value) = self.file_id {
+            form = form.text("file_id", value.clone());
+        }
+
+        if let Some(ref value) = self.file_url {
+            form = form.text("file_url", value.clone());
+        }
+
+        if let Some(ref value) = self.language {
+            form = form.text("language", value.clone());
+        }
+
         form
     }
 }
@@ -106,15 +106,15 @@ impl CompleteRequest {
 pub struct CompleteRequestBuilder {
     context_bias: Option<Vec<String>>,
     diarize: Option<bool>,
-    file: Option<File>,
-    file_id: Option<String>,
-    file_url: Option<String>,
-    language: Option<String>,
     model: Option<String>,
     speaker_references: Option<HashMap<String, String>>,
     stream: Option<bool>,
     temperature: Option<f64>,
     timestamp_granularities: Option<Vec<TimestampGranularity>>,
+    file: Option<Vec<u8>>,
+    file_id: Option<String>,
+    file_url: Option<String>,
+    language: Option<String>,
 }
 
 impl CompleteRequestBuilder {
@@ -125,26 +125,6 @@ impl CompleteRequestBuilder {
 
     pub fn diarize(mut self, value: bool) -> Self {
         self.diarize = Some(value);
-        self
-    }
-
-    pub fn file(mut self, value: File) -> Self {
-        self.file = Some(value);
-        self
-    }
-
-    pub fn file_id(mut self, value: impl Into<String>) -> Self {
-        self.file_id = Some(value.into());
-        self
-    }
-
-    pub fn file_url(mut self, value: impl Into<String>) -> Self {
-        self.file_url = Some(value.into());
-        self
-    }
-
-    pub fn language(mut self, value: impl Into<String>) -> Self {
-        self.language = Some(value.into());
         self
     }
 
@@ -173,6 +153,26 @@ impl CompleteRequestBuilder {
         self
     }
 
+    pub fn file(mut self, value: Vec<u8>) -> Self {
+        self.file = Some(value);
+        self
+    }
+
+    pub fn file_id(mut self, value: impl Into<String>) -> Self {
+        self.file_id = Some(value.into());
+        self
+    }
+
+    pub fn file_url(mut self, value: impl Into<String>) -> Self {
+        self.file_url = Some(value.into());
+        self
+    }
+
+    pub fn language(mut self, value: impl Into<String>) -> Self {
+        self.language = Some(value.into());
+        self
+    }
+
     /// Consumes the builder and constructs a [`CompleteRequest`].
     /// This method will fail if any of the following fields are not set:
     /// - [`model`](CompleteRequestBuilder::model)
@@ -180,10 +180,6 @@ impl CompleteRequestBuilder {
         Ok(CompleteRequest {
             context_bias: self.context_bias,
             diarize: self.diarize,
-            file: self.file,
-            file_id: self.file_id,
-            file_url: self.file_url,
-            language: self.language,
             model: self
                 .model
                 .ok_or_else(|| BuildError::missing_field("model"))?,
@@ -191,6 +187,10 @@ impl CompleteRequestBuilder {
             stream: self.stream,
             temperature: self.temperature,
             timestamp_granularities: self.timestamp_granularities,
+            file: self.file,
+            file_id: self.file_id,
+            file_url: self.file_url,
+            language: self.language,
         })
     }
 }

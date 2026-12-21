@@ -49,7 +49,7 @@ pub struct EvaluationRunV2Response {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub run_info: Option<HashMap<String, Option<JsonValue>>>,
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub run_scores: Option<HashMap<String, EvaluationRunRunScoreV2>>,
+    pub run_scores: Option<HashMap<String, EvaluationScoreV2>>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub statistics: Option<HashMap<String, EvaluatorStatistics>>,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -92,7 +92,7 @@ pub struct EvaluationRunV2ResponseBuilder {
     record_count: Option<i64>,
     run_evaluators: Option<Vec<EvaluatorV2>>,
     run_info: Option<HashMap<String, Option<JsonValue>>>,
-    run_scores: Option<HashMap<String, EvaluationRunRunScoreV2>>,
+    run_scores: Option<HashMap<String, EvaluationScoreV2>>,
     statistics: Option<HashMap<String, EvaluatorStatistics>>,
     status: Option<String>,
     system: Option<SystemV2>,
@@ -201,7 +201,7 @@ impl EvaluationRunV2ResponseBuilder {
         self
     }
 
-    pub fn run_scores(mut self, value: HashMap<String, EvaluationRunRunScoreV2>) -> Self {
+    pub fn run_scores(mut self, value: HashMap<String, EvaluationScoreV2>) -> Self {
         self.run_scores = Some(value);
         self
     }

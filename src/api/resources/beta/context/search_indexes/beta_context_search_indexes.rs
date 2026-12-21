@@ -1,5 +1,5 @@
 use crate::api::*;
-use crate::{ApiError, ClientConfig, HttpClient, QueryBuilder, RequestOptions};
+use crate::{ApiError, ByteStream, ClientConfig, HttpClient, QueryBuilder, RequestOptions};
 use reqwest::Method;
 use std::collections::HashMap;
 
@@ -861,7 +861,7 @@ impl SearchIndexesClient {
     ///
     /// # Returns
     ///
-    /// JSON response from the API
+    /// Streaming file download (use .into_bytes() to collect or stream chunks)
     ///
     /// # Examples
     ///
@@ -896,9 +896,9 @@ impl SearchIndexesClient {
         language: &GenerateIndexSummarySearchIndexesRequestLanguage,
         request: &GenerateIndexSummaryQueryRequest,
         options: Option<RequestOptions>,
-    ) -> Result<GenerateIndexSummarySearchIndexesResponse, ApiError> {
+    ) -> Result<ByteStream, ApiError> {
         self.http_client
-            .execute_request(
+            .execute_stream_request(
                 Method::POST,
                 &format!(
                     "v1/context/search-indexes/{}/summary_field/{}",

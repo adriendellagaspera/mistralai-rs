@@ -38,7 +38,7 @@ impl FimClient {
     ///     client
     ///         .fim
     ///         .complete_stream(
-    ///             &CompleteFimStreamRequest {
+    ///             &FimStreamCommand {
     ///                 model: "codestral-latest".to_string(),
     ///                 prompt: "def".to_string(),
     ///                 stream: true,
@@ -59,7 +59,7 @@ impl FimClient {
     /// ```
     pub async fn complete_stream(
         &self,
-        request: &CompleteFimStreamRequest,
+        request: &FimStreamCommand,
         options: Option<RequestOptions>,
     ) -> Result<SseStream<CompletionChunk>, ApiError> {
         self.http_client
@@ -69,7 +69,7 @@ impl FimClient {
                 Some(serde_json::to_value(request).map_err(ApiError::Serialization)?),
                 None,
                 options,
-                None,
+                Some("[DONE]".to_string()),
             )
             .await
     }
@@ -99,7 +99,7 @@ impl FimClient {
     ///     client
     ///         .fim
     ///         .complete(
-    ///             &CompleteFimRequest {
+    ///             &FimCommand {
     ///                 model: "codestral-latest".to_string(),
     ///                 prompt: "def".to_string(),
     ///                 stream: false,
@@ -120,7 +120,7 @@ impl FimClient {
     /// ```
     pub async fn complete(
         &self,
-        request: &CompleteFimRequest,
+        request: &FimCommand,
         options: Option<RequestOptions>,
     ) -> Result<FimCompletionResponse, ApiError> {
         self.http_client

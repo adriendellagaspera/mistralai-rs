@@ -38,7 +38,7 @@ impl ChatClient {
     ///     client
     ///         .chat
     ///         .complete_stream(
-    ///             &CompleteChatStreamRequest {
+    ///             &ChatStreamCommand {
     ///                 messages: vec![CompleteChatStreamRequestMessagesItem::User {
     ///                     data: UserMessage {
     ///                         ..Default::default()
@@ -82,7 +82,7 @@ impl ChatClient {
     /// ```
     pub async fn complete_stream(
         &self,
-        request: &CompleteChatStreamRequest,
+        request: &ChatStreamCommand,
         options: Option<RequestOptions>,
     ) -> Result<SseStream<CompletionChunk>, ApiError> {
         self.http_client
@@ -92,7 +92,7 @@ impl ChatClient {
                 Some(serde_json::to_value(request).map_err(ApiError::Serialization)?),
                 None,
                 options,
-                None,
+                Some("[DONE]".to_string()),
             )
             .await
     }
@@ -122,7 +122,7 @@ impl ChatClient {
     ///     client
     ///         .chat
     ///         .complete(
-    ///             &CompleteChatRequest {
+    ///             &ChatCommand {
     ///                 messages: vec![CompleteChatRequestMessagesItem::User {
     ///                     data: UserMessage {
     ///                         ..Default::default()
@@ -166,7 +166,7 @@ impl ChatClient {
     /// ```
     pub async fn complete(
         &self,
-        request: &CompleteChatRequest,
+        request: &ChatCommand,
         options: Option<RequestOptions>,
     ) -> Result<ChatCompletionResponse, ApiError> {
         self.http_client

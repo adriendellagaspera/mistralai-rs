@@ -3,7 +3,7 @@ pub use crate::prelude::*;
 /// Summary content. Expected to be the first value returned.
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 pub struct SummaryMetadata {
-    pub status: SummaryStatus1,
+    pub status: IndexSummaryGenerationStatus,
     #[serde(default)]
     pub translated: bool,
 }
@@ -17,12 +17,12 @@ impl SummaryMetadata {
 #[derive(Clone, PartialEq, Default, Debug)]
 #[non_exhaustive]
 pub struct SummaryMetadataBuilder {
-    status: Option<SummaryStatus1>,
+    status: Option<IndexSummaryGenerationStatus>,
     translated: Option<bool>,
 }
 
 impl SummaryMetadataBuilder {
-    pub fn status(mut self, value: SummaryStatus1) -> Self {
+    pub fn status(mut self, value: IndexSummaryGenerationStatus) -> Self {
         self.status = Some(value);
         self
     }

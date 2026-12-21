@@ -59,6 +59,7 @@ POLICY = {
                 "condition": "$request.stream",
                 "response_schema": "ChatResponse",
                 "stream_schema": "Chunk",
+                "terminator": "[DONE]",
             },
         },
         "operationId:files_list": {
@@ -106,10 +107,20 @@ class SurfaceContractTests(unittest.TestCase):
             chat["x-fern-streaming"]["response-stream"]["$ref"],
             "#/components/schemas/Chunk",
         )
+        self.assertEqual(chat["x-fern-streaming"]["terminator"], "[DONE]")
         inline = output["components"]["schemas"]["Judge"]["properties"]["output"]
         self.assertEqual(inline["x-fern-type-name"], "JudgeOutputConfig")
         self.assertEqual(resolution["source_operation_count"], 2)
         self.assertEqual(resolution["published_operation_count"], 2)
+
+    def test_rejects_invalid_stream_terminator(self) -> None:
+        policy = json.loads(json.dumps(POLICY))
+        streaming = policy["operations"]["operationId:chat_complete"]["streaming"]
+        for value in ("", None, True):
+            with self.subTest(value=value):
+                streaming["terminator"] = value
+                with self.assertRaisesRegex(ContractError, "streaming terminator"):
+                    compile_fern_input(SOURCE, policy)
 
     def test_sse_data_representation_preserves_payload(self) -> None:
         source = json.loads(json.dumps(SOURCE))

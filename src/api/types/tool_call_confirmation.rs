@@ -2,7 +2,7 @@ pub use crate::prelude::*;
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 pub struct ToolCallConfirmation {
-    pub confirmation: ToolCallConfirmationConfirmation,
+    pub confirmation: ToolCallDecision,
     #[serde(default)]
     pub tool_call_id: String,
 }
@@ -16,12 +16,12 @@ impl ToolCallConfirmation {
 #[derive(Clone, PartialEq, Default, Debug)]
 #[non_exhaustive]
 pub struct ToolCallConfirmationBuilder {
-    confirmation: Option<ToolCallConfirmationConfirmation>,
+    confirmation: Option<ToolCallDecision>,
     tool_call_id: Option<String>,
 }
 
 impl ToolCallConfirmationBuilder {
-    pub fn confirmation(mut self, value: ToolCallConfirmationConfirmation) -> Self {
+    pub fn confirmation(mut self, value: ToolCallDecision) -> Self {
         self.confirmation = Some(value);
         self
     }

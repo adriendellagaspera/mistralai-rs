@@ -24,10 +24,10 @@ pub struct ListDeploymentsQueryRequest {
     pub search: Option<String>,
     /// Field to sort by. When omitted, active and managed deployments are grouped first, then sorted by created_at. When set, results are sorted purely by the specified field with no grouping.
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub order_by: Option<ListDeploymentsDeploymentsRequestOrderBy>,
+    pub order_by: Option<DeploymentSortField>,
     /// Sort direction. Applied to order_by when set, or within each activity group when omitted.
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub order: Option<ListDeploymentsDeploymentsRequestOrder>,
+    pub order: Option<DeploymentSortOrder>,
     /// Maximum number of deployments to return
     #[serde(skip_serializing_if = "Option::is_none")]
     pub limit: Option<i64>,
@@ -61,8 +61,8 @@ pub struct ListDeploymentsQueryRequestBuilder {
     owner: Option<String>,
     location_types: Option<Vec<LocationType>>,
     search: Option<String>,
-    order_by: Option<ListDeploymentsDeploymentsRequestOrderBy>,
-    order: Option<ListDeploymentsDeploymentsRequestOrder>,
+    order_by: Option<DeploymentSortField>,
+    order: Option<DeploymentSortOrder>,
     limit: Option<i64>,
     cursor: Option<String>,
     workspace_id: Option<String>,
@@ -106,12 +106,12 @@ impl ListDeploymentsQueryRequestBuilder {
         self
     }
 
-    pub fn order_by(mut self, value: ListDeploymentsDeploymentsRequestOrderBy) -> Self {
+    pub fn order_by(mut self, value: DeploymentSortField) -> Self {
         self.order_by = Some(value);
         self
     }
 
-    pub fn order(mut self, value: ListDeploymentsDeploymentsRequestOrder) -> Self {
+    pub fn order(mut self, value: DeploymentSortOrder) -> Self {
         self.order = Some(value);
         self
     }

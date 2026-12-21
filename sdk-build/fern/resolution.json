@@ -836,9 +836,10 @@
       "operation_id": "agents_completion_v1_agents_completions_post",
       "outcome": "published",
       "public_paths": [
-        "agents.complete"
+        "agents.complete",
+        "agents.complete_stream"
       ],
-      "representation": null,
+      "representation": "conditional-json-sse",
       "source_identity": "operationId:agents_completion_v1_agents_completions_post"
     },
     {
@@ -2194,7 +2195,7 @@
       "operation_id": "libraries_documents_upload_v1",
       "outcome": "published",
       "public_paths": [
-        "beta.libraries.documents.upload"
+        "beta.libraries.documents.upload_document"
       ],
       "representation": null,
       "source_identity": "operationId:libraries_documents_upload_v1"
@@ -2650,7 +2651,7 @@
       "operation_id": "search_evaluation_run_records_v2_v1_observability_evaluation_runs_v2__run_id__records_search_post",
       "outcome": "published",
       "public_paths": [
-        "beta.observability.evaluations.records.search"
+        "beta.observability.evaluations.records.search_for_run"
       ],
       "representation": null,
       "source_identity": "operationId:search_evaluation_run_records_v2_v1_observability_evaluation_runs_v2__run_id__records_search_post"
@@ -2710,7 +2711,7 @@
       "operation_id": "search_evaluation_runs_v2_v1_observability_evaluations_v2__evaluation_slug__runs_search_post",
       "outcome": "published",
       "public_paths": [
-        "beta.observability.evaluations.runs.search"
+        "beta.observability.evaluations.runs.search_for_evaluation"
       ],
       "representation": null,
       "source_identity": "operationId:search_evaluation_runs_v2_v1_observability_evaluations_v2__evaluation_slug__runs_search_post"
@@ -3118,7 +3119,7 @@
       "operation_id": "aggregate_traces_v1_observability_traces_aggregate_post",
       "outcome": "published",
       "public_paths": [
-        "beta.observability.traces.aggregate"
+        "beta.observability.traces.aggregate_metrics"
       ],
       "representation": null,
       "source_identity": "operationId:aggregate_traces_v1_observability_traces_aggregate_post"

@@ -836,9 +836,10 @@
       "operation_id": "agents_completion_v1_agents_completions_post",
       "outcome": "published",
       "public_paths": [
-        "agents.complete"
+        "agents.complete",
+        "agents.complete_stream"
       ],
-      "representation": null,
+      "representation": "conditional-json-sse",
       "source_identity": "operationId:agents_completion_v1_agents_completions_post"
     },
     {
@@ -2194,7 +2195,7 @@
       "operation_id": "libraries_documents_upload_v1",
       "outcome": "published",
       "public_paths": [
-        "beta.libraries.documents.upload"
+        "beta.libraries.documents.upload_document"
       ],
       "representation": null,
       "source_identity": "operationId:libraries_documents_upload_v1"
@@ -2650,7 +2651,7 @@
       "operation_id": "search_evaluation_run_records_v2_v1_observability_evaluation_runs_v2__run_id__records_search_post",
       "outcome": "published",
       "public_paths": [
-        "beta.observability.evaluations.records.search"
+        "beta.observability.evaluations.records.search_for_run"
       ],
       "representation": null,
       "source_identity": "operationId:search_evaluation_run_records_v2_v1_observability_evaluation_runs_v2__run_id__records_search_post"
@@ -2710,7 +2711,7 @@
       "operation_id": "search_evaluation_runs_v2_v1_observability_evaluations_v2__evaluation_slug__runs_search_post",
       "outcome": "published",
       "public_paths": [
-        "beta.observability.evaluations.runs.search"
+        "beta.observability.evaluations.runs.search_for_evaluation"
       ],
       "representation": null,
       "source_identity": "operationId:search_evaluation_runs_v2_v1_observability_evaluations_v2__evaluation_slug__runs_search_post"
@@ -3118,7 +3119,7 @@
       "operation_id": "aggregate_traces_v1_observability_traces_aggregate_post",
       "outcome": "published",
       "public_paths": [
-        "beta.observability.traces.aggregate"
+        "beta.observability.traces.aggregate_metrics"
       ],
       "representation": null,
       "source_identity": "operationId:aggregate_traces_v1_observability_traces_aggregate_post"
@@ -4934,7 +4935,8 @@
       },
       {
         "public_paths": [
-          "agents.complete"
+          "agents.complete",
+          "agents.complete_stream"
         ],
         "source_identity": "operationId:agents_completion_v1_agents_completions_post"
       },
@@ -5614,7 +5616,7 @@
       },
       {
         "public_paths": [
-          "beta.libraries.documents.upload"
+          "beta.libraries.documents.upload_document"
         ],
         "source_identity": "operationId:libraries_documents_upload_v1"
       },
@@ -5842,7 +5844,7 @@
       },
       {
         "public_paths": [
-          "beta.observability.evaluations.records.search"
+          "beta.observability.evaluations.records.search_for_run"
         ],
         "source_identity": "operationId:search_evaluation_run_records_v2_v1_observability_evaluation_runs_v2__run_id__records_search_post"
       },
@@ -5872,7 +5874,7 @@
       },
       {
         "public_paths": [
-          "beta.observability.evaluations.runs.search"
+          "beta.observability.evaluations.runs.search_for_evaluation"
         ],
         "source_identity": "operationId:search_evaluation_runs_v2_v1_observability_evaluations_v2__evaluation_slug__runs_search_post"
       },
@@ -6076,7 +6078,7 @@
       },
       {
         "public_paths": [
-          "beta.observability.traces.aggregate"
+          "beta.observability.traces.aggregate_metrics"
         ],
         "source_identity": "operationId:aggregate_traces_v1_observability_traces_aggregate_post"
       },
@@ -11508,9 +11510,10 @@
       }
     ]
   },
-  "public_method_count": 378,
+  "public_method_count": 379,
   "public_methods": [
     "agents.complete",
+    "agents.complete_stream",
     "audio.agents.create",
     "audio.agents.delete",
     "audio.agents.get",
@@ -11685,7 +11688,7 @@
     "beta.libraries.documents.status",
     "beta.libraries.documents.text_content",
     "beta.libraries.documents.update",
-    "beta.libraries.documents.upload",
+    "beta.libraries.documents.upload_document",
     "beta.libraries.get",
     "beta.libraries.list",
     "beta.libraries.update",
@@ -11721,12 +11724,12 @@
     "beta.observability.evaluations.projects.get",
     "beta.observability.evaluations.projects.list",
     "beta.observability.evaluations.records.get",
-    "beta.observability.evaluations.records.search",
+    "beta.observability.evaluations.records.search_for_run",
     "beta.observability.evaluations.runs.compute_statistics",
     "beta.observability.evaluations.runs.get",
     "beta.observability.evaluations.runs.get_statistics",
-    "beta.observability.evaluations.runs.search",
     "beta.observability.evaluations.runs.search_all",
+    "beta.observability.evaluations.runs.search_for_evaluation",
     "beta.observability.evaluations.scorers.create",
     "beta.observability.evaluations.scorers.delete",
     "beta.observability.evaluations.scorers.get",
@@ -11750,7 +11753,7 @@
     "beta.observability.spans.search_pipeline_results",
     "beta.observability.spans.search_span_evaluations",
     "beta.observability.spans.search_spans",
-    "beta.observability.traces.aggregate",
+    "beta.observability.traces.aggregate_metrics",
     "beta.observability.traces.fetch_options",
     "beta.observability.traces.get_span_by_id",
     "beta.observability.traces.get_trace_by_id",
@@ -11889,7 +11892,7 @@
     "workflows.unarchive_workflow",
     "workflows.update_workflow"
   ],
-  "public_type_count": 1921,
+  "public_type_count": 1933,
   "public_types": [
     "APIKeyAuth",
     "APIKeyProduct",
@@ -12275,7 +12278,6 @@
     "ConnectorToolCallMetadata",
     "ConnectorToolCallResponse",
     "ConnectorToolCallResponseContentItems",
-    "ConnectorToolCallResponseContentItemsDiscriminatorMappingResourceResource",
     "ConnectorToolLocale",
     "ConnectorToolResultMetadata",
     "ConnectorsQueryFilters",
@@ -12494,8 +12496,8 @@
     "DocumentURLChunk",
     "EditScorerRequest",
     "ElicitationCapability",
+    "EmbeddedContent",
     "EmbeddedResource",
-    "EmbeddedResourceResource",
     "EmbeddingDtype",
     "EmbeddingInput",
     "EmbeddingMismatchResponse",
@@ -12586,6 +12588,8 @@
     "FunctionCallEventConfirmationStatus",
     "FunctionName",
     "FunctionRequest",
+    "FunctionResultContent",
+    "FunctionResultContent1",
     "FunctionResultEntry",
     "FunctionTool",
     "FunctionToolType",
@@ -13082,8 +13086,6 @@
     "ResponsesFunctionCallOutputCaller",
     "ResponsesFunctionCallOutputCallerDirect",
     "ResponsesFunctionCallOutputCallerProgram",
-    "ResponsesFunctionCallOutputOutput",
-    "ResponsesFunctionCallOutputOutput1",
     "ResponsesFunctionCallOutputOutputOneOf1Items",
     "ResponsesFunctionCallOutputStatus",
     "ResponsesFunctionTool",
@@ -13450,7 +13452,7 @@
     "ToolAnnotations",
     "ToolCall",
     "ToolCallConfirmation",
-    "ToolCallConfirmationConfirmation",
+    "ToolCallDecision",
     "ToolChoiceEnum",
     "ToolConfiguration",
     "ToolExecution",
@@ -13572,6 +13574,19 @@
     "V1AdminAuditLogsGetParametersSort",
     "V1AdminUserGroupsGetParametersRoleSchema",
     "V1AgentsAgentIdGetParametersAgentVersionSchema",
+    "V1AgentsCompletionsPostRequestBodyContentApplicationJsonSchemaMessagesItems",
+    "V1AgentsCompletionsPostRequestBodyContentApplicationJsonSchemaMessagesItemsDiscriminatorMappingAssistantContent",
+    "V1AgentsCompletionsPostRequestBodyContentApplicationJsonSchemaMessagesItemsDiscriminatorMappingAssistantContent1",
+    "V1AgentsCompletionsPostRequestBodyContentApplicationJsonSchemaMessagesItemsDiscriminatorMappingSystemContent",
+    "V1AgentsCompletionsPostRequestBodyContentApplicationJsonSchemaMessagesItemsDiscriminatorMappingSystemContent1",
+    "V1AgentsCompletionsPostRequestBodyContentApplicationJsonSchemaMessagesItemsDiscriminatorMappingToolContent",
+    "V1AgentsCompletionsPostRequestBodyContentApplicationJsonSchemaMessagesItemsDiscriminatorMappingToolContent1",
+    "V1AgentsCompletionsPostRequestBodyContentApplicationJsonSchemaMessagesItemsDiscriminatorMappingUserContent",
+    "V1AgentsCompletionsPostRequestBodyContentApplicationJsonSchemaMessagesItemsDiscriminatorMappingUserContent1",
+    "V1AgentsCompletionsPostRequestBodyContentApplicationJsonSchemaStop",
+    "V1AgentsCompletionsPostRequestBodyContentApplicationJsonSchemaToolChoice",
+    "V1AgentsCompletionsPostRequestBodyContentApplicationJsonSchemaToolsItems",
+    "V1AgentsCompletionsPostRequestBodyContentApplicationJsonSchemaToolsItemsDiscriminatorMappingConnectorAuthorization",
     "V1AudioVoicesGetParametersType",
     "V1BatchJobsGetParametersOrderBy",
     "V1ChatCompletionsPostRequestBodyContentApplicationJsonSchemaMessagesItems",

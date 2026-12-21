@@ -40,9 +40,9 @@ impl RecordsClient2 {
     ///         .observability
     ///         .evaluations
     ///         .records
-    ///         .search(
+    ///         .search_for_run(
     ///             &"run_id".to_string(),
-    ///             &SearchRequest {
+    ///             &SearchForRunRequest {
     ///                 body: Some(EvaluationRunRecordFilterInput {
     ///                     ..Default::default()
     ///                 }),
@@ -53,10 +53,10 @@ impl RecordsClient2 {
     ///         .await;
     /// }
     /// ```
-    pub async fn search(
+    pub async fn search_for_run(
         &self,
         run_id: &str,
-        request: &SearchRequest3,
+        request: &SearchForRunRequest,
         options: Option<RequestOptions>,
     ) -> Result<ListEvaluationRunRecordsResponse, ApiError> {
         self.http_client

@@ -9,7 +9,7 @@ pub enum SystemParamFilterValue {
 
     Boolean(bool),
 
-    SystemParamFilterValueThreeItemList(Vec<SystemParamFilterValueThreeItem>),
+    SystemFilterItemList(Vec<SystemFilterItem>),
 }
 
 impl SystemParamFilterValue {
@@ -25,8 +25,8 @@ impl SystemParamFilterValue {
         matches!(self, Self::Boolean(_))
     }
 
-    pub fn is_system_param_filter_value_three_item_list(&self) -> bool {
-        matches!(self, Self::SystemParamFilterValueThreeItemList(_))
+    pub fn is_system_filter_item_list(&self) -> bool {
+        matches!(self, Self::SystemFilterItemList(_))
     }
 
     pub fn as_double(&self) -> Option<&f64> {
@@ -71,20 +71,16 @@ impl SystemParamFilterValue {
         }
     }
 
-    pub fn as_system_param_filter_value_three_item_list(
-        &self,
-    ) -> Option<&Vec<SystemParamFilterValueThreeItem>> {
+    pub fn as_system_filter_item_list(&self) -> Option<&Vec<SystemFilterItem>> {
         match self {
-            Self::SystemParamFilterValueThreeItemList(value) => Some(value),
+            Self::SystemFilterItemList(value) => Some(value),
             _ => None,
         }
     }
 
-    pub fn into_system_param_filter_value_three_item_list(
-        self,
-    ) -> Option<Vec<SystemParamFilterValueThreeItem>> {
+    pub fn into_system_filter_item_list(self) -> Option<Vec<SystemFilterItem>> {
         match self {
-            Self::SystemParamFilterValueThreeItemList(value) => Some(value),
+            Self::SystemFilterItemList(value) => Some(value),
             _ => None,
         }
     }

@@ -249,9 +249,9 @@ impl RunsClient {
     ///         .observability
     ///         .evaluations
     ///         .runs
-    ///         .search(
+    ///         .search_for_evaluation(
     ///             &"evaluation_slug".to_string(),
-    ///             &SearchRequest {
+    ///             &SearchForEvaluationRequest {
     ///                 body: Some(EvaluationRunFilterInput {
     ///                     ..Default::default()
     ///                 }),
@@ -262,10 +262,10 @@ impl RunsClient {
     ///         .await;
     /// }
     /// ```
-    pub async fn search(
+    pub async fn search_for_evaluation(
         &self,
         evaluation_slug: &str,
-        request: &SearchRequest2,
+        request: &SearchForEvaluationRequest,
         options: Option<RequestOptions>,
     ) -> Result<ListEvaluationRunsResponse, ApiError> {
         self.http_client

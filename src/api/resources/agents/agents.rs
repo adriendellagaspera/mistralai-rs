@@ -1,5 +1,5 @@
 use crate::api::*;
-use crate::{ApiError, ClientConfig, HttpClient, RequestOptions};
+use crate::{ApiError, ClientConfig, HttpClient, RequestOptions, SseStream};
 use reqwest::Method;
 
 pub struct AgentsClient {
@@ -11,6 +11,86 @@ impl AgentsClient {
         Ok(Self {
             http_client: HttpClient::new(config.clone())?,
         })
+    }
+
+    /// Agents Completion
+    ///
+    /// # Arguments
+    ///
+    /// * `options` - Additional request options such as headers, timeout, etc.
+    ///
+    /// # Returns
+    ///
+    /// Server-Sent Events stream (use futures::StreamExt to iterate)
+    ///
+    /// # Examples
+    ///
+    /// ```no_run
+    /// use mistralai_sdk::prelude::*;
+    ///
+    /// #[tokio::main]
+    /// async fn main() {
+    ///     let config = ClientConfig {
+    ///         token: Some("<token>".to_string()),
+    ///         ..Default::default()
+    ///     };
+    ///     let client = Mistral::new(config).expect("Failed to build client");
+    ///     client
+    ///         .agents
+    ///         .complete_stream(
+    ///             &AgentStreamCommand {
+    ///                 agent_id: "agent_id".to_string(),
+    ///                 messages: vec![CompleteAgentsStreamRequestMessagesItem::User {
+    ///                     data: UserMessage {
+    ///                         ..Default::default()
+    ///                     },
+    ///                 }],
+    ///                 stream: true,
+    ///                 frequency_penalty: None,
+    ///                 guardrails: None,
+    ///                 logprobs: None,
+    ///                 max_tokens: None,
+    ///                 metadata: None,
+    ///                 min_tokens: None,
+    ///                 n: None,
+    ///                 parallel_tool_calls: None,
+    ///                 prediction: None,
+    ///                 presence_penalty: None,
+    ///                 prompt_cache_key: None,
+    ///                 prompt_logprobs: None,
+    ///                 prompt_mode: None,
+    ///                 random_seed: None,
+    ///                 reasoning_effort: None,
+    ///                 repetition_penalty: None,
+    ///                 response_format: None,
+    ///                 service_tier: None,
+    ///                 stop: None,
+    ///                 tool_choice: None,
+    ///                 tools: None,
+    ///                 top_k: None,
+    ///                 top_logprobs: None,
+    ///                 top_prompt_logprobs: None,
+    ///             },
+    ///             None,
+    ///         )
+    ///         .await;
+    /// }
+    /// ```
+    pub async fn complete_stream(
+        &self,
+        request: &AgentStreamCommand,
+        options: Option<RequestOptions>,
+    ) -> Result<SseStream<CompletionChunk>, ApiError> {
+        self.http_client
+            .execute_sse_request(
+                Method::POST,
+                "v1/agents/completions",
+                Some(serde_json::to_value(request).map_err(ApiError::Serialization)?),
+                None,
+                options,
+                Some("[DONE]".to_string()),
+            )
+            .await
     }
 
     /// Agents Completion
@@ -38,13 +118,14 @@ impl AgentsClient {
     ///     client
     ///         .agents
     ///         .complete(
-    ///             &AgentsCompletionRequest {
+    ///             &AgentCommand {
     ///                 agent_id: "agent_id".to_string(),
-    ///                 messages: vec![AgentsCompletionRequestMessagesItem::User {
+    ///                 messages: vec![CompleteAgentsRequestMessagesItem::User {
     ///                     data: UserMessage {
     ///                         ..Default::default()
     ///                     },
     ///                 }],
+    ///                 stream: false,
     ///                 frequency_penalty: None,
     ///                 guardrails: None,
     ///                 logprobs: None,
@@ -64,7 +145,6 @@ impl AgentsClient {
     ///                 response_format: None,
     ///                 service_tier: None,
     ///                 stop: None,
-    ///                 stream: None,
     ///                 tool_choice: None,
     ///                 tools: None,
     ///                 top_k: None,
@@ -78,7 +158,7 @@ impl AgentsClient {
     /// ```
     pub async fn complete(
         &self,
-        request: &AgentsCompletionRequest,
+        request: &AgentCommand,
         options: Option<RequestOptions>,
     ) -> Result<ChatCompletionResponse, ApiError> {
         self.http_client
