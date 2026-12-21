@@ -16,14 +16,15 @@
 //!     let client = Mistral::new(config).expect("Failed to build client");
 //!     client
 //!         .agents
-//!         .complete(
-//!             &AgentsCompletionRequest {
+//!         .complete_stream(
+//!             &AgentStreamCommand {
 //!                 agent_id: "agent_id".to_string(),
-//!                 messages: vec![AgentsCompletionRequestMessagesItem::User {
+//!                 messages: vec![CompleteAgentsStreamRequestMessagesItem::User {
 //!                     data: UserMessage {
 //!                         ..Default::default()
 //!                     },
 //!                 }],
+//!                 stream: true,
 //!                 frequency_penalty: None,
 //!                 guardrails: None,
 //!                 logprobs: None,
@@ -43,7 +44,6 @@
 //!                 response_format: None,
 //!                 service_tier: None,
 //!                 stop: None,
-//!                 stream: None,
 //!                 tool_choice: None,
 //!                 tools: None,
 //!                 top_k: None,

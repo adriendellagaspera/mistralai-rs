@@ -1,0 +1,181 @@
+overlay: 1.0.0
+info:
+  title: Mistral Rust SDK types and multipart uploads
+  version: 1.0.0
+actions:
+  - target: "$.components.schemas.CreateResponseResponse.properties.tool_choice.anyOf[0]"
+    update:
+      x-fern-type-name: ResponseToolChoiceMode
+  - target: "$.components.schemas.CreateResponseRequest.properties.tool_choice.anyOf[0]"
+    update:
+      x-fern-type-name: CreateResponseToolChoiceMode
+  - target: "$.components.schemas.CountResponseInputTokensRequest.properties.tool_choice.anyOf[0]"
+    update:
+      x-fern-type-name: CountResponseInputTokensToolChoiceMode
+  - target: "$.components.schemas.MCPServerCard.properties.prompts.anyOf[0]"
+    update:
+      x-fern-type-name: McpDynamicPrompts
+  - target: "$.components.schemas.MCPServerCard.properties.resources.anyOf[0]"
+    update:
+      x-fern-type-name: McpDynamicResources
+  - target: "$.components.schemas.MCPServerCard.properties.tools.anyOf[0]"
+    update:
+      x-fern-type-name: McpDynamicTools
+  - target: "$.components.schemas.ConnectorMCPPublicUpdate.properties.auth_methods.anyOf[0].items.anyOf[0]"
+    update:
+      x-fern-type-name: McpConnectorAuthMethod
+  - target: "$.components.schemas.UpdateHTTPConnectorRequest.properties.auth_methods.anyOf[0].items.anyOf[0]"
+    update:
+      x-fern-type-name: HttpConnectorAuthMethod
+  - target: "$.components.schemas.AdminUpdateUserGroupOrganizationRoleIn.properties.organization_role.anyOf[0]"
+    update:
+      x-fern-type-name: OrganizationRoleName
+  - target: "$.components.schemas.SummaryStatus1"
+    update:
+      x-fern-type-name: IndexSummaryGenerationStatus
+  # Fern treats a referenced binary schema as a text field in a multipart
+  # request. Inline the equivalent schema at the two upload sites.
+  - target: "$.paths['/v1/files'].post.requestBody.content['multipart/form-data'].schema.properties.file['$ref']"
+    remove: true
+  - target: "$.paths['/v1/files'].post.requestBody.content['multipart/form-data'].schema.properties.file"
+    update:
+      type: string
+      format: binary
+  - target: "$.paths['/v1/libraries/{library_id}/documents'].post.requestBody.content['multipart/form-data'].schema.properties.file['$ref']"
+    remove: true
+  - target: "$.paths['/v1/libraries/{library_id}/documents'].post.requestBody.content['multipart/form-data'].schema.properties.file"
+    update:
+      type: string
+      format: binary
+  # These two request schemas are used only for multipart. Omission represents
+  # null, so plain optional fields send binary bytes and unquoted text.
+  - target: "$.components.schemas.AudioTranscriptionRequest.properties.file"
+    remove: true
+  - target: "$.components.schemas.AudioTranscriptionRequest.properties.file_id"
+    remove: true
+  - target: "$.components.schemas.AudioTranscriptionRequest.properties.file_url"
+    remove: true
+  - target: "$.components.schemas.AudioTranscriptionRequest.properties.language"
+    remove: true
+  - target: "$.components.schemas.AudioTranscriptionRequest.properties"
+    update: &audio_multipart_fields
+      file:
+        type: string
+        format: binary
+        title: File
+      file_id:
+        type: string
+        title: File Id
+        description: ID of a file uploaded to /v1/files
+      file_url:
+        type: string
+        format: uri
+        minLength: 1
+        maxLength: 2083
+        title: File Url
+        description: URL of a file to be transcribed.
+      language:
+        type: string
+        pattern: '^[A-Za-z]{2,3}(?:[-_][A-Za-z0-9]+)*$'
+        title: Language
+        description: Language of the audio, such as 'en'. Providing the language can boost accuracy.
+  - target: "$.components.schemas.AudioTranscriptionRequestStream.properties.file"
+    remove: true
+  - target: "$.components.schemas.AudioTranscriptionRequestStream.properties.file_id"
+    remove: true
+  - target: "$.components.schemas.AudioTranscriptionRequestStream.properties.file_url"
+    remove: true
+  - target: "$.components.schemas.AudioTranscriptionRequestStream.properties.language"
+    remove: true
+  - target: "$.components.schemas.AudioTranscriptionRequestStream.properties"
+    update: *audio_multipart_fields
+  # Fern selects the byte-stream transport from this importer alias. The
+  # published endpoint still responds with application/x-ndjson.
+  - target: "$.paths['/v1/context/search-indexes/{index_name}/summary_field/{language}'].post.responses['200'].content"
+    update:
+      application/octet-stream:
+        schema:
+          type: string
+          format: binary
+  # Name the inputs by their operation and keep the JSON/SSE distinction.
+  - target: "$.paths['/v1/chat/completions'].post"
+    update:
+      x-fern-request-name: ChatCommand
+      x-fern-streaming:
+        stream-request-name: ChatStreamCommand
+  - target: "$.paths['/v1/fim/completions'].post"
+    update:
+      x-fern-request-name: FimCommand
+      x-fern-streaming:
+        stream-request-name: FimStreamCommand
+  - target: "$.paths['/v1/agents/completions'].post"
+    update:
+      x-fern-request-name: AgentCommand
+      x-fern-streaming:
+        stream-request-name: AgentStreamCommand
+  - target: "$.components.schemas.CreateResponseRequest"
+    update:
+      x-fern-type-name: ResponseCommand
+  - target: "$.components.schemas.CreateResponseResponse"
+    update:
+      x-fern-type-name: ResponseOutput
+  - target: "$.components.schemas.CreateResponseResponse.properties.output.items"
+    update:
+      x-fern-type-name: ResponseItem
+  - target: "$.components.schemas.CreateResponseRequest.properties.input.anyOf[1].items"
+    update:
+      x-fern-type-name: ResponseInputItem
+  - target: "$.components.schemas.CountResponseInputTokensRequest.properties.input.anyOf[1].items"
+    update:
+      x-fern-type-name: TokenCountInputItem
+  - target: "$.components.schemas.ChatModerationRequest.properties.input.anyOf[0].items"
+    update:
+      x-fern-type-name: ModerationMessage
+  - target: "$.components.schemas.ChatModerationRequest.properties.input.anyOf[1].items.items"
+    update:
+      x-fern-type-name: BatchModerationMessage
+  - target: "$.components.schemas.ResponsesEasyInputMessage.properties.content.anyOf[1].items"
+    update:
+      x-fern-type-name: ResponseContentPart
+  - target: "$.components.schemas.ResponsesFunctionCallOutput.properties.output"
+    update:
+      x-fern-type-name: FunctionResultContent
+  - target: "$.components.schemas.ResponsesFunctionCallOutput.properties.output.anyOf[1].items"
+    update:
+      x-fern-type-name: FunctionResultPart
+  - target: "$.components.schemas.MetadataFilter.properties.value.anyOf[3].items"
+    update:
+      x-fern-type-name: MetadataFilterItem
+  - target: "$.components.schemas.SystemParamFilter.properties.value.anyOf[3].items"
+    update:
+      x-fern-type-name: SystemFilterItem
+  - target: "$.components.schemas.EmbeddedResource.properties.resource"
+    update:
+      x-fern-type-name: EmbeddedContent
+  - target: "$.components.schemas.ToolCallConfirmation.properties.confirmation"
+    update:
+      x-fern-type-name: ToolCallDecision
+  - target: "$.components.schemas.EvaluationRunRunScoreV2"
+    update:
+      x-fern-type-name: EvaluationScoreV2
+  - target: "$.components.schemas.OAuth2AuthorizationCodeAuthMethod.properties.method_type"
+    update:
+      x-fern-type-name: OAuthCodeMethodTag
+  - target: "$.components.schemas.OAuth2ClientCredentialsAuthMethod.properties.method_type"
+    update:
+      x-fern-type-name: OAuthClientMethodTag
+  - target: "$.paths['/v1/workflows/deployments'].get.parameters[?(@.name == 'order')].schema"
+    update:
+      x-fern-type-name: DeploymentSortOrder
+  - target: "$.paths['/v1/workflows/deployments'].get.parameters[?(@.name == 'order_by')].schema"
+    update:
+      x-fern-type-name: DeploymentSortField
+  - target: "$.paths['/v1/workflows/runs'].get.parameters[?(@.name == 'order')].schema"
+    update:
+      x-fern-type-name: RunSortOrder
+  - target: "$.paths['/v1/workflows/runs'].get.parameters[?(@.name == 'sort_by')].schema"
+    update:
+      x-fern-type-name: RunSortField
+  - target: "$.paths['/v1/workflows/runs'].get.parameters[?(@.name == 'status')].schema"
+    update:
+      x-fern-type-name: RunStatusFilter

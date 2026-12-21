@@ -164,6 +164,13 @@ operations:
   'operationId:agents_completion_v1_agents_completions_post':
     resource: ["agents"]
     method: "complete"
+    representation: conditional-json-sse
+    streaming:
+      format: sse
+      condition: $request.stream
+      response_schema: ChatCompletionResponse
+      stream_schema: CompletionChunk
+      terminator: "[DONE]"
   'operationId:agents_api_v1_agents_list_pages':
     resource: ["beta", "agents"]
     method: "list_pages"
@@ -289,6 +296,7 @@ operations:
       condition: $request.stream
       response_schema: ChatCompletionResponse
       stream_schema: CompletionChunk
+      terminator: "[DONE]"
   'operationId:chat_moderations_v1_chat_moderations_post':
     resource: ["classifiers"]
     method: "moderate_chat"
@@ -473,6 +481,7 @@ operations:
       condition: $request.stream
       response_schema: FIMCompletionResponse
       stream_schema: CompletionChunk
+      terminator: "[DONE]"
   'operationId:jobs_api_routes_fine_tuning_update_fine_tuned_model':
     resource: ["models"]
     method: "update"
@@ -505,7 +514,7 @@ operations:
     method: "list"
   'operationId:libraries_documents_upload_v1':
     resource: ["beta", "libraries", "documents"]
-    method: "upload"
+    method: "upload_document"
   'operationId:libraries_documents_delete_v1':
     resource: ["beta", "libraries", "documents"]
     method: "delete"
@@ -616,7 +625,7 @@ operations:
     method: "get"
   'operationId:search_evaluation_run_records_v2_v1_observability_evaluation_runs_v2__run_id__records_search_post':
     resource: ["beta", "observability", "evaluations", "records"]
-    method: "search"
+    method: "search_for_run"
   'operationId:get_evaluation_run_record_v2_v1_observability_evaluation_runs_v2__run_id__records__record_id__get':
     resource: ["beta", "observability", "evaluations", "records"]
     method: "get"
@@ -631,7 +640,7 @@ operations:
     method: "get"
   'operationId:search_evaluation_runs_v2_v1_observability_evaluations_v2__evaluation_slug__runs_search_post':
     resource: ["beta", "observability", "evaluations", "runs"]
-    method: "search"
+    method: "search_for_evaluation"
   'operationId:get_log_fields_v1_observability_logs_fields_get':
     resource: ["beta", "observability", "logs"]
     method: "list"
@@ -721,7 +730,7 @@ operations:
     method: "search_spans"
   'operationId:aggregate_traces_v1_observability_traces_aggregate_post':
     resource: ["beta", "observability", "traces"]
-    method: "aggregate"
+    method: "aggregate_metrics"
   'operationId:get_trace_fields_v1_observability_traces_fields_get':
     resource: ["beta", "observability", "traces"]
     method: "list_fields"

@@ -100,20 +100,20 @@ impl DocumentsClient {
     ///         .beta
     ///         .libraries
     ///         .documents
-    ///         .upload(
+    ///         .upload_document(
     ///             &"library_id".to_string(),
-    ///             &UploadRequest {
-    ///                 file: File("file".to_string()),
+    ///             &UploadDocumentRequest {
+    ///                 file: b"test file content".to_vec(),
     ///             },
     ///             None,
     ///         )
     ///         .await;
     /// }
     /// ```
-    pub async fn upload(
+    pub async fn upload_document(
         &self,
         library_id: &str,
-        request: &UploadRequest,
+        request: &UploadDocumentRequest,
         options: Option<RequestOptions>,
     ) -> Result<Document, ApiError> {
         self.http_client

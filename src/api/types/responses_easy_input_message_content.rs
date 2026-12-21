@@ -5,7 +5,7 @@ pub use crate::prelude::*;
 pub enum ResponsesEasyInputMessageContent {
     String(String),
 
-    ResponsesEasyInputMessageContentOneItemList(Vec<ResponsesEasyInputMessageContentOneItem>),
+    ResponseContentPartList(Vec<ResponseContentPart>),
 }
 
 impl ResponsesEasyInputMessageContent {
@@ -13,8 +13,8 @@ impl ResponsesEasyInputMessageContent {
         matches!(self, Self::String(_))
     }
 
-    pub fn is_responses_easy_input_message_content_one_item_list(&self) -> bool {
-        matches!(self, Self::ResponsesEasyInputMessageContentOneItemList(_))
+    pub fn is_response_content_part_list(&self) -> bool {
+        matches!(self, Self::ResponseContentPartList(_))
     }
 
     pub fn as_string(&self) -> Option<&str> {
@@ -31,20 +31,16 @@ impl ResponsesEasyInputMessageContent {
         }
     }
 
-    pub fn as_responses_easy_input_message_content_one_item_list(
-        &self,
-    ) -> Option<&Vec<ResponsesEasyInputMessageContentOneItem>> {
+    pub fn as_response_content_part_list(&self) -> Option<&Vec<ResponseContentPart>> {
         match self {
-            Self::ResponsesEasyInputMessageContentOneItemList(value) => Some(value),
+            Self::ResponseContentPartList(value) => Some(value),
             _ => None,
         }
     }
 
-    pub fn into_responses_easy_input_message_content_one_item_list(
-        self,
-    ) -> Option<Vec<ResponsesEasyInputMessageContentOneItem>> {
+    pub fn into_response_content_part_list(self) -> Option<Vec<ResponseContentPart>> {
         match self {
-            Self::ResponsesEasyInputMessageContentOneItemList(value) => Some(value),
+            Self::ResponseContentPartList(value) => Some(value),
             _ => None,
         }
     }

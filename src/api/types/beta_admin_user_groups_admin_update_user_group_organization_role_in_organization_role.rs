@@ -3,9 +3,7 @@ pub use crate::prelude::*;
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
 #[serde(untagged)]
 pub enum AdminUpdateUserGroupOrganizationRoleInOrganizationRole {
-    AdminUpdateUserGroupOrganizationRoleInOrganizationRoleZero(
-        AdminUpdateUserGroupOrganizationRoleInOrganizationRoleZero,
-    ),
+    OrganizationRoleName(OrganizationRoleName),
 
     UserRole(UserRole),
 
@@ -13,11 +11,8 @@ pub enum AdminUpdateUserGroupOrganizationRoleInOrganizationRole {
 }
 
 impl AdminUpdateUserGroupOrganizationRoleInOrganizationRole {
-    pub fn is_admin_update_user_group_organization_role_in_organization_role_zero(&self) -> bool {
-        matches!(
-            self,
-            Self::AdminUpdateUserGroupOrganizationRoleInOrganizationRoleZero(_)
-        )
+    pub fn is_organization_role_name(&self) -> bool {
+        matches!(self, Self::OrganizationRoleName(_))
     }
 
     pub fn is_user_role(&self) -> bool {
@@ -28,20 +23,16 @@ impl AdminUpdateUserGroupOrganizationRoleInOrganizationRole {
         matches!(self, Self::StaticOrganizationRoles(_))
     }
 
-    pub fn as_admin_update_user_group_organization_role_in_organization_role_zero(
-        &self,
-    ) -> Option<&AdminUpdateUserGroupOrganizationRoleInOrganizationRoleZero> {
+    pub fn as_organization_role_name(&self) -> Option<&OrganizationRoleName> {
         match self {
-            Self::AdminUpdateUserGroupOrganizationRoleInOrganizationRoleZero(value) => Some(value),
+            Self::OrganizationRoleName(value) => Some(value),
             _ => None,
         }
     }
 
-    pub fn into_admin_update_user_group_organization_role_in_organization_role_zero(
-        self,
-    ) -> Option<AdminUpdateUserGroupOrganizationRoleInOrganizationRoleZero> {
+    pub fn into_organization_role_name(self) -> Option<OrganizationRoleName> {
         match self {
-            Self::AdminUpdateUserGroupOrganizationRoleInOrganizationRoleZero(value) => Some(value),
+            Self::OrganizationRoleName(value) => Some(value),
             _ => None,
         }
     }
@@ -78,7 +69,7 @@ impl AdminUpdateUserGroupOrganizationRoleInOrganizationRole {
 impl fmt::Display for AdminUpdateUserGroupOrganizationRoleInOrganizationRole {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
-            Self::AdminUpdateUserGroupOrganizationRoleInOrganizationRoleZero(value) => write!(
+            Self::OrganizationRoleName(value) => write!(
                 f,
                 "{}",
                 serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))

@@ -3,34 +3,30 @@ pub use crate::prelude::*;
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 #[serde(untagged)]
 pub enum ConnectorMcpPublicUpdateAuthMethodsItem {
-    ConnectorMcpPublicUpdateAuthMethodsItemZero(ConnectorMcpPublicUpdateAuthMethodsItemZero),
+    McpConnectorAuthMethod(McpConnectorAuthMethod),
 
     AuthenticationMethodCreateOrUpdateRequest(AuthenticationMethodCreateOrUpdateRequest),
 }
 
 impl ConnectorMcpPublicUpdateAuthMethodsItem {
-    pub fn is_connector_mcp_public_update_auth_methods_item_zero(&self) -> bool {
-        matches!(self, Self::ConnectorMcpPublicUpdateAuthMethodsItemZero(_))
+    pub fn is_mcp_connector_auth_method(&self) -> bool {
+        matches!(self, Self::McpConnectorAuthMethod(_))
     }
 
     pub fn is_authentication_method_create_or_update_request(&self) -> bool {
         matches!(self, Self::AuthenticationMethodCreateOrUpdateRequest(_))
     }
 
-    pub fn as_connector_mcp_public_update_auth_methods_item_zero(
-        &self,
-    ) -> Option<&ConnectorMcpPublicUpdateAuthMethodsItemZero> {
+    pub fn as_mcp_connector_auth_method(&self) -> Option<&McpConnectorAuthMethod> {
         match self {
-            Self::ConnectorMcpPublicUpdateAuthMethodsItemZero(value) => Some(value),
+            Self::McpConnectorAuthMethod(value) => Some(value),
             _ => None,
         }
     }
 
-    pub fn into_connector_mcp_public_update_auth_methods_item_zero(
-        self,
-    ) -> Option<ConnectorMcpPublicUpdateAuthMethodsItemZero> {
+    pub fn into_mcp_connector_auth_method(self) -> Option<McpConnectorAuthMethod> {
         match self {
-            Self::ConnectorMcpPublicUpdateAuthMethodsItemZero(value) => Some(value),
+            Self::McpConnectorAuthMethod(value) => Some(value),
             _ => None,
         }
     }
@@ -57,7 +53,7 @@ impl ConnectorMcpPublicUpdateAuthMethodsItem {
 impl fmt::Display for ConnectorMcpPublicUpdateAuthMethodsItem {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
-            Self::ConnectorMcpPublicUpdateAuthMethodsItemZero(value) => write!(
+            Self::McpConnectorAuthMethod(value) => write!(
                 f,
                 "{}",
                 serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))

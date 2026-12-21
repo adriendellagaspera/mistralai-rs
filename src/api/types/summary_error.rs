@@ -2,8 +2,8 @@ pub use crate::prelude::*;
 
 /// If an error is encountered while streaming responses this is returned.
 #[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq, Eq, Hash)]
-#[serde(transparent)]
 pub struct SummaryError {
+    #[serde(default)]
     pub error: String,
 }
 

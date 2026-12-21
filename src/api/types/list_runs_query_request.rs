@@ -14,16 +14,16 @@ pub struct ListRunsQueryRequest {
     pub search: Option<String>,
     /// Filter by workflow status
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub status: Option<ListRunsRunsRequestStatus>,
+    pub status: Option<RunStatusFilter>,
     /// Filter by deployment name
     #[serde(skip_serializing_if = "Option::is_none")]
     pub deployment_name: Option<String>,
     /// Field to sort by
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub sort_by: Option<ListRunsRunsRequestSortBy>,
+    pub sort_by: Option<RunSortField>,
     /// Sort direction
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub order: Option<ListRunsRunsRequestOrder>,
+    pub order: Option<RunSortOrder>,
     /// Include runs with start_time >= value
     #[serde(skip_serializing_if = "Option::is_none")]
     pub start_time_after: Option<DateTime<FixedOffset>>,
@@ -71,10 +71,10 @@ pub struct ListRunsQueryRequestBuilder {
     workflow_identifier: Option<String>,
     root_execution_id: Option<String>,
     search: Option<String>,
-    status: Option<ListRunsRunsRequestStatus>,
+    status: Option<RunStatusFilter>,
     deployment_name: Option<String>,
-    sort_by: Option<ListRunsRunsRequestSortBy>,
-    order: Option<ListRunsRunsRequestOrder>,
+    sort_by: Option<RunSortField>,
+    order: Option<RunSortOrder>,
     start_time_after: Option<DateTime<FixedOffset>>,
     start_time_before: Option<DateTime<FixedOffset>>,
     end_time_after: Option<DateTime<FixedOffset>>,
@@ -104,7 +104,7 @@ impl ListRunsQueryRequestBuilder {
         self
     }
 
-    pub fn status(mut self, value: ListRunsRunsRequestStatus) -> Self {
+    pub fn status(mut self, value: RunStatusFilter) -> Self {
         self.status = Some(value);
         self
     }
@@ -114,12 +114,12 @@ impl ListRunsQueryRequestBuilder {
         self
     }
 
-    pub fn sort_by(mut self, value: ListRunsRunsRequestSortBy) -> Self {
+    pub fn sort_by(mut self, value: RunSortField) -> Self {
         self.sort_by = Some(value);
         self
     }
 
-    pub fn order(mut self, value: ListRunsRunsRequestOrder) -> Self {
+    pub fn order(mut self, value: RunSortOrder) -> Self {
         self.order = Some(value);
         self
     }

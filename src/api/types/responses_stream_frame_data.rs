@@ -20,7 +20,7 @@ pub enum ResponsesStreamFrameData {
     #[serde(rename = "response.completed")]
     #[non_exhaustive]
     ResponseCompleted {
-        response: CreateResponseResponse,
+        response: ResponseOutput,
         #[serde(default)]
         sequence_number: i64,
     },
@@ -56,7 +56,7 @@ pub enum ResponsesStreamFrameData {
     #[serde(rename = "response.created")]
     #[non_exhaustive]
     ResponseCreated {
-        response: CreateResponseResponse,
+        response: ResponseOutput,
         #[serde(default)]
         sequence_number: i64,
     },
@@ -64,7 +64,7 @@ pub enum ResponsesStreamFrameData {
     #[serde(rename = "response.failed")]
     #[non_exhaustive]
     ResponseFailed {
-        response: CreateResponseResponse,
+        response: ResponseOutput,
         #[serde(default)]
         sequence_number: i64,
     },
@@ -98,7 +98,7 @@ pub enum ResponsesStreamFrameData {
     #[serde(rename = "response.in_progress")]
     #[non_exhaustive]
     ResponseInProgress {
-        response: CreateResponseResponse,
+        response: ResponseOutput,
         #[serde(default)]
         sequence_number: i64,
     },
@@ -106,7 +106,7 @@ pub enum ResponsesStreamFrameData {
     #[serde(rename = "response.incomplete")]
     #[non_exhaustive]
     ResponseIncomplete {
-        response: CreateResponseResponse,
+        response: ResponseOutput,
         #[serde(default)]
         sequence_number: i64,
     },
@@ -212,7 +212,7 @@ impl ResponsesStreamFrameData {
         }
     }
 
-    pub fn response_completed(response: CreateResponseResponse, sequence_number: i64) -> Self {
+    pub fn response_completed(response: ResponseOutput, sequence_number: i64) -> Self {
         Self::ResponseCompleted {
             response,
             sequence_number,
@@ -251,14 +251,14 @@ impl ResponsesStreamFrameData {
         }
     }
 
-    pub fn response_created(response: CreateResponseResponse, sequence_number: i64) -> Self {
+    pub fn response_created(response: ResponseOutput, sequence_number: i64) -> Self {
         Self::ResponseCreated {
             response,
             sequence_number,
         }
     }
 
-    pub fn response_failed(response: CreateResponseResponse, sequence_number: i64) -> Self {
+    pub fn response_failed(response: ResponseOutput, sequence_number: i64) -> Self {
         Self::ResponseFailed {
             response,
             sequence_number,
@@ -293,14 +293,14 @@ impl ResponsesStreamFrameData {
         }
     }
 
-    pub fn response_in_progress(response: CreateResponseResponse, sequence_number: i64) -> Self {
+    pub fn response_in_progress(response: ResponseOutput, sequence_number: i64) -> Self {
         Self::ResponseInProgress {
             response,
             sequence_number,
         }
     }
 
-    pub fn response_incomplete(response: CreateResponseResponse, sequence_number: i64) -> Self {
+    pub fn response_incomplete(response: ResponseOutput, sequence_number: i64) -> Self {
         Self::ResponseIncomplete {
             response,
             sequence_number,

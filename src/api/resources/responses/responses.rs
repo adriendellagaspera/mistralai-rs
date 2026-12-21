@@ -46,8 +46,8 @@ impl ResponsesClient {
     ///     client
     ///         .responses
     ///         .create(
-    ///             &CreateResponseRequest {
-    ///                 input: CreateResponseRequestInput::String("input".to_string()),
+    ///             &ResponseCommand {
+    ///                 input: ResponseCommandInput::String("input".to_string()),
     ///                 model: "model".to_string(),
     ///                 background: None,
     ///                 conversation: None,
@@ -78,9 +78,9 @@ impl ResponsesClient {
     /// ```
     pub async fn create(
         &self,
-        request: &CreateResponseRequest,
+        request: &ResponseCommand,
         options: Option<RequestOptions>,
-    ) -> Result<CreateResponseResponse, ApiError> {
+    ) -> Result<ResponseOutput, ApiError> {
         self.http_client
             .execute_request(
                 Method::POST,

@@ -3,34 +3,30 @@ pub use crate::prelude::*;
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 #[serde(untagged)]
 pub enum UpdateHttpConnectorRequestAuthMethodsItem {
-    UpdateHttpConnectorRequestAuthMethodsItemZero(UpdateHttpConnectorRequestAuthMethodsItemZero),
+    HttpConnectorAuthMethod(HttpConnectorAuthMethod),
 
     AuthenticationMethodCreateOrUpdateRequest(AuthenticationMethodCreateOrUpdateRequest),
 }
 
 impl UpdateHttpConnectorRequestAuthMethodsItem {
-    pub fn is_update_http_connector_request_auth_methods_item_zero(&self) -> bool {
-        matches!(self, Self::UpdateHttpConnectorRequestAuthMethodsItemZero(_))
+    pub fn is_http_connector_auth_method(&self) -> bool {
+        matches!(self, Self::HttpConnectorAuthMethod(_))
     }
 
     pub fn is_authentication_method_create_or_update_request(&self) -> bool {
         matches!(self, Self::AuthenticationMethodCreateOrUpdateRequest(_))
     }
 
-    pub fn as_update_http_connector_request_auth_methods_item_zero(
-        &self,
-    ) -> Option<&UpdateHttpConnectorRequestAuthMethodsItemZero> {
+    pub fn as_http_connector_auth_method(&self) -> Option<&HttpConnectorAuthMethod> {
         match self {
-            Self::UpdateHttpConnectorRequestAuthMethodsItemZero(value) => Some(value),
+            Self::HttpConnectorAuthMethod(value) => Some(value),
             _ => None,
         }
     }
 
-    pub fn into_update_http_connector_request_auth_methods_item_zero(
-        self,
-    ) -> Option<UpdateHttpConnectorRequestAuthMethodsItemZero> {
+    pub fn into_http_connector_auth_method(self) -> Option<HttpConnectorAuthMethod> {
         match self {
-            Self::UpdateHttpConnectorRequestAuthMethodsItemZero(value) => Some(value),
+            Self::HttpConnectorAuthMethod(value) => Some(value),
             _ => None,
         }
     }
@@ -57,7 +53,7 @@ impl UpdateHttpConnectorRequestAuthMethodsItem {
 impl fmt::Display for UpdateHttpConnectorRequestAuthMethodsItem {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
-            Self::UpdateHttpConnectorRequestAuthMethodsItemZero(value) => write!(
+            Self::HttpConnectorAuthMethod(value) => write!(
                 f,
                 "{}",
                 serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))

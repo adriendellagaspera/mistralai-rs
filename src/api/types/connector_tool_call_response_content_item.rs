@@ -42,7 +42,7 @@ pub enum ConnectorToolCallResponseContentItem {
         meta: Option<HashMap<String, serde_json::Value>>,
         #[serde(skip_serializing_if = "Option::is_none")]
         annotations: Option<Annotations>,
-        resource: EmbeddedResourceResource,
+        resource: EmbeddedContent,
     },
 
     #[serde(rename = "resource_link")]
@@ -108,7 +108,7 @@ impl ConnectorToolCallResponseContentItem {
         }
     }
 
-    pub fn resource(resource: EmbeddedResourceResource) -> Self {
+    pub fn resource(resource: EmbeddedContent) -> Self {
         Self::Resource {
             meta: None,
             annotations: None,
@@ -197,7 +197,7 @@ impl ConnectorToolCallResponseContentItem {
     pub fn resource_with_meta(
         meta: HashMap<String, serde_json::Value>,
         annotations: Option<Annotations>,
-        resource: EmbeddedResourceResource,
+        resource: EmbeddedContent,
     ) -> Self {
         Self::Resource {
             meta: Some(meta),
@@ -209,7 +209,7 @@ impl ConnectorToolCallResponseContentItem {
     pub fn resource_with_annotations(
         meta: Option<HashMap<String, serde_json::Value>>,
         annotations: Annotations,
-        resource: EmbeddedResourceResource,
+        resource: EmbeddedContent,
     ) -> Self {
         Self::Resource {
             meta,

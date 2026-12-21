@@ -3,34 +3,34 @@ pub use crate::prelude::*;
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 #[serde(untagged)]
 pub enum CountResponseInputTokensRequestToolChoice {
-    CountResponseInputTokensRequestToolChoiceZero(CountResponseInputTokensRequestToolChoiceZero),
+    CountResponseInputTokensToolChoiceMode(CountResponseInputTokensToolChoiceMode),
 
     ResponsesToolChoiceFunction(ResponsesToolChoiceFunction),
 }
 
 impl CountResponseInputTokensRequestToolChoice {
-    pub fn is_count_response_input_tokens_request_tool_choice_zero(&self) -> bool {
-        matches!(self, Self::CountResponseInputTokensRequestToolChoiceZero(_))
+    pub fn is_count_response_input_tokens_tool_choice_mode(&self) -> bool {
+        matches!(self, Self::CountResponseInputTokensToolChoiceMode(_))
     }
 
     pub fn is_responses_tool_choice_function(&self) -> bool {
         matches!(self, Self::ResponsesToolChoiceFunction(_))
     }
 
-    pub fn as_count_response_input_tokens_request_tool_choice_zero(
+    pub fn as_count_response_input_tokens_tool_choice_mode(
         &self,
-    ) -> Option<&CountResponseInputTokensRequestToolChoiceZero> {
+    ) -> Option<&CountResponseInputTokensToolChoiceMode> {
         match self {
-            Self::CountResponseInputTokensRequestToolChoiceZero(value) => Some(value),
+            Self::CountResponseInputTokensToolChoiceMode(value) => Some(value),
             _ => None,
         }
     }
 
-    pub fn into_count_response_input_tokens_request_tool_choice_zero(
+    pub fn into_count_response_input_tokens_tool_choice_mode(
         self,
-    ) -> Option<CountResponseInputTokensRequestToolChoiceZero> {
+    ) -> Option<CountResponseInputTokensToolChoiceMode> {
         match self {
-            Self::CountResponseInputTokensRequestToolChoiceZero(value) => Some(value),
+            Self::CountResponseInputTokensToolChoiceMode(value) => Some(value),
             _ => None,
         }
     }
@@ -53,7 +53,7 @@ impl CountResponseInputTokensRequestToolChoice {
 impl fmt::Display for CountResponseInputTokensRequestToolChoice {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
-            Self::CountResponseInputTokensRequestToolChoiceZero(value) => write!(
+            Self::CountResponseInputTokensToolChoiceMode(value) => write!(
                 f,
                 "{}",
                 serde_json::to_string(value).unwrap_or_else(|_| format!("{:?}", value))

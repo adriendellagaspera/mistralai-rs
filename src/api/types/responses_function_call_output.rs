@@ -12,7 +12,7 @@ pub struct ResponsesFunctionCallOutput {
     pub name: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub namespace: Option<String>,
-    pub output: ResponsesFunctionCallOutputOutput,
+    pub output: FunctionResultContent,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub status: Option<ResponsesFunctionCallOutputStatus>,
     pub r#type: ResponsesFunctionCallOutputType,
@@ -35,7 +35,7 @@ pub struct ResponsesFunctionCallOutputBuilder {
     id: Option<String>,
     name: Option<String>,
     namespace: Option<String>,
-    output: Option<ResponsesFunctionCallOutputOutput>,
+    output: Option<FunctionResultContent>,
     status: Option<ResponsesFunctionCallOutputStatus>,
     r#type: Option<ResponsesFunctionCallOutputType>,
 }
@@ -66,7 +66,7 @@ impl ResponsesFunctionCallOutputBuilder {
         self
     }
 
-    pub fn output(mut self, value: ResponsesFunctionCallOutputOutput) -> Self {
+    pub fn output(mut self, value: FunctionResultContent) -> Self {
         self.output = Some(value);
         self
     }

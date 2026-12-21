@@ -157,6 +157,12 @@ def validate_policy(policy: dict[str, Any]) -> None:
                 raise ContractError(
                     f"operation policy {identity!r} streaming missing {missing}"
                 )
+            if "terminator" in streaming and (
+                not isinstance(streaming["terminator"], str) or not streaming["terminator"]
+            ):
+                raise ContractError(
+                    f"operation policy {identity!r} streaming terminator must be a non-empty string"
+                )
 
     for pointer, entry in types.items():
         if not isinstance(pointer, str) or not pointer.startswith("#/"):
@@ -447,6 +453,8 @@ def compile_fern_input(
                         )
                     },
                 }
+                if "terminator" in streaming:
+                    operation["x-fern-streaming"]["terminator"] = streaming["terminator"]
 
     for pointer, entry in policy.get("types", {}).items():
         if entry.get("name") is None:

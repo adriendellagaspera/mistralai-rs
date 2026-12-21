@@ -17,6 +17,115 @@ The cutover keeps explicit policy for chat JSON/SSE, FIM JSON/SSE, binary file d
 
 The machine-readable `inventory.json` is authoritative for complete operation accounting, public surface identity, closure, provenance and collision checks.
 
+## Fern configuration changes to the Rust API
+
+Four public methods and their request types change names. The HTTP methods,
+paths and query parameters are the same.
+
+| Resource | Previous method and request | Current method and request |
+| --- | --- | --- |
+| `beta.libraries.documents` | `upload`, `UploadRequest` | `upload_document`, `UploadDocumentRequest` |
+| `beta.observability.evaluations.records` | `search`, `SearchRequest3` | `search_for_run`, `SearchForRunRequest` |
+| `beta.observability.evaluations.runs` | `search`, `SearchRequest2` | `search_for_evaluation`, `SearchForEvaluationRequest` |
+| `beta.observability.traces` | `aggregate`, `AggregateRequest2` | `aggregate_metrics`, `AggregateMetricsRequest` |
+
+`UploadDocumentRequest` exposes the document upload endpoint's single file
+field. The general file upload keeps its existing request type name and
+method. The unused collision-generated `UploadRequest2` export is removed.
+
+The `file` fields on `UploadRequest` and `UploadDocumentRequest` now take
+`Vec<u8>`. Pass the contents, for example with `tokio::fs::read(path).await?`.
+The overlay inlines the upstream binary schema so Fern emits a binary
+multipart part. Fern 0.48 uses the fixed filename `file` and MIME type
+`application/octet-stream` for these parts. Its multipart serializer also
+emits the optional `purpose` and `visibility` enum values as JSON strings
+with quotes.
+
+The Responses API tool choice enum branch uses `ResponseToolChoiceMode` in
+place of `CreateResponseResponseToolChoiceZero`. Update match arms and calls to
+the corresponding variant accessors. The mode still serializes as
+`"none"`, `"auto"`, or `"required"`.
+
+Fern inlines inherited properties for `ChatCompletionResponse`,
+`ChatCompletionResponseBase`, `EmbeddingResponse`, and `FimCompletionResponse`.
+Read fields such as `usage` directly on the response and set them directly in
+builders. Fields such as `usage` become non-optional Rust fields where Fern
+picks up the subschema's requirements. Missing JSON fields use their generated
+defaults, while explicit `null` is rejected for these fields.
+
+## Audio, Agents streaming, and index summaries
+
+- The transcription builders `CompleteRequest` and `StreamRequest` now take
+  `Vec<u8>` for their optional file. Both endpoints send the file as a binary
+  part. File IDs, URLs, and language codes are plain multipart text. The
+  generated file part still uses filename `file` and MIME type
+  `application/octet-stream`.
+- `agents.complete` takes `AgentCommand` with `.stream(false)`.
+  `agents.complete_stream` takes `AgentStreamCommand` with
+  `.stream(true)`. Both use the same HTTP route. The SSE client stops at the
+  Mistral `[DONE]` marker.
+- `beta.context.search_indexes.generate_index_summary` returns `ByteStream`.
+  Read the stream as newline-delimited JSON. Keep partial lines between byte
+  chunks, since a transport chunk can end in the middle of a JSON record.
+  `SummaryChunk` and `SummaryError` deserialize from objects such as
+  `{"content":"text"}` and `{"error":"message"}`, matching the response records.
+
+The overlay also renames intermediate union types. This changes their Rust
+names, matching variants and accessors, while keeping their wire schemas.
+
+| Previous type | Current type |
+| --- | --- |
+| `CreateResponseRequestToolChoiceZero` | `CreateResponseToolChoiceMode` |
+| `CountResponseInputTokensRequestToolChoiceZero` | `CountResponseInputTokensToolChoiceMode` |
+| `McpServerCardPromptsZero` | `McpDynamicPrompts` |
+| `McpServerCardResourcesZero` | `McpDynamicResources` |
+| `McpServerCardToolsZero` | `McpDynamicTools` |
+| `ConnectorMcpPublicUpdateAuthMethodsItemZero` | `McpConnectorAuthMethod` |
+| `UpdateHttpConnectorRequestAuthMethodsItemZero` | `HttpConnectorAuthMethod` |
+| `AdminUpdateUserGroupOrganizationRoleInOrganizationRoleZero` | `OrganizationRoleName` |
+| `SummaryStatus1` | `IndexSummaryGenerationStatus` |
+
+## Compact Rust type names
+
+The Fern overlay shortens the following names in public method signatures.
+The methods keep their existing paths, parameter order, and wire formats.
+
+| Method | Previous input type | Current input type |
+| --- | --- | --- |
+| `chat.complete` | `CompleteChatRequest` | `ChatCommand` |
+| `chat.complete_stream` | `CompleteChatStreamRequest` | `ChatStreamCommand` |
+| `fim.complete` | `CompleteFimRequest` | `FimCommand` |
+| `fim.complete_stream` | `CompleteFimStreamRequest` | `FimStreamCommand` |
+| `agents.complete` | `CompleteAgentsRequest` | `AgentCommand` |
+| `agents.complete_stream` | `CompleteAgentsStreamRequest` | `AgentStreamCommand` |
+| `responses.create` | `CreateResponseRequest` | `ResponseCommand` |
+
+`responses.create` now returns `ResponseOutput` in place of
+`CreateResponseResponse`. Related enum names follow the `ResponseCommand`
+and `ResponseOutput` prefixes. Their output and input item types now use
+`ResponseItem` and `ResponseInputItem`, respectively.
+
+| Previous type | Current type |
+| --- | --- |
+| `ChatModerationRequestInputZeroItem` | `ModerationMessage` |
+| `ChatModerationRequestInputOneItemItem` | `BatchModerationMessage` |
+| `CountResponseInputTokensRequestInputOneItem` | `TokenCountInputItem` |
+| `EmbeddedResourceResource` | `EmbeddedContent` |
+| `EvaluationRunRunScoreV2` | `EvaluationScoreV2` |
+| `ListDeploymentsDeploymentsRequestOrder` | `DeploymentSortOrder` |
+| `ListDeploymentsDeploymentsRequestOrderBy` | `DeploymentSortField` |
+| `ListRunsRunsRequestOrder` | `RunSortOrder` |
+| `ListRunsRunsRequestSortBy` | `RunSortField` |
+| `ListRunsRunsRequestStatus` | `RunStatusFilter` |
+| `MetadataFilterValueThreeItem` | `MetadataFilterItem` |
+| `OAuth2AuthorizationCodeAuthMethodMethodType` | `OAuthCodeMethodTag` |
+| `OAuth2ClientCredentialsAuthMethodMethodType` | `OAuthClientMethodTag` |
+| `ResponsesEasyInputMessageContentOneItem` | `ResponseContentPart` |
+| `ResponsesFunctionCallOutputOutput` | `FunctionResultContent` |
+| `ResponsesFunctionCallOutputOutputOneItem` | `FunctionResultPart` |
+| `SystemParamFilterValueThreeItem` | `SystemFilterItem` |
+| `ToolCallConfirmationConfirmation` | `ToolCallDecision` |
+
 ## Previous upstream catalog update
 
 The preceding source update grew from 347 to 356 HTTP operations (14 additions, five removals).

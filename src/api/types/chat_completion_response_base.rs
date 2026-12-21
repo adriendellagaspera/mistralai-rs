@@ -2,8 +2,14 @@ pub use crate::prelude::*;
 
 #[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq, Eq, Hash)]
 pub struct ChatCompletionResponseBase {
-    #[serde(flatten)]
-    pub response_base_fields: ResponseBase,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub model: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub object: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub usage: Option<UsageInfo>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub created: Option<i64>,
 }
@@ -17,13 +23,31 @@ impl ChatCompletionResponseBase {
 #[derive(Clone, PartialEq, Default, Debug)]
 #[non_exhaustive]
 pub struct ChatCompletionResponseBaseBuilder {
-    response_base_fields: Option<ResponseBase>,
+    id: Option<String>,
+    model: Option<String>,
+    object: Option<String>,
+    usage: Option<UsageInfo>,
     created: Option<i64>,
 }
 
 impl ChatCompletionResponseBaseBuilder {
-    pub fn response_base_fields(mut self, value: ResponseBase) -> Self {
-        self.response_base_fields = Some(value);
+    pub fn id(mut self, value: impl Into<String>) -> Self {
+        self.id = Some(value.into());
+        self
+    }
+
+    pub fn model(mut self, value: impl Into<String>) -> Self {
+        self.model = Some(value.into());
+        self
+    }
+
+    pub fn object(mut self, value: impl Into<String>) -> Self {
+        self.object = Some(value.into());
+        self
+    }
+
+    pub fn usage(mut self, value: UsageInfo) -> Self {
+        self.usage = Some(value);
         self
     }
 
@@ -33,13 +57,12 @@ impl ChatCompletionResponseBaseBuilder {
     }
 
     /// Consumes the builder and constructs a [`ChatCompletionResponseBase`].
-    /// This method will fail if any of the following fields are not set:
-    /// - [`response_base_fields`](ChatCompletionResponseBaseBuilder::response_base_fields)
     pub fn build(self) -> Result<ChatCompletionResponseBase, BuildError> {
         Ok(ChatCompletionResponseBase {
-            response_base_fields: self
-                .response_base_fields
-                .ok_or_else(|| BuildError::missing_field("response_base_fields"))?,
+            id: self.id,
+            model: self.model,
+            object: self.object,
+            usage: self.usage,
             created: self.created,
         })
     }

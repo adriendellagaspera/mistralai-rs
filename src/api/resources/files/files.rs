@@ -101,8 +101,8 @@ impl FilesClient {
     ///         .files
     ///         .upload(
     ///             &UploadRequest {
+    ///                 file: b"test file content".to_vec(),
     ///                 expiry: None,
-    ///                 file: File("file".to_string()),
     ///                 purpose: None,
     ///                 visibility: None,
     ///             },

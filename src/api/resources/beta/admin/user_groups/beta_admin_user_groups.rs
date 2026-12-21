@@ -525,9 +525,21 @@ impl UserGroupsClient {
     ///         ..Default::default()
     ///     };
     ///     let client = Mistral::new(config).expect("Failed to build client");
-    ///     client.beta.admin.user_groups.update_organization_role(&"group_uuid".to_string(), &AdminUpdateUserGroupOrganizationRoleIn {
-    ///         organization_role: AdminUpdateUserGroupOrganizationRoleInOrganizationRole::AdminUpdateUserGroupOrganizationRoleInOrganizationRoleZero(AdminUpdateUserGroupOrganizationRoleInOrganizationRoleZero::Member)
-    ///     }, None).await;
+    ///     client
+    ///         .beta
+    ///         .admin
+    ///         .user_groups
+    ///         .update_organization_role(
+    ///             &"group_uuid".to_string(),
+    ///             &AdminUpdateUserGroupOrganizationRoleIn {
+    ///                 organization_role:
+    ///                     AdminUpdateUserGroupOrganizationRoleInOrganizationRole::OrganizationRoleName(
+    ///                         OrganizationRoleName::Member,
+    ///                     ),
+    ///             },
+    ///             None,
+    ///         )
+    ///         .await;
     /// }
     /// ```
     pub async fn update_organization_role(

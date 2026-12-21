@@ -96,8 +96,8 @@ impl ClassifiersClient {
     ///         .classifiers
     ///         .moderate_chat(
     ///             &ChatModerationRequest {
-    ///                 input: ChatModerationRequestInput::ChatModerationRequestInputZeroItemList(vec![
-    ///                     ChatModerationRequestInputZeroItem::Assistant {
+    ///                 input: ChatModerationRequestInput::ModerationMessageList(vec![
+    ///                     ModerationMessage::Assistant {
     ///                         data: AssistantMessage {
     ///                             ..Default::default()
     ///                         },

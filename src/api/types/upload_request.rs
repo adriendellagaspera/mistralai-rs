@@ -5,7 +5,8 @@ pub struct UploadRequest {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub expiry: Option<i64>,
     #[serde(default)]
-    pub file: File,
+    #[serde(with = "crate::core::base64_bytes")]
+    pub file: Vec<u8>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub purpose: Option<FilePurpose>,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -15,14 +16,18 @@ impl UploadRequest {
     pub fn to_multipart(self) -> reqwest::multipart::Form {
         let mut form = reqwest::multipart::Form::new();
 
+        form = form.part(
+            "file",
+            reqwest::multipart::Part::bytes(self.file.clone())
+                .file_name("file")
+                .mime_str("application/octet-stream")
+                .unwrap(),
+        );
+
         if let Some(ref value) = self.expiry {
             if let Ok(json_str) = serde_json::to_string(value) {
                 form = form.text("expiry", json_str);
             }
-        }
-
-        if let Ok(json_str) = serde_json::to_string(&self.file) {
-            form = form.text("file", json_str);
         }
 
         if let Some(ref value) = self.purpose {
@@ -51,7 +56,7 @@ impl UploadRequest {
 #[non_exhaustive]
 pub struct UploadRequestBuilder {
     expiry: Option<i64>,
-    file: Option<File>,
+    file: Option<Vec<u8>>,
     purpose: Option<FilePurpose>,
     visibility: Option<UploadFilesRequestVisibility>,
 }
@@ -62,7 +67,7 @@ impl UploadRequestBuilder {
         self
     }
 
-    pub fn file(mut self, value: File) -> Self {
+    pub fn file(mut self, value: Vec<u8>) -> Self {
         self.file = Some(value);
         self
     }

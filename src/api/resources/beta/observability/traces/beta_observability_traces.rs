@@ -39,8 +39,8 @@ impl TracesClient {
     ///         .beta
     ///         .observability
     ///         .traces
-    ///         .aggregate(
-    ///             &AggregateRequest {
+    ///         .aggregate_metrics(
+    ///             &AggregateMetricsRequest {
     ///                 body: AggregationRequest {
     ///                     dimensions: None,
     ///                     limit: None,
@@ -60,9 +60,9 @@ impl TracesClient {
     ///         .await;
     /// }
     /// ```
-    pub async fn aggregate(
+    pub async fn aggregate_metrics(
         &self,
-        request: &AggregateRequest2,
+        request: &AggregateMetricsRequest,
         options: Option<RequestOptions>,
     ) -> Result<Aggregation, ApiError> {
         self.http_client
