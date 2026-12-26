@@ -27,11 +27,11 @@
   "official_sdks": {
     "python": {
       "repository": "mistralai/client-python",
-      "commit": "9c155667740d4a629f21ed0f3dcca6c45ba303a0"
+      "commit": "b53a00c8156b802392f86d12474ba4d1b4a78f38"
     },
     "typescript": {
       "repository": "mistralai/client-ts",
-      "commit": "21c1ef759743ac8678a57535d248578e5c518d74"
+      "commit": "a650fd1da77d34997799f725f46a153603fa33cd"
     }
   }
 }
