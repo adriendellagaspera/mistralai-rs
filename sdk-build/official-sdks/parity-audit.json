@@ -22,11 +22,11 @@
       "repository": "https://docs.mistral.ai/openapi.yaml"
     },
     "python": {
-      "commit": "9c155667740d4a629f21ed0f3dcca6c45ba303a0",
+      "commit": "b53a00c8156b802392f86d12474ba4d1b4a78f38",
       "repository": "mistralai/client-python"
     },
     "typescript": {
-      "commit": "21c1ef759743ac8678a57535d248578e5c518d74",
+      "commit": "a650fd1da77d34997799f725f46a153603fa33cd",
       "repository": "mistralai/client-ts"
     }
   },
@@ -128,6 +128,84 @@
   "sdk_only_http": [
     {
       "classification": "sdk_observed_both",
+      "http_method": "DELETE",
+      "http_path": "/v1/observability/destinations/{destination_id}",
+      "sdk_evidence": {
+        "python": [
+          {
+            "normalized_public_path": "beta.observability.destinations.delete",
+            "operation_id": "delete_destination_v1_observability_destinations__destination_id__delete",
+            "public_path": "beta.observability.destinations.delete",
+            "reason": "no_http_match",
+            "source_file": "src/mistralai/client/destinations.py",
+            "transport_variant": "default"
+          }
+        ],
+        "typescript": [
+          {
+            "normalized_public_path": "beta.observability.destinations.delete",
+            "operation_id": "delete_destination_v1_observability_destinations__destination_id__delete",
+            "public_path": "beta.observability.destinations.delete",
+            "reason": "no_http_match",
+            "transport_variant": "default"
+          }
+        ]
+      }
+    },
+    {
+      "classification": "sdk_observed_both",
+      "http_method": "GET",
+      "http_path": "/v1/observability/destinations",
+      "sdk_evidence": {
+        "python": [
+          {
+            "normalized_public_path": "beta.observability.destinations.list",
+            "operation_id": "list_destinations_v1_observability_destinations_get",
+            "public_path": "beta.observability.destinations.list",
+            "reason": "no_http_match",
+            "source_file": "src/mistralai/client/destinations.py",
+            "transport_variant": "default"
+          }
+        ],
+        "typescript": [
+          {
+            "normalized_public_path": "beta.observability.destinations.list",
+            "operation_id": "list_destinations_v1_observability_destinations_get",
+            "public_path": "beta.observability.destinations.list",
+            "reason": "no_http_match",
+            "transport_variant": "default"
+          }
+        ]
+      }
+    },
+    {
+      "classification": "sdk_observed_both",
+      "http_method": "GET",
+      "http_path": "/v1/observability/destinations/{destination_id}",
+      "sdk_evidence": {
+        "python": [
+          {
+            "normalized_public_path": "beta.observability.destinations.get",
+            "operation_id": "get_destination_v1_observability_destinations__destination_id__get",
+            "public_path": "beta.observability.destinations.get",
+            "reason": "no_http_match",
+            "source_file": "src/mistralai/client/destinations.py",
+            "transport_variant": "default"
+          }
+        ],
+        "typescript": [
+          {
+            "normalized_public_path": "beta.observability.destinations.get",
+            "operation_id": "get_destination_v1_observability_destinations__destination_id__get",
+            "public_path": "beta.observability.destinations.get",
+            "reason": "no_http_match",
+            "transport_variant": "default"
+          }
+        ]
+      }
+    },
+    {
+      "classification": "sdk_observed_both",
       "http_method": "POST",
       "http_path": "/v1/api-keys/self-revoke",
       "sdk_evidence": {
@@ -151,21 +229,73 @@
           }
         ]
       }
+    },
+    {
+      "classification": "sdk_observed_both",
+      "http_method": "POST",
+      "http_path": "/v1/observability/destinations",
+      "sdk_evidence": {
+        "python": [
+          {
+            "normalized_public_path": "beta.observability.destinations.create",
+            "operation_id": "create_destination_v1_observability_destinations_post",
+            "public_path": "beta.observability.destinations.create",
+            "reason": "no_http_match",
+            "source_file": "src/mistralai/client/destinations.py",
+            "transport_variant": "default"
+          }
+        ],
+        "typescript": [
+          {
+            "normalized_public_path": "beta.observability.destinations.create",
+            "operation_id": "create_destination_v1_observability_destinations_post",
+            "public_path": "beta.observability.destinations.create",
+            "reason": "no_http_match",
+            "transport_variant": "default"
+          }
+        ]
+      }
+    },
+    {
+      "classification": "sdk_observed_both",
+      "http_method": "PUT",
+      "http_path": "/v1/observability/destinations/{destination_id}",
+      "sdk_evidence": {
+        "python": [
+          {
+            "normalized_public_path": "beta.observability.destinations.update",
+            "operation_id": "update_destination_v1_observability_destinations__destination_id__put",
+            "public_path": "beta.observability.destinations.update",
+            "reason": "no_http_match",
+            "source_file": "src/mistralai/client/destinations.py",
+            "transport_variant": "default"
+          }
+        ],
+        "typescript": [
+          {
+            "normalized_public_path": "beta.observability.destinations.update",
+            "operation_id": "update_destination_v1_observability_destinations__destination_id__put",
+            "public_path": "beta.observability.destinations.update",
+            "reason": "no_http_match",
+            "transport_variant": "default"
+          }
+        ]
+      }
     }
   ],
   "summary": {
-    "candidate_sdk_only_routes_both": 1,
+    "candidate_sdk_only_routes_both": 6,
     "candidate_sdk_only_routes_one": 0,
     "cross_sdk_divergences": 1,
     "existing_source_routes_unresolved": 0,
     "openapi_only": 67,
-    "python_methods": 316,
+    "python_methods": 321,
     "python_non_http_resources": 2,
-    "python_unresolved": 1,
+    "python_unresolved": 6,
     "raw_operations": 376,
-    "typescript_methods": 318,
-    "typescript_unresolved": 1,
-    "unmatched_distinct_routes": 1,
+    "typescript_methods": 323,
+    "typescript_unresolved": 6,
+    "unmatched_distinct_routes": 6,
     "upstream_operations": 376,
     "upstream_with_official_taxonomy": 309
   }

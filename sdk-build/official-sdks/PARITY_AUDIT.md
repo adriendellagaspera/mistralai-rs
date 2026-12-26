@@ -7,8 +7,8 @@
 | Source | Revision |
 | --- | --- |
 | OpenAPI | `f9927e4a9ea7b6de550c6650ecd0ece20dc1fbe2553cf8e360c54cbe20ce8bc4` |
-| Python | `9c155667740d4a629f21ed0f3dcca6c45ba303a0` |
-| TypeScript | `21c1ef759743ac8678a57535d248578e5c518d74` |
+| Python | `b53a00c8156b802392f86d12474ba4d1b4a78f38` |
+| TypeScript | `a650fd1da77d34997799f725f46a153603fa33cd` |
 
 ## HTTP summary
 
@@ -16,11 +16,11 @@
 | --- | ---: |
 | Published OpenAPI operations | 376 |
 | OpenAPI operations with official SDK taxonomy | 309 |
-| Extracted Python SDK methods | 316 |
-| Extracted TypeScript SDK methods | 318 |
-| Unresolved Python methods | 1 |
-| Unresolved TypeScript methods | 1 |
-| New HTTP routes observed in both SDKs | 1 |
+| Extracted Python SDK methods | 321 |
+| Extracted TypeScript SDK methods | 323 |
+| Unresolved Python methods | 6 |
+| Unresolved TypeScript methods | 6 |
+| New HTTP routes observed in both SDKs | 6 |
 | New HTTP routes observed in only one SDK | 0 |
 | Existing OpenAPI routes with unresolved SDK identity | 0 |
 | Public method taxonomy divergences | 1 |
@@ -32,7 +32,12 @@ Matching uses exact normalized method/path, not inferred request shapes.
 
 | HTTP route | Official SDKs | Classification |
 | --- | --- | --- |
+| `DELETE /v1/observability/destinations/{destination_id}` | python, typescript | sdk_observed_both |
+| `GET /v1/observability/destinations` | python, typescript | sdk_observed_both |
+| `GET /v1/observability/destinations/{destination_id}` | python, typescript | sdk_observed_both |
 | `POST /v1/api-keys/self-revoke` | python, typescript | sdk_observed_both |
+| `POST /v1/observability/destinations` | python, typescript | sdk_observed_both |
+| `PUT /v1/observability/destinations/{destination_id}` | python, typescript | sdk_observed_both |
 
 Machine-readable evidence contains original operation IDs, public
 paths, transport variants, and matching failures.
