@@ -3,7 +3,7 @@
   "rust_toolchain": "1.94.0",
   "cargo_semver_checks_version": "0.50.0",
   "openapi": {
-    "sha256": "f9927e4a9ea7b6de550c6650ecd0ece20dc1fbe2553cf8e360c54cbe20ce8bc4",
+    "sha256": "a26f1b889078a2a8d8c769ad34ea5fe4822476bb93b136fb80e5f34bee00fc14",
     "source_kind": "published_catalog",
     "url": "https://docs.mistral.ai/openapi.yaml"
   },
@@ -27,11 +27,11 @@
   "official_sdks": {
     "python": {
       "repository": "mistralai/client-python",
-      "commit": "9c155667740d4a629f21ed0f3dcca6c45ba303a0"
+      "commit": "b53a00c8156b802392f86d12474ba4d1b4a78f38"
     },
     "typescript": {
       "repository": "mistralai/client-ts",
-      "commit": "21c1ef759743ac8678a57535d248578e5c518d74"
+      "commit": "c593b1241370400e1006333fbba317d7dee0523f"
     }
   }
 }
